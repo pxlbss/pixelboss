@@ -1,4 +1,4 @@
-# Droid Tug
+# Tug
 
 Made for two spheres: two colours fight over both balls, one from each end · every kick shoves the front across, panels flip over one by one, a white-hot line burns where they meet · every 16 kicks one colour wins both spheres
 

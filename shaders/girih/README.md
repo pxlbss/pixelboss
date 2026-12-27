@@ -1,4 +1,4 @@
-# Droid Girih
+# Girih
 
 Islamic star patterns on the icosahedral symmetry: 10 presets, contact angle, morph, draw, fill
 

@@ -1,4 +1,4 @@
-# Droid Equalizer
+# Equalizer
 
 See the frequencies four ways: a sunflower of whirls, one long spiral, rolling mountain lines, or meters on the panels · every band moves, from bass to treble · a new view on every drop
 

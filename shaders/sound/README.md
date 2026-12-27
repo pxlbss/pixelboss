@@ -1,4 +1,4 @@
-# Droid Sound
+# Sound
 
 Spectrum rings, spike pulse, bass wave, aurora, sparkle · auto cycle
 

@@ -1,4 +1,4 @@
-# Droid Yarn
+# Yarn
 
 Made for two spheres: one glowing thread, wound round a ball · it unwinds from one sphere and winds up on the other, a pull on every beat, the bright end races round both · then back, wound another way
 

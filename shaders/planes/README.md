@@ -1,4 +1,4 @@
-# Droid Planes
+# Planes
 
 Cutting planes in the shared space of both spheres: sweep, MRI stack, rotor, scissor, pendulum, random cuts, halves, 3D grid. Best with 2 Balls · auto cycle
 

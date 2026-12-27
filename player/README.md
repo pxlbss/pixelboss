@@ -1,8 +1,6 @@
 # Pixelboss
 
-*(formerly „Droid Player“)*
-
-Runs all Droid shaders on the sphere without MadMapper and sends the result straight to the Advatek controllers. It runs on macOS, Windows and Linux, and you control it from a browser, on the same computer or on your phone.
+Runs all shaders on Pixelbob, the LED sphere, without MadMapper and sends the result straight to the Advatek controllers. It runs on macOS, Windows and Linux, and you control it from a browser, on the same computer or on your phone.
 
 ## Start
 
@@ -80,7 +78,7 @@ If you rewire, edit `patch.csv` and restart.
 - **Presets:** save the current look under a name, then tap it to crossfade there. **Auto cycle** steps through the presets and/or shaders you tick, every N beats, optionally shuffled.
 - **Library:** the **Library** tab is the same library as on droid.polydisco.com (see below).
 - **Audio:** choose the input (mic or line-in, USB interface). **Simulated beat** is for testing without sound. Raise Gain until the bass bars reach near the top on loud parts.
-- **Master:** brightness and crossfade time. In **Setup**: gamma, and a **power limit**: the highest value Brightness can reach, on the slider and on a MIDI fader or DMX channel (the whole fader then runs from 0 to the limit). Even full white stays below it.
+- **Master:** brightness and crossfade time. In **Setup**: gamma, and a **power limit**: the highest value Brightness can reach, on the slider and on a MIDI fader or DMX channel (the whole fader then runs from 0 to the limit). Even full white stays below it. It starts at **0.25 (25 %)**. **On Pixelbob, do not go above 0.30 (30 %) without asking us first.**
 - **Two colors:** every shader in color A and color B, on top of whatever is running; it stays on when the shader or preset changes. See "Two-color mode" below.
 - **Duo:** **Setup → + Second sphere** adds sphere B. The player sets Duo Role A/B automatically, and one clock drives both. If `patch_rd30-2.csv` is present (the congress setup), sphere B is set up as **RD30-2** right away: same controller IP as sphere A, that patch, 20 universes after sphere A. Otherwise it gets its own controller IP. See `hardware/README.md` for the objects, the controller config and how to map a new sphere.
 - **Duo Modes** (in the shader's Duo controls), besides Shared Space, Mirror, Echo and Unison:
@@ -90,7 +88,7 @@ If you rewire, edit `patch.csv` and restart.
   - *Contrast* sets how dark the waiting sphere gets and how strong the flashes are.
   - The spheres swap on the kicks the player detects. After more than two beats without a kick they go on swapping on the beat. Handover follows the tempo, so set it (TAP).
 - **Preview:** the line below it says DARK when Brightness is at 0 or Blackout is on. Otherwise always drawn at full brightness, whatever **Brightness**, Boost and the power limit are set to, so you can still see the look when the LEDs are turned down. It goes black with Brightness at 0 and with Blackout.
-- **Boost:** top right. While you hold it (mouse or finger), or hold the **Space bar**, Brightness goes up to **Boost to** (Setup → LED safety, default 1.0) and comes back when you let go. Boost is set on its own and **can go past the power limit**, so choose a value your power supplies can take on full white. In the Games tab Space starts the game instead. Boost can also be learned on a MIDI pad or DMX channel; it is on while the pad is pressed or the channel is above 50 %.
+- **Boost:** top right. While you hold it (mouse or finger), or hold the **Space bar**, Brightness goes up to **Boost to** (Setup → LED safety, default 0.25, on Pixelbob at most 0.30 without asking us) and comes back when you let go. Boost is set on its own and **can go past the power limit**, so choose a value your power supplies can take on full white. In the Games tab Space starts the game instead. Boost can also be learned on a MIDI pad or DMX channel; it is on while the pad is pressed or the channel is above 50 %.
 - **Blackout:** top right. It stays off until you tap it again.
 - **Look:** the pages come in two looks: **40C3** (the 40C3 congress style: almost black, Jersey 10 and Hack, one colour per subject: teal = sound, orange = tempo and motion, yellow = master, violet = colour, green = shaders, lilac = pattern and library, coral = duo and presets, sand = mapping and setup; default) and **Classic** (the original). Switch under **Setup → Look**. The choice is kept per browser and also applies to the viewer window and the phone game pages; the LEDs are not affected. The fonts are in `web/fonts/` (SIL OFL / Hack licence), so it works offline. The website has the same two looks (`web/theme.css`; switch under **LED Display → Page look**).
 

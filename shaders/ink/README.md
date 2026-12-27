@@ -1,4 +1,4 @@
-# Droid Ink
+# Ink
 
 Glowing ink in a real fluid: every hit squirts its colour in, jets roll up into mushrooms, collide and tear into threads, drawn along by currents like the bands of Jupiter · with two balls ink spills over from one to the other
 

@@ -1,4 +1,4 @@
-# Droid Pulse
+# Pulse
 
 10 beat-exact sequencer patterns: snake follows the wiring, binary counter, zone fill …
 

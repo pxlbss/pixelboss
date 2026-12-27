@@ -1,4 +1,4 @@
-# Droid Flip Strobe
+# Flip Strobe
 
 Made for two spheres: they strobe in turn, and every flash fills more of the ball: growing rhombi, stars, cubes, belts … the full ball hits on the beat, then the other one answers · ping-pong, hourglass, speed-up · hard strobe light
 

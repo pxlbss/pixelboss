@@ -1,4 +1,4 @@
-# Droid Note Wheel
+# Note Wheel
 
 The 12 notes live on the 12 pointed corners: every note that sounds sends standing waves over the ball, chords weave a living figure like sand on a ringing plate, and beams join the notes · or all notes on one spiral
 

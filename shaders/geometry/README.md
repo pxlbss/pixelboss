@@ -1,4 +1,4 @@
-# Droid Geometry
+# Geometry
 
 Panel, position on the rhombus, corners and the 6 zone belts · auto cycle
 

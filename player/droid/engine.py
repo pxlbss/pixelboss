@@ -48,8 +48,8 @@ DEFAULT_STATE = {
     'aa': 1,                   # antialiasing: samples per LED (1 = off, 2, 4, 8)
     'aa_motion': False,        # antialiasing samples spread over the frame time (motion blur)
     'gamma': 1.0,
-    'limit': 1.0,              # power limit: Brightness goes up to this at most (Boost may go past it)
-    'boost_max': 1.0,          # brightness while Boost is held (Setup)
+    'limit': 0.25,             # power limit: Brightness goes up to this at most (Boost may go past it). Pixelbob: never above 0.30 without asking us
+    'boost_max': 0.25,         # brightness while Boost is held (Setup). Pixelbob: never above 0.30 without asking us
     'react': 0.0,              # sound boost: 0 = the shaders as they are, 1 = everything follows the music
     'two': copy.deepcopy(twocolor.DEFAULT),   # two-color mode, on top of every shader
     'output': True,
@@ -1158,7 +1158,7 @@ class Engine:
                 'values': self.values_for(st['current']),
                 'fading': self.prev is not None,
                 'fade': st['fade'], 'master': self.master(), 'blur': st.get('blur', 0.0), 'aa': st.get('aa', 1), 'aa_motion': st.get('aa_motion', False), 'gamma': st['gamma'], 'limit': st['limit'],
-                'boost_max': st.get('boost_max', 1.0), 'boost': self.boosting(),
+                'boost_max': st.get('boost_max', 0.25), 'boost': self.boosting(),
                 'react': st['react'], 'idle': self.probe.idle(st['current']),
                 'two': dict(st['two'], a_hue=round(twocolor.hue_of(st['two']['a']), 3), b_hue=round(twocolor.hue_of(st['two']['b']), 3),
                             dmx=bool(self.config['dmx_color']['enabled'] and self.two_dmx)),
@@ -1472,7 +1472,7 @@ class Engine:
             frames = [f * keep for f in frames]
 
         outs, shown = [], []
-        master = max(self.master(), float(st.get('boost_max', 1.0))) if self.boosting() else self.master()   # Boost may go past the power limit
+        master = max(self.master(), float(st.get('boost_max', 0.25))) if self.boosting() else self.master()   # Boost may go past the power limit
         for si, rgb in enumerate(frames):
             rgb8, drive = output.finish(rgb, master, st['gamma'])
             if si == 0:

@@ -1,4 +1,4 @@
-# Droid Breath
+# Breath
 
 The whole ball breathes in one colour: light rises from below, fills it and sinks again · a calm shader for quiet moments, with two balls one breathes in while the other breathes out
 

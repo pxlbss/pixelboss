@@ -1,5 +1,5 @@
 /*{
-    "DESCRIPTION": "Droid Draw: 6 drawn element(s) in a quarter of each rhombus (16 LEDs, split along the diagonals), filled into all 4 quarters and all 30 panels and animated. LED matrix atlas, 30 droidmatrix fixtures. Use \"Test LED 1-8-64\" to check the matrix order.",
+    "DESCRIPTION": "Pixelboss Draw: 6 drawn element(s) in a quarter of each rhombus (16 LEDs, split along the diagonals), filled into all 4 quarters and all 30 panels and animated. LED matrix atlas, 30 droidmatrix fixtures. Use \"Test LED 1-8-64\" to check the matrix order.",
     "CREDIT": "Jonathan Bachrach & David Bizer aka Polydisco",
     "ISFVSN": "2",
     "CATEGORIES": [
@@ -449,7 +449,7 @@ const float TAU = 6.28318531;
 
 // ---------- Duo: two spheres that correspond ----------
 
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 
 vec3 duoAxis() { float a = radians(mat_duo_angle); return vec3(cos(a), sin(a), 0.0); }   // line from A to B (horizontal)
@@ -655,7 +655,7 @@ vec4 drawShade(int pi, vec2 uv, vec3 dir, vec3 pc) {
     float st = floor(s / B), ph = fract(s / B);
     float bass = (fftAt(0.02) + fftAt(0.05) + fftAt(0.09)) / 3.0;
     float kick = smoothstep(mat_thresh, mat_thresh + 0.35, bass);
-    if (hostBeat()) kick = mat_onset;              // Droid Player: the detected kick
+    if (hostBeat()) kick = mat_onset;              // Pixelboss: the detected kick
     int NEc = elemCount();
     int anim = mat_anim;
     if (mat_cycle) anim = int(mod(floor(s / mat_cycle_beats), 10.0));

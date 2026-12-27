@@ -1,4 +1,4 @@
-# Droid Cubes
+# Cubes
 
 Cubes on the 20 corners where three panels meet: lit like real cubes, spinning light, Necker flips, jumping cubes · auto cycle
 

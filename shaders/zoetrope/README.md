@@ -1,4 +1,4 @@
-# Droid Zoetrope
+# Zoetrope
 
 Four wheels spin as fast as their band is loud and cross into flipping moire cells · kicks whip them, colliding arms spark
 

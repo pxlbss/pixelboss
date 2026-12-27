@@ -1,4 +1,4 @@
-# Droid Ripple Tank
+# Ripple Tank
 
 Waves from up to five stones interfere over the ball, tuned to the music · every kick drops a new stone
 

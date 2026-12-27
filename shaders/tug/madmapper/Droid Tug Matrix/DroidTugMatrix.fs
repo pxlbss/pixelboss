@@ -372,7 +372,7 @@ const float TAU = 6.28318531;
 const int MAXB = 8;
 
 
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 
 float fftRaw(float x) { return clamp(IMG_NORM_PIXEL(mat_fft, vec2(clamp(x, 0.0, 1.0), 0.5)).r * mat_gain, 0.0, 1.5); }

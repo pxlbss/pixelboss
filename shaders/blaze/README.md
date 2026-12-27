@@ -1,4 +1,4 @@
-# Droid Blaze
+# Blaze
 
 The whole ball on fire: flames rage with the bass, kicks send flares up, the treble throws sparks
 

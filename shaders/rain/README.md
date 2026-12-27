@@ -1,4 +1,4 @@
-# Droid Rain
+# Rain
 
 A thunderstorm: real drops cling, break loose on the kicks, wind down the ball and ring in the pool · lightning on the big hits · in a breakdown the rain hangs in mid-air until the drop
 

@@ -321,7 +321,7 @@ const float TAU = 6.28318531;
 
 // ---------- Duo: two spheres that correspond ----------
 
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 
 vec3 duoAxis() { float a = radians(mat_duo_angle); return vec3(cos(a), sin(a), 0.0); }   // line from A to B (horizontal)
@@ -501,7 +501,7 @@ vec4 duoPicture(vec2 texCoord) {
     float bass = (fftAt(0.02) + fftAt(0.05) + fftAt(0.09)) / 3.0;
     float mid  = (fftAt(0.18) + fftAt(0.28) + fftAt(0.40)) / 3.0;
     float high = (fftAt(0.55) + fftAt(0.70) + fftAt(0.85)) / 3.0;
-    // beat: from the Droid Player (detected kicks), otherwise a 120 BPM clock gated by the bass
+    // beat: from the Pixelboss (detected kicks), otherwise a 120 BPM clock gated by the bass
     float bassK = smoothstep(mat_thresh, mat_thresh + 0.35, bass);
     float onset = hostBeat() ? mat_onset : bassK * exp(-fract(t * 2.0) * 6.0);
     float fage  = hostBeat() ? mat_onset_age : (bassK > 0.3 ? fract(t * 2.0) * 0.5 : 10.0);

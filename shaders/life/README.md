@@ -1,8 +1,8 @@
-# Droid Life
+# Life
 
-Conway's Game of Life on the LEDs, one generation per beat · kicks seed life, hats sprinkle, snares plague (Droid Player only)
+Conway's Game of Life on the LEDs, one generation per beat · kicks seed life, hats sprinkle, snares plague (Pixelboss only)
 
-Conway's Game of Life on the LEDs: shader for the rhombic triacontahedron sphere. Works in 3D on the sphere, so there is no seam and no pole distortion. Every LED is a cell, its neighbours are the 8 nearest LEDs, so life runs on across the panel seams. The Droid Player runs the simulation: one generation per beat, kicks seed blobs of life, hats sprinkle births, snares can wipe out a patch, a dead or frozen colony is reseeded on the downbeat. Newborn cells flash, colour shifts with age, dying cells leave trails. Player only (MadMapper shows a stand-in flicker). Use "Test LED 1-8-64" to check the matrix order: LED 1 white, LED 2-8 grey, LED 64 red.
+Conway's Game of Life on the LEDs: shader for the rhombic triacontahedron sphere. Works in 3D on the sphere, so there is no seam and no pole distortion. Every LED is a cell, its neighbours are the 8 nearest LEDs, so life runs on across the panel seams. The Pixelboss runs the simulation: one generation per beat, kicks seed blobs of life, hats sprinkle births, snares can wipe out a patch, a dead or frozen colony is reseeded on the downbeat. Newborn cells flash, colour shifts with age, dying cells leave trails. Player only (MadMapper shows a stand-in flicker). Use "Test LED 1-8-64" to check the matrix order: LED 1 white, LED 2-8 grey, LED 64 red.
 
 ## Files
 

@@ -1,4 +1,4 @@
-# Droid Kaleidoscope
+# Kaleidoscope
 
 The whole ball is a kaleidoscope with 24, 48 or 120 mirrors: mandalas pour endlessly out of their centres, made of the music of the last seconds, stained glass shatters on the kicks · drops change the mirrors · with two balls one pours out what the other drinks in
 

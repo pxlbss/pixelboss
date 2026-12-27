@@ -1,8 +1,8 @@
-# Droid Beat
+# Beat
 
-Ripple (spectrum history scrolling down the ball) and Bloom (rings from every kick) · made for the Droid Player beat detection
+Ripple (spectrum history scrolling down the ball) and Bloom (rings from every kick) · made for the Pixelboss beat detection
 
-Beat-reactive shader for the rhombic triacontahedron sphere. Works in 3D on the sphere, so there is no seam and no pole distortion. Ripple: the last 2 s of the spectrum scroll down the ball (angle = frequency). Bloom: every kick drops a stone at a random spot and a coloured ring spreads from it. With the Droid Player the kicks come from its beat detection; elsewhere a 120 BPM clock gated by the bass stands in. Use "Test LED 1-8-64" to check the matrix order: LED 1 white, LED 2-8 grey, LED 64 red.
+Beat-reactive shader for the rhombic triacontahedron sphere. Works in 3D on the sphere, so there is no seam and no pole distortion. Ripple: the last 2 s of the spectrum scroll down the ball (angle = frequency). Bloom: every kick drops a stone at a random spot and a coloured ring spreads from it. With the Pixelboss the kicks come from its beat detection; elsewhere a 120 BPM clock gated by the bass stands in. Use "Test LED 1-8-64" to check the matrix order: LED 1 white, LED 2-8 grey, LED 64 red.
 
 ## Files
 

@@ -21,9 +21,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BODIES = {
     'droid': {'label': 'Sphere (30 panels, 8 x 8)', 'noun': 'sphere', 'file': 'geometry.json', 'suffix': '',
-              'name': 'Droid', 'host': '192.168.0.50', 'color_order': 'GRB'},
+              'name': 'Pixelbob', 'host': '192.168.0.50', 'color_order': 'GRB'},
     'rd12': {'label': 'Dodecahedron (12 panels, 10 x 10)', 'noun': 'dodecahedron', 'file': 'geometry_rd12.json', 'suffix': '_rd12',
-             'name': 'Droid 12', 'host': '192.168.0.50', 'color_order': 'GRB'},
+             'name': 'Pixelbob 12', 'host': '192.168.0.50', 'color_order': 'GRB'},
 }
 
 

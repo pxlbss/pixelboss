@@ -1,4 +1,4 @@
-# Droid Firefly
+# Firefly
 
 Fireflies on a dark ball: they blink at random, slowly fall into step until all of them flash together on the beat, then scatter again
 

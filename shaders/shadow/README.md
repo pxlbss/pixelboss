@@ -1,4 +1,4 @@
-# Droid Shadow
+# Shadow
 
 Made for two spheres: invisible lamps fly round both, light them like solid bodies, and each sphere throws its real shadow on the other · a second lamp colours the shadows · kick lamps, a lamp that passes between them, or one ball lights the other
 

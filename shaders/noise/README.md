@@ -1,4 +1,4 @@
-# Droid Noise
+# Noise
 
 Organic noise like the MadMapper material: bright cells, soft dark veins that wander and morph · Veins / Glow Lines / Clouds / Contours · warp, flow, spin · bass swells, kicks widen the veins · 6 palettes
 

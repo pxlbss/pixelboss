@@ -1,4 +1,4 @@
-# Droid Reaction
+# Reaction
 
 Reaction-diffusion (Turing) patterns over the whole sphere: labyrinth, spots, holes, stripes, parameter map, coral growth, mitosis
 

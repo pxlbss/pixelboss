@@ -56,7 +56,7 @@ To check a setup, switch on **Matrix › Test LED 1-10-100**: on every panel LED
 | Lava | Lava lamp: a pool of wax, blobs neck off, rise as stretched drops, cool and sink · light from below, glowing liquid · Breath / Heartbeat / Bass / Kick pulse, 8 palettes | Equirect, Matrix |
 | Strip | Scott Lawson's audio-reactive LED strip on the ball: Spectrum, Scroll and Energy, mirrored round an origin | Equirect, Matrix |
 | Equalizer | See the frequencies four ways: a sunflower of whirls, one long spiral, rolling mountain lines, or meters on the panels · every band moves, from bass to treble · a new view on every drop | Equirect, Matrix |
-| Life | Conway's Game of Life on the LEDs, one generation per beat · kicks seed life, hats sprinkle, snares plague (Droid Player only) | Matrix |
+| Life | Conway's Game of Life on the LEDs, one generation per beat · kicks seed life, hats sprinkle, snares plague (Pixelboss only) | Matrix |
 | Gear Train | Five meshing gears tick to the beat and come round at different rates · polyrhythm as clockwork, one gear per instrument | Equirect, Matrix |
 | Figure | Skull, alien, astronaut, torus knot or spiky star inside the ball, seen from all sides · jaw, arms and spikes move on the kicks · a new model on every drop | Equirect, Matrix |
 | Phase | Phase music after Steve Reich: two voices of the same rhythm cell drift apart step by step and back to unison | Equirect, Matrix |
@@ -68,7 +68,7 @@ To check a setup, switch on **Matrix › Test LED 1-10-100**: on every panel LED
 | Resonance | The ball rings like a struck bell: each band of the music drives a spherical standing wave, kicks snap the patterns | Equirect, Matrix |
 | Rain | A thunderstorm: real drops cling, break loose on the kicks, wind down the ball and ring in the pool · lightning on the big hits · in a breakdown the rain hangs in mid-air until the drop | Equirect, Matrix |
 | Blaze | The whole ball on fire: flames rage with the bass, kicks send flares up, the treble throws sparks | Equirect, Matrix |
-| Beat | Ripple (spectrum history scrolling down the ball) and Bloom (rings from every kick) · made for the Droid Player beat detection | Equirect, Matrix |
+| Beat | Ripple (spectrum history scrolling down the ball) and Bloom (rings from every kick) · made for the Pixelboss beat detection | Equirect, Matrix |
 | Scan | Sound-reactive planes from Lines: kick, bass or level drive vertical and horizontal scans, wobble follows the music, BZA mode fires a plane per kick and bass hit and rings on claps | Equirect, Matrix |
 | Vines | Plants growing round the sphere: vines with unfolding leaves and flowers bloom, wilt and regrow; in 2 Balls they climb from one sphere to the other | Equirect, Matrix |
 | Hunt | A glowing jelly creature roams the sphere and engulfs seeds while comet-like hunters with light tails chase it, all sound-reactive | Equirect, Matrix |
@@ -91,4 +91,4 @@ To check a setup, switch on **Matrix › Test LED 1-10-100**: on every panel LED
 | Geometry | Panel, position on the rhombus, corners and the 6 zone belts · auto cycle | Equirect, Matrix |
 | Sound | Spectrum rings, spike pulse, bass wave, aurora, sparkle · auto cycle | Equirect, Matrix |
 
-Not ported: Draw Sample (Droid Draw works on a quarter of an 8 × 8 panel).
+Not ported: Draw Sample (Pixelboss Draw works on a quarter of an 8 × 8 panel).

@@ -359,7 +359,7 @@ const float TAU = 6.28318531;
 
 // ---------- auto cycle: one step every "Cycle Beats" (1 beat = 0.5 s, 120 BPM) ----------
 
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 
 float cyX() { return TIME * 2.0 / max(mat_cycle_beats, 1.0); }
@@ -552,7 +552,7 @@ vec4 duoPicture(vec2 texCoord) {
     float t = (TIME - 0.5 * duoShift() / max(mat_speed, 0.01)) * mat_speed;
     float b = bandBass(), m = bandMid(), h = bandHigh();
     float kick = smoothstep(mat_thresh, mat_thresh + 0.35, b);
-    // Droid Player: it detects the kicks and sets hostBeat(), mat_onset (1 on the hit, then fades)
+    // Pixelboss: it detects the kicks and sets hostBeat(), mat_onset (1 on the hit, then fades)
     // and mat_onset_age (seconds since the hit); rings and wave then start on each kick
     if (hostBeat()) kick = 1.0;
     float baseHue = mat_hue + mat_drift * 0.05 * t;
@@ -595,7 +595,7 @@ vec4 duoPicture(vec2 texCoord) {
     float sp = step(1.0 - 0.18 * clamp(h * 1.5, 0.0, 1.0), r);
     col += cyL(4, mat_sparkle) * vec3(sp * h * 1.5);
 
-    // 6) Kick flash: the whole ball lights up on each detected kick (Droid Player only)
+    // 6) Kick flash: the whole ball lights up on each detected kick (Pixelboss only)
     col += mat_kick_flash * mat_onset * hsv(baseHue + 0.5, mat_sat * 0.8, 1.0);
 
     // Pump: everything dims between kicks and jumps up on the kick

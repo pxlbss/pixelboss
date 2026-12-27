@@ -414,7 +414,7 @@ const float TAU = 6.28318531;
 
 // ---------- Duo: two spheres that correspond ----------
 
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 
 vec3 duoAxis() { float a = radians(mat_duo_angle); return vec3(cos(a), sin(a), 0.0); }   // line from A to B (horizontal)
@@ -678,7 +678,7 @@ vec4 weaveShade(vec3 dir, int pi, vec2 uv) {
     float s = mat_sync ? (TIME - 0.5 * duoShift() / max(mat_speed, 0.01)) * mat_speed * 2.0 : (TIME - 0.5 * duoShift() / max(mat_speed, 0.01)) * mat_speed;
     float bass = (fftAt(0.02) + fftAt(0.05) + fftAt(0.09)) / 3.0;
     float kick = smoothstep(mat_thresh, mat_thresh + 0.35, bass);
-    if (hostBeat()) kick = mat_onset;              // Droid Player: the detected kick
+    if (hostBeat()) kick = mat_onset;              // Pixelboss: the detected kick
 
     // sequence position and transition
     float cyc = max(mat_cycle_beats, 0.5);

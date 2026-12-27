@@ -1,4 +1,4 @@
-# Droid Moving Head
+# Moving Head
 
 The sphere as a moving head: a lens with gobo, colour wheel, prism, iris and shutter pans and tilts over the surface
 

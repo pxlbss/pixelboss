@@ -1,4 +1,4 @@
-# Droid Cornstarch
+# Cornstarch
 
 The creature from cornstarch on a loud speaker: kicks make it solid, it throws up fat fingers, strikes poses and hops along · a colony of up to 12, every one with a body, a dance and an instrument of its own · left alone it slumps into a puddle, on the drop it grabs the whole ball
 

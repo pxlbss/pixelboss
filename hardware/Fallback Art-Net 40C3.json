@@ -20,7 +20,7 @@
   },
   "spheres": [
    {
-    "name": "Droid",
+    "name": "Pixelbob",
     "host": "192.168.0.50",
     "patch": "patch.csv",
     "universe_offset": 0,
@@ -30,7 +30,7 @@
     "enabled": true
    },
    {
-    "name": "Droid B",
+    "name": "Pixelbob B",
     "host": "192.168.0.50",
     "patch": "patch_b.csv",
     "universe_offset": 20,
@@ -308,7 +308,7 @@
  ],
  "rig": {
   "gamma": 1,
-  "limit": 0.65,
-  "boost_max": 1
+  "limit": 0.25,
+  "boost_max": 0.25
  }
 }

@@ -1,4 +1,4 @@
-# Droid Weave
+# Weave
 
 8 tile-connecting patterns that alternate on a cycle and melt into each other with a blurred crossfade
 

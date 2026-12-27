@@ -1,4 +1,4 @@
-# Droid Goo
+# Goo
 
 Gooey blobs dripping from the top like honey or growing from the bottom like seaweed, swaying in a liquid whose viscosity and wobble you set · drops stretch, snap and fall
 

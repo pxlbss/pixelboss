@@ -1,4 +1,4 @@
-# Droid Crack
+# Crack
 
 A black shell with light inside: glowing cracks creep along the panel edges, then the whole ball bursts open and slowly closes again · bass and kicks force the cracks apart · Open by Hand fader for the drop
 

@@ -1,4 +1,4 @@
-# Droid Vines
+# Vines
 
 Plants growing round the sphere: vines with unfolding leaves and flowers bloom, wilt and regrow; in 2 Balls they climb from one sphere to the other
 

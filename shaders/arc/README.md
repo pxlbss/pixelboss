@@ -1,4 +1,4 @@
-# Droid Arc
+# Arc
 
 Made for two spheres: high voltage between them · one charges up on the side that faces the other, and on the kick the lightning runs over the ball, jumps across and bursts over the other one · next kick back · as bolts or along the edges of the panels
 

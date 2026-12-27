@@ -1,4 +1,4 @@
-# Droid Necklaces
+# Necklaces
 
 Five step-sequencer rings (8, 7, 5, 3, 4 steps) tick in polyrhythm, one per instrument · hits flash and ripple over the ball
 

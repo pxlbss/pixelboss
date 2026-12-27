@@ -1,4 +1,4 @@
-# Droid Lava
+# Lava
 
 Lava lamp: a pool of wax, blobs neck off, rise as stretched drops, cool and sink · light from below, glowing liquid · Breath / Heartbeat / Bass / Kick pulse, 8 palettes
 

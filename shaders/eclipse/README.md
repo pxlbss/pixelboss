@@ -1,4 +1,4 @@
-# Droid Eclipse
+# Eclipse
 
 A total eclipse of the sun: a black ball with a hair-thin ring of light, a faint corona behind it, and the diamond ring that breaks through on the kick · turns slowly, so everybody gets to see it
 

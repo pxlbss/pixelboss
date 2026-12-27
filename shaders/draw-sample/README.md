@@ -1,8 +1,8 @@
-# Droid Draw Sample
+# Draw Sample
 
-Example output of Droid Draw: 6 drawn elements in a quarter of each rhombus, 10 animations (spin, grow, wave, spikes, sparkle, shuffle …), 5 colour modes
+Example output of Pixelboss Draw: 6 drawn elements in a quarter of each rhombus, 10 animations (spin, grow, wave, spikes, sparkle, shuffle …), 5 colour modes
 
-Droid Draw: 6 drawn element(s) in a quarter of each rhombus (16 LEDs, split along the diagonals), filled into all 4 quarters and all 30 panels and animated. LED matrix atlas, 30 droidmatrix fixtures. Use "Test LED 1-8-64" to check the matrix order.
+Pixelboss Draw: 6 drawn element(s) in a quarter of each rhombus (16 LEDs, split along the diagonals), filled into all 4 quarters and all 30 panels and animated. LED matrix atlas, 30 droidmatrix fixtures. Use "Test LED 1-8-64" to check the matrix order.
 
 ## Files
 

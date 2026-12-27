@@ -1,4 +1,4 @@
-# Droid Truchet
+# Truchet
 
 Blob truchet around the whole sphere: dots on a rhombus grid melt into pills over a two-colour ground · auto cycle
 

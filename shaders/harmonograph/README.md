@@ -1,4 +1,4 @@
-# Droid Harmonograph
+# Harmonograph
 
 A thread of light woven round the whole ball: it draws the musical interval that is playing · kicks swing it open, the thread hums, pens race along it · with two balls the pens leap across
 

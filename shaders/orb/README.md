@@ -1,4 +1,4 @@
-# Droid Orb
+# Orb
 
 A glowing orb inside the sphere, seen as its cross-section: soft or hard wall, layers, shell, plasma; floats, orbits, passes through · auto cycle
 

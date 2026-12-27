@@ -1,4 +1,4 @@
-# Droid Orbit
+# Orbit
 
 Made for two spheres: glowing bodies with tails fly around and between A and B. Switch the preview to 2 Balls · auto cycle
 

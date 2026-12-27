@@ -1,4 +1,4 @@
-# Droid Lighthouse
+# Lighthouse
 
 One narrow blade of light turns round a dark ball and leaves a soft afterglow · with two balls one hands the beam over to the other
 

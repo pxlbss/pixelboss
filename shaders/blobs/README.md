@@ -1,4 +1,4 @@
-# Droid Blobs
+# Blobs
 
 Amoeba-like 3D metaballs wobbling inside the sphere: amoeba, outline, cells, lava lamp, glow · auto cycle
 

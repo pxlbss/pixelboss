@@ -1,6 +1,8 @@
 # Hardware setup
 
-One Advatek PixLite T8-S Mk3 (192.168.0.50) drives both spheres over Art-Net, 510 channels per universe, colour order GRB.
+One Advatek PixLite T8-S Mk3 (192.168.0.50) drives both Pixelbob spheres over Art-Net, 510 channels per universe, colour order GRB.
+
+**Never above 30 % brightness without asking us first.** Pixelboss and the setup below start at 25 %.
 
 | Sphere | Patch | Controller outputs | Universe offset | Universes |
 |---|---|---|---|---|

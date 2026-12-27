@@ -1,6 +1,6 @@
 {
   "name": "Draw Sample",
-  "summary": "Example output of Droid Draw: 6 drawn elements in a quarter of each rhombus, 10 animations (spin, grow, wave, spikes, sparkle, shuffle …), 5 colour modes",
+  "summary": "Example output of Pixelboss Draw: 6 drawn elements in a quarter of each rhombus, 10 animations (spin, grow, wave, spikes, sparkle, shuffle …), 5 colour modes",
   "created": "2026-10-14",
   "order": 19
 }

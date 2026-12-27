@@ -1,4 +1,4 @@
-# Droid Orrery
+# Orrery
 
 A clockwork of comets: up to 13 rings, neighbours turning against each other, so they line up, twist into helices, braid, scatter and line up again · each ring glows with its band · with two balls they fly figure eights round both
 

@@ -1,4 +1,4 @@
-# Droid Fireball
+# Fireball
 
 Fireballs with flaming tails, burning wave, ignite, inferno, meteor shower, orbit, embers
 

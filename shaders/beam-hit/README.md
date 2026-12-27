@@ -1,4 +1,4 @@
-# Droid Beam Hit
+# Beam Hit
 
 What happens when a real beam hits the ball? · shockwaves that meet again on the far side, the ball burns, shatters, splits the light like a prism, is shot through, or soaks the beam up and explodes · on the kick, or in sync with the real beams from the desk
 

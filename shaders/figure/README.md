@@ -1,4 +1,4 @@
-# Droid Figure
+# Figure
 
 Skull, alien, astronaut, torus knot or spiky star inside the ball, seen from all sides · jaw, arms and spikes move on the kicks · a new model on every drop
 

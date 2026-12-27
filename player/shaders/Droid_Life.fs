@@ -1,5 +1,5 @@
 /*{
-    "DESCRIPTION": "Conway's Game of Life on the LEDs: shader for the rhombic triacontahedron sphere (LED matrix atlas, 30 droidmatrix fixtures). Works in 3D on the sphere, so there is no seam and no pole distortion. Every LED is a cell, its neighbours are the 8 nearest LEDs, so life runs on across the panel seams. The Droid Player runs the simulation: one generation per beat, kicks seed blobs of life, hats sprinkle births, snares can wipe out a patch, a dead or frozen colony is reseeded on the downbeat. Newborn cells flash, colour shifts with age, dying cells leave trails. Player only (MadMapper shows a stand-in flicker). Use \"Test LED 1-8-64\" to check the matrix order: LED 1 white, LED 2-8 grey, LED 64 red.",
+    "DESCRIPTION": "Conway's Game of Life on the LEDs: shader for the rhombic triacontahedron sphere (LED matrix atlas, 30 droidmatrix fixtures). Works in 3D on the sphere, so there is no seam and no pole distortion. Every LED is a cell, its neighbours are the 8 nearest LEDs, so life runs on across the panel seams. The Pixelboss runs the simulation: one generation per beat, kicks seed blobs of life, hats sprinkle births, snares can wipe out a patch, a dead or frozen colony is reseeded on the downbeat. Newborn cells flash, colour shifts with age, dying cells leave trails. Player only (MadMapper shows a stand-in flicker). Use \"Test LED 1-8-64\" to check the matrix order: LED 1 white, LED 2-8 grey, LED 64 red.",
     "CREDIT": "Jonathan Bachrach & David Bizer aka Polydisco",
     "ISFVSN": "2",
     "CATEGORIES": [
@@ -397,7 +397,7 @@ vec3 duoDir(vec3 dir) {
 }
 
 // ---------- Audio ----------
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 float fftRaw(float x) {
     return clamp(IMG_NORM_PIXEL(mat_fft, vec2(clamp(x, 0.0, 1.0), 0.5)).r * mat_gain, 0.0, 1.5);

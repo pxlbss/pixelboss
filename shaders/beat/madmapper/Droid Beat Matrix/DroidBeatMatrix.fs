@@ -1,6 +1,6 @@
 /*{
     "RESOURCE_TYPE": "Material For MadMapper",
-    "DESCRIPTION": "Beat-reactive shader for the rhombic triacontahedron sphere (LED matrix atlas, 30 droidmatrix fixtures). Works in 3D on the sphere, so there is no seam and no pole distortion. Ripple: the last 2 s of the spectrum scroll down the ball (angle = frequency). Bloom: every kick drops a stone at a random spot and a coloured ring spreads from it. With the Droid Player the kicks come from its beat detection; elsewhere a 120 BPM clock gated by the bass stands in. Use \"Test LED 1-8-64\" to check the matrix order: LED 1 white, LED 2-8 grey, LED 64 red.",
+    "DESCRIPTION": "Beat-reactive shader for the rhombic triacontahedron sphere (LED matrix atlas, 30 droidmatrix fixtures). Works in 3D on the sphere, so there is no seam and no pole distortion. Ripple: the last 2 s of the spectrum scroll down the ball (angle = frequency). Bloom: every kick drops a stone at a random spot and a coloured ring spreads from it. With the Pixelboss the kicks come from its beat detection; elsewhere a 120 BPM clock gated by the bass stands in. Use \"Test LED 1-8-64\" to check the matrix order: LED 1 white, LED 2-8 grey, LED 64 red.",
     "CREDIT": "Jonathan Bachrach & David Bizer aka Polydisco",
     "ISFVSN": "2",
     "CATEGORIES": [
@@ -442,7 +442,7 @@ const float TAU = 6.28318531;
 
 // ---------- Duo: two spheres that correspond ----------
 
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 
 vec3 duoAxis() { float a = radians(mat_duo_angle); return vec3(cos(a), sin(a), 0.0); }   // line from A to B (horizontal)
@@ -652,7 +652,7 @@ vec4 duoPicture(vec2 texCoord) {
     dir = duoDir(dir);
 
     float t = TIME - 0.5 * duoShift();
-    // beat: from the Droid Player (detected kicks), otherwise a 120 BPM clock gated by the bass
+    // beat: from the Pixelboss (detected kicks), otherwise a 120 BPM clock gated by the bass
     float bassK = smoothstep(mat_thresh, mat_thresh + 0.35, (fftAt(0.02) + fftAt(0.05) + fftAt(0.09)) / 3.0);
     float cnt = hostBeat() ? mat_onset_count : floor(t * 2.0);
     float onset = hostBeat() ? mat_onset : bassK * exp(-fract(t * 2.0) * 6.0);

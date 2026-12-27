@@ -1,4 +1,4 @@
-# Droid Ferrofluid
+# Ferrofluid
 
 One black liquid, one magnet, one light: black and smooth until the bass makes a crown of spikes snap up and climb the ball in spirals · melts in breakdowns, locks solid on the drop
 

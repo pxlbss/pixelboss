@@ -1,4 +1,4 @@
-# Droid Lines
+# Lines
 
 10 precise, monochrome line patterns at LED width
 

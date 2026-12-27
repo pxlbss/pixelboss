@@ -479,7 +479,7 @@ vec3 duoDir(vec3 dir) {
 }
 
 // ---------- Audio ----------
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 float fftRaw(float x) {
     return clamp(IMG_NORM_PIXEL(mat_fft, vec2(clamp(x, 0.0, 1.0), 0.5)).r * mat_gain, 0.0, 1.5);
@@ -643,7 +643,7 @@ vec4 duoPicture(vec2 texCoord) {
     float high = (fftAt(0.55) + fftAt(0.70) + fftAt(0.85)) / 3.0;
     float bassK = smoothstep(mat_thresh, mat_thresh + 0.35, bass);
     float onset = hb ? mat_onset : bassK * exp(-fract(t * 2.0) * 6.0);
-    // spin phases: in the Droid Player they run as fast as their band is loud (MadMapper: steady)
+    // spin phases: in the Pixelboss they run as fast as their band is loud (MadMapper: steady)
     vec3 ph = (hb ? vec3(mat_spin_bass, mat_spin_mid, mat_spin_high) : vec3(t * 0.5)) * mat_speed + t * mat_idle;
     // kick whip: each recent kick throws the wheels forward, then they spring back
     float whip = 0.0;

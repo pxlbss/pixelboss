@@ -1,6 +1,6 @@
 # Pixelboss
 
-Audio-reactive shaders and a player for **Droid**, a mirrored LED sphere made of 30 rhombic panels (a rhombic triacontahedron) with 8 × 8 LEDs each.
+Audio-reactive shaders and a player for **Pixelbob**, a mirrored LED sphere made of 30 rhombic panels (a rhombic triacontahedron) with 8 × 8 LEDs each.
 
 A collaborative art project by **Jonathan Bachrach** & **David Bizer aka Polydisco**.
 
@@ -25,6 +25,10 @@ Open http://localhost:8000, pick a shader and play music. The live version is at
 
 Colour order GRB, 510 channels per universe. `hardware/Fallback Art-Net 40C3.json` holds this whole setup: Setup → Config backup → Import file…, then Load. Please ask us before you send to the spheres at an event: two senders at once make the LEDs flicker.
 
+### Power: 30 % at most
+
+**Do not run Pixelbob above 30 % brightness without asking us first.** Pixelboss starts at **25 %** (Setup → LED safety: *Power limit* and *Boost to* are both 0.25). If you drive the spheres with MadMapper or your own software, nothing limits the power for you: keep the output at or below 30 % yourself.
+
 ## Make your own shader
 
 1. Copy a folder in `shaders/`, for example `shaders/breath/`, and give it a new name.
@@ -33,7 +37,7 @@ Colour order GRB, 510 channels per universe. `hardware/Fallback Art-Net 40C3.jso
 4. Add a line to `shaders/tags.txt`, and to `shaders/help.txt` for new controls.
 5. Run `python3 tools/build.py` and reload the preview.
 
-`shaders/<name>/isf/` is the source. `madmapper/`, the READMEs of the shaders, `bodies/`, `player/shaders*/` and the shader lists in `web/` are generated: don't edit them.
+`shaders/<name>/isf/` is the source. (File names and MadMapper materials still start with "Droid", Pixelbob's working title.) `madmapper/`, the READMEs of the shaders, `bodies/`, `player/shaders*/` and the shader lists in `web/` are generated: don't edit them.
 
 Some shaders are written by a script in `tools/make_*.py` (Oil, Cornstarch, Ferrofluid, Figure, the Lubdub shaders and more). Change them there, run the script, then `tools/build.py`. For your own 3D model in Figure see `tools/make_figure_models.py`.
 

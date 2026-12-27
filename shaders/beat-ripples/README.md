@@ -1,4 +1,4 @@
-# Droid Beat Ripples
+# Beat Ripples
 
 The ball is a planet of water: every hit drops in its colour, the rings race round it, meet again on the far side and flash · they bend the light beneath like a lens · with two balls they cross over from one to the other
 

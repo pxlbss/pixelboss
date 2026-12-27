@@ -8,7 +8,7 @@ in the source the build stops, so a change to a shader cannot silently drop its 
 # shaders that are not generated for a body, with the reason (shown in the body's README)
 SKIP = {
     'rd12': {
-        'draw-sample': 'Droid Draw works on a quarter of an 8 × 8 panel',
+        'draw-sample': 'Pixelboss Draw works on a quarter of an 8 × 8 panel',
     },
 }
 

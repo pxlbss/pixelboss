@@ -1,4 +1,4 @@
-# Droid Illusion
+# Illusion
 
 3D illusions: lattice, warp tunnel, sonar shells, gyroid, cube cage, voxels, helix, starfield flowing through both spheres. Best with 2 Balls · auto cycle
 

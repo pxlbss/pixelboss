@@ -163,7 +163,7 @@ function render() {
   const me = s.players[SLOT], other = s.players[1 - SLOT], two = me.joined && other.joined, pac = s.kind === 'pacman';
   document.documentElement.style.setProperty('--c', cols[SLOT]);
   $('who').textContent = NAMES[SLOT];
-  document.title = pac ? 'Droid Pac-Man' : 'Droid Snake';
+  document.title = pac ? 'Pixelbob Pac-Man' : 'Pixelbob Snake';
   $('padB').classList.toggle('hide', !pac); $('pads').classList.toggle('three', pac);
   const hearts = n => '♥'.repeat(Math.max(0, n)) || '–';
   if (pac) $('score').innerHTML = `<strong>${me.score}</strong> <span style="color:var(--c)">${hearts(me.lives)}</span>` + (two ? ` · <span style="color:${cols[1 - SLOT]}">${other.score}</span>` : '');

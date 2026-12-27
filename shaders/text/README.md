@@ -1,4 +1,4 @@
-# Droid Text
+# Text
 
 PAPALAPAP in pixel letters looping round the sphere: equator, tilted ring, twin rings, stack, over the top, gyro, zone belts, tumble, spiral
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pixelboss: runs the Droid shaders on the sphere without MadMapper.
+"""Pixelboss: runs the shaders on Pixelbob, the LED sphere, without MadMapper.
 
     python DroidPlayer.py              start, open the control page
     python DroidPlayer.py --headless   start without opening a browser (installation PC)

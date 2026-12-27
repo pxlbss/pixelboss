@@ -1,4 +1,4 @@
-# Droid Phase
+# Phase
 
 Phase music after Steve Reich: two voices of the same rhythm cell drift apart step by step and back to unison
 

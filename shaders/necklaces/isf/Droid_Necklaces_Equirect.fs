@@ -402,7 +402,7 @@ vec3 duoDir(vec3 dir) {
 }
 
 // ---------- Audio ----------
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 float fftRaw(float x) {
     return clamp(IMG_NORM_PIXEL(mat_fft, vec2(clamp(x, 0.0, 1.0), 0.5)).r * mat_gain, 0.0, 1.5);
@@ -510,7 +510,7 @@ vec4 duoPicture(vec2 texCoord) {
     float u = fract(bar);
     float bassK = smoothstep(mat_thresh, mat_thresh + 0.35, (fftAt(0.02) + fftAt(0.05) + fftAt(0.09)) / 3.0);
     float level = (fftAt(0.03) + fftAt(0.15) + fftAt(0.35) + fftAt(0.6)) * 0.25;
-    // instruments: Droid Player hits, otherwise rough stand-ins
+    // instruments: Pixelboss hits, otherwise rough stand-ins
     vec3 act = hb ? vec3(mat_kick_act, mat_snare_act, mat_hat_act) : vec3(1.0);
     vec3 pulse = hb ? vec3(mat_kick, mat_snare, mat_hat) : vec3(bassK, 0.0, 0.0);
 

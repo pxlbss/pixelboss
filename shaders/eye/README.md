@@ -1,4 +1,4 @@
-# Droid Eye
+# Eye
 
 The eye of the 40C3 logo: echo lines in its shape over the whole ball, one eye in every panel that lies on its side, a crowd that follows one point, or big eyes going round · blinks, looks around, lashes jump on the kick · auto cycle
 

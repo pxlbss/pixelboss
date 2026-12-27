@@ -1,4 +1,4 @@
-# Droid Scan
+# Scan
 
 Sound-reactive planes from Lines: kick, bass or level drive vertical and horizontal scans, wobble follows the music, BZA mode fires a plane per kick and bass hit and rings on claps
 

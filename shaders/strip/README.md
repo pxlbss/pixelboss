@@ -1,4 +1,4 @@
-# Droid Strip
+# Strip
 
 Scott Lawson's audio-reactive LED strip on the ball: Spectrum, Scroll and Energy, mirrored round an origin
 

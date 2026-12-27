@@ -428,7 +428,7 @@ const float TAU = 6.28318531;
 
 // ---------- auto cycle: one step every "Cycle Beats" (1 beat = 0.5 s, 120 BPM) ----------
 
-// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+// Pixelboss beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
 bool hostBeat() { return mat_host_beat && mat_kicks; }
 
 float cyX() { return TIME * 2.0 / max(mat_cycle_beats, 1.0); }
@@ -732,7 +732,7 @@ vec4 strobeShade(vec3 dir, int pi) {
     float s = mat_sync ? (TIME - 0.5 * duoShift() / max(mat_speed, 0.01)) * mat_speed * 2.0 : (TIME - 0.5 * duoShift() / max(mat_speed, 0.01)) * mat_speed * 2.0;                            // in beats
     float bass = (fftAt(0.02) + fftAt(0.05) + fftAt(0.09)) / 3.0;
     float kick = smoothstep(mat_thresh, mat_thresh + 0.35, bass);
-    if (hostBeat()) kick = mat_onset;              // Droid Player: the detected kick
+    if (hostBeat()) kick = mat_onset;              // Pixelboss: the detected kick
     float rate = rateBeats();
     float w = mat_width * LEDU * 0.5;
     int cnt = int(mat_count);

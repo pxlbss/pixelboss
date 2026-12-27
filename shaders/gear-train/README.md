@@ -1,4 +1,4 @@
-# Droid Gear Train
+# Gear Train
 
 Five meshing gears tick to the beat and come round at different rates · polyrhythm as clockwork, one gear per instrument
 

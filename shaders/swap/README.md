@@ -1,4 +1,4 @@
-# Droid Swap
+# Swap
 
 Made for two spheres: there is only light for one ball, and both share it · on every beat glowing panels close on one sphere and pop open at the same place on the other · panel by panel, halves, rows, stars, scattered
 

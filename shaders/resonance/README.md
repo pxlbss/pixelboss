@@ -1,4 +1,4 @@
-# Droid Resonance
+# Resonance
 
 The ball rings like a struck bell: each band of the music drives a spherical standing wave, kicks snap the patterns
 

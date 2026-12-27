@@ -169,7 +169,7 @@ def build_one(slug):
     desc = head_for_doc.get('DESCRIPTION', '')
     desc = re.sub(r'\s*\((?:equirect|LED atlas|LED matrix atlas)[^)]*\)', '', desc)
     rows = '\n'.join(f'| {m} | `isf/Droid_{compact}_{m}.fs` | `madmapper/Droid {name} {m}/` | {MAP_INFO[m]} |' for m in found)
-    readme = f"""# Droid {name}
+    readme = f"""# {name}
 
 {meta['summary']}
 

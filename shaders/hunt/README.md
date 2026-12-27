@@ -1,4 +1,4 @@
-# Droid Hunt
+# Hunt
 
 A glowing jelly creature roams the sphere and engulfs seeds while comet-like hunters with light tails chase it, all sound-reactive
 

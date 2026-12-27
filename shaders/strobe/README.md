@@ -1,4 +1,4 @@
-# Droid Strobe
+# Strobe
 
 3D strobe flashes racing through the body: sweeps, bursts, comets, lightning, panel strobe, shatter · auto cycle
 
