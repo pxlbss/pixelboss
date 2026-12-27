@@ -1,0 +1,622 @@
+/*{
+    "RESOURCE_TYPE": "Material For MadMapper",
+    "DESCRIPTION": "A drum machine wrapped round the ball: shader for the rhombic dodecahedron (12 panels of 10 × 10) (equirect mapping, north pole = hanging point). Works in 3D on the sphere, so there is no seam and no pole distortion. Five rings are circular step sequencers with 8, 7, 5, 3 and 4 steps (Euclidean patterns), one playhead turn per bar, so they tick in polyrhythm and meet on the downbeat. Each ring belongs to an instrument (hats, snare, level, snare, kick) and fades when it drops out; a hit bead flashes, brighter when the instrument really hits, and sends a ripple over the ball.",
+    "CREDIT": "Jonathan Bachrach & David Bizer aka Polydisco",
+    "ISFVSN": "2",
+    "CATEGORIES": [
+        "Generator",
+        "Audio Reactive"
+    ],
+    "INPUTS": [
+        {
+            "NAME": "mat_fft",
+            "LABEL": "Audio/Spectrum",
+            "TYPE": "audioFFT",
+            "MAX": 32
+        },
+        {
+            "NAME": "mat_gain",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 6.0,
+            "DEFAULT": 1.2,
+            "LABEL": "Audio/Gain"
+        },
+        {
+            "NAME": "mat_thresh",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.15,
+            "LABEL": "Audio/Bass Threshold"
+        },
+        {
+            "NAME": "mat_kicks",
+            "TYPE": "bool",
+            "DEFAULT": true,
+            "LABEL": "Audio/Detected Kicks"
+        },
+        {
+            "NAME": "mat_follow",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 2.0,
+            "DEFAULT": 0.7,
+            "LABEL": "Audio/Rings Follow Instruments"
+        },
+        {
+            "NAME": "mat_hitboost",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 6.0,
+            "DEFAULT": 0.8,
+            "LABEL": "Audio/Hit Boost"
+        },
+        {
+            "NAME": "mat_host_beat",
+            "TYPE": "bool",
+            "DEFAULT": false,
+            "LABEL": "Beat/From Player"
+        },
+        {
+            "NAME": "mat_kick",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.0,
+            "LABEL": "Beat/Kick"
+        },
+        {
+            "NAME": "mat_kick_age",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 10.0,
+            "DEFAULT": 10.0,
+            "LABEL": "Beat/Kick Age"
+        },
+        {
+            "NAME": "mat_kick_act",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 1.0,
+            "LABEL": "Beat/Kick Activity"
+        },
+        {
+            "NAME": "mat_snare",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.0,
+            "LABEL": "Beat/Snare"
+        },
+        {
+            "NAME": "mat_snare_age",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 10.0,
+            "DEFAULT": 10.0,
+            "LABEL": "Beat/Snare Age"
+        },
+        {
+            "NAME": "mat_snare_act",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 1.0,
+            "LABEL": "Beat/Snare Activity"
+        },
+        {
+            "NAME": "mat_hat",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.0,
+            "LABEL": "Beat/Hat"
+        },
+        {
+            "NAME": "mat_hat_age",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 10.0,
+            "DEFAULT": 10.0,
+            "LABEL": "Beat/Hat Age"
+        },
+        {
+            "NAME": "mat_hat_act",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 1.0,
+            "LABEL": "Beat/Hat Activity"
+        },
+        {
+            "NAME": "mat_rings",
+            "TYPE": "float",
+            "MIN": 1.0,
+            "MAX": 5.0,
+            "DEFAULT": 5.0,
+            "LABEL": "Necklace/Rings"
+        },
+        {
+            "NAME": "mat_bead",
+            "TYPE": "float",
+            "MIN": 0.4,
+            "MAX": 2.0,
+            "DEFAULT": 1.0,
+            "LABEL": "Necklace/Bead Size"
+        },
+        {
+            "NAME": "mat_ripple",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.5,
+            "DEFAULT": 0.8,
+            "LABEL": "Necklace/Ripples"
+        },
+        {
+            "NAME": "mat_rspeed",
+            "TYPE": "float",
+            "MIN": 0.3,
+            "MAX": 3.0,
+            "DEFAULT": 1.0,
+            "LABEL": "Necklace/Ripple Speed"
+        },
+        {
+            "NAME": "mat_tick",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 2.5,
+            "DEFAULT": 0.0,
+            "LABEL": "Necklace/Ticking Playhead"
+        },
+        {
+            "NAME": "mat_bars",
+            "TYPE": "float",
+            "MIN": 1.0,
+            "MAX": 4.0,
+            "DEFAULT": 1.0,
+            "LABEL": "Necklace/Bars Per Turn"
+        },
+        {
+            "NAME": "mat_tilt",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.25,
+            "LABEL": "Necklace/Axis Tilt"
+        },
+        {
+            "NAME": "mat_spin",
+            "TYPE": "float",
+            "MIN": -1.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.05,
+            "LABEL": "Motion/Spin"
+        },
+        {
+            "NAME": "mat_hue",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.0,
+            "LABEL": "Color/Hue"
+        },
+        {
+            "NAME": "mat_spread",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.7,
+            "LABEL": "Color/Ring Spread"
+        },
+        {
+            "NAME": "mat_sat",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.9,
+            "LABEL": "Color/Saturation"
+        },
+        {
+            "NAME": "mat_bright",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 2.0,
+            "DEFAULT": 1.0,
+            "LABEL": "Master/Brightness"
+        },
+        {
+            "NAME": "mat_base",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 0.5,
+            "DEFAULT": 0.02,
+            "LABEL": "Master/Base Glow"
+        },
+        {
+            "LABEL": "Duo/Role",
+            "NAME": "mat_duo_role",
+            "TYPE": "long",
+            "VALUES": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "LABELS": [
+                "Single",
+                "Sphere A",
+                "Sphere B",
+                "Centre"
+            ],
+            "DEFAULT": 0
+        },
+        {
+            "LABEL": "Duo/Mode",
+            "NAME": "mat_duo_mode",
+            "TYPE": "long",
+            "VALUES": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "LABELS": [
+                "Shared Space",
+                "Mirror",
+                "Echo",
+                "Unison",
+                "Call & Response",
+                "Split Frequencies",
+                "Handover"
+            ],
+            "DEFAULT": 0
+        },
+        {
+            "LABEL": "Duo/Distance",
+            "NAME": "mat_duo_dist",
+            "TYPE": "float",
+            "MIN": 2.0,
+            "MAX": 10.0,
+            "DEFAULT": 3.0
+        },
+        {
+            "LABEL": "Duo/Axis Angle",
+            "NAME": "mat_duo_angle",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 360.0,
+            "DEFAULT": 0.0
+        },
+        {
+            "LABEL": "Duo/Echo Beats",
+            "NAME": "mat_duo_echo",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 16.0,
+            "DEFAULT": 2.0
+        },
+        {
+            "LABEL": "Duo/Turn Kicks",
+            "NAME": "mat_duo_turn",
+            "TYPE": "float",
+            "MIN": 1.0,
+            "MAX": 16.0,
+            "DEFAULT": 1.0
+        },
+        {
+            "LABEL": "Duo/Handover Beats",
+            "NAME": "mat_duo_pass",
+            "TYPE": "float",
+            "MIN": 2.0,
+            "MAX": 64.0,
+            "DEFAULT": 8.0
+        },
+        {
+            "LABEL": "Duo/Contrast",
+            "NAME": "mat_duo_contrast",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.9
+        },
+        {
+            "LABEL": "Duo/Beat Clock (player)",
+            "NAME": "mat_duo_host_beat",
+            "TYPE": "float",
+            "MIN": -1.0,
+            "MAX": 1000000.0,
+            "DEFAULT": -1.0
+        },
+        {
+            "LABEL": "Duo/Kick Clock (player)",
+            "NAME": "mat_duo_host_kick",
+            "TYPE": "float",
+            "MIN": -1.0,
+            "MAX": 1000000.0,
+            "DEFAULT": -1.0
+        },
+        {
+            "NAME": "mat_flipy",
+            "TYPE": "bool",
+            "DEFAULT": false,
+            "LABEL": "Mapping/Flip Y"
+        }
+    ]
+}*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const float PI  = 3.14159265;
+const float TAU = 6.28318531;
+
+// ---------- Duo: two spheres that correspond ----------
+vec3 duoAxis() { float a = radians(mat_duo_angle); return vec3(cos(a), sin(a), 0.0); }   // line from A to B (horizontal)
+vec3 duoCenter(int role) {                                   // world position of a sphere (radius 1)
+    if (role == 1) return -duoAxis() * mat_duo_dist * 0.5;
+    if (role == 2) return  duoAxis() * mat_duo_dist * 0.5;
+    return vec3(0.0);
+}
+bool duoShared() { return mat_duo_role > 0 && mat_duo_mode == 0; }
+// turns this sphere's direction + time into the world point + time the effect is evaluated at
+vec3 duoPoint(vec3 dir, inout float s) {
+    if (mat_duo_role == 0) return dir;
+    if (mat_duo_mode == 0) return duoCenter(mat_duo_role) + dir;                       // shared space
+    if (mat_duo_role == 2 && mat_duo_mode == 1) { vec3 a = duoAxis(); return dir - 2.0 * dot(dir, a) * a; }   // mirror
+    if (mat_duo_role >= 2 && mat_duo_mode == 2) s -= mat_duo_echo * (mat_duo_role == 3 ? 0.5 : 1.0);   // echo (the centre body: half the delay)
+    return dir;
+}
+
+float duoShift() { return (mat_duo_role >= 2 && mat_duo_mode == 2) ? mat_duo_echo * (mat_duo_role == 3 ? 0.5 : 1.0) : 0.0; }   // echo, in beats (centre body: half)
+vec3 duoTurn(vec3 d, float deg) { float a = radians(deg), c = cos(a), s = sin(a); return vec3(c * d.x - s * d.y, s * d.x + c * d.y, d.z); }   // around the vertical axis
+vec3 duoDir(vec3 dir) {
+    if (mat_duo_role == 0) return dir;
+    if (mat_duo_mode == 0) return duoTurn(dir, mat_duo_role == 2 ? 180.0 : mat_duo_role == 3 ? 90.0 : 0.0);   // shared: A shows the front of the pattern, B the back, undistorted; what leaves A on the right enters B on the left
+    if (mat_duo_mode == 1 && mat_duo_role == 2) { vec3 a = duoAxis(); return dir - 2.0 * dot(dir, a) * a; }   // mirror
+    return dir;
+}
+
+// ---------- Audio ----------
+// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+bool hostBeat() { return mat_host_beat && mat_kicks; }
+float fftRaw(float x) {
+    return clamp(IMG_NORM_PIXEL(mat_fft, vec2(clamp(x, 0.0, 1.0), 0.5)).r * mat_gain, 0.0, 1.5);
+}
+// >>> duo modes: generated by tools/duo.py
+// Duo Modes 4 to 6: both spheres show the same shader, but take turns, share the music, or pass the energy on
+vec3 gDuoDir = vec3(0.0, 0.0, 1.0);                          // true place of this LED on its sphere
+bool gDuoLit = false;                                        // a picture, not a test pattern
+bool duoPlay() { return mat_duo_role > 0 && mat_duo_mode > 3; }
+// whose turn it is (x: 1 = A, 2 = B), for how long (y), and how long a turn lasts (z)
+vec3 duoWho() {
+    bool call = mat_duo_mode == 4;
+    float n = call ? max(floor(mat_duo_turn + 0.5), 1.0) : max(floor(mat_duo_pass + 0.5), 2.0);
+    float host = call ? mat_duo_host_kick : mat_duo_host_beat, c = host >= 0.0 ? host : TIME * 2.0;
+    float k = floor((c + 0.001) / n);
+    return vec3(1.0 + mod(k, 2.0), max(c - k * n, 0.0), n);
+}
+// how much of the music a sphere hears
+float duoHear(int role) {
+    if (mat_duo_mode == 5) return 1.0;
+    vec3 w = duoWho();
+    if (role == 3) return 0.7;
+    bool mine = abs(float(role) - w.x) < 0.5;
+    if (mat_duo_mode == 4) return mine ? 1.0 : 1.0 - 0.95 * mat_duo_contrast;
+    return mine ? max(mix(0.55, 1.15, w.y / w.z), 1.15 * exp(-w.y * 0.5)) : 1.0 - 0.95 * mat_duo_contrast;
+}
+float fftAt(float x) {
+    if (!duoPlay()) return fftRaw(x);
+    if (mat_duo_mode == 5) {                                 // A dances to the bass alone, B to the hi-hats alone: what a shader does on a kick, B does on a hat
+        if (mat_duo_role == 1) return fftRaw(clamp(x, 0.0, 1.0) * 0.35);
+        if (mat_duo_role == 2) return min(fftRaw(0.64 + 0.3 * clamp(x, 0.0, 1.0)) * 1.4, 1.5);
+        return fftRaw(0.2 + 0.4 * clamp(x, 0.0, 1.0));
+    }
+    return min(fftRaw(x) * duoHear(mat_duo_role), 1.5);
+}
+// <<< duo modes
+vec3 dirFromHash(float n) {                                     // a random direction
+    float h1 = fract(sin(n * 12.9898 + 4.1) * 43758.5453), h2 = fract(sin(n * 78.233 + 1.7) * 24634.6345);
+    float z = h1 * 2.0 - 1.0, a = h2 * TAU, r = sqrt(max(0.0, 1.0 - z * z));
+    return vec3(r * cos(a), r * sin(a), z);
+}
+
+// ---------- helpers ----------
+vec3 hsv(float h, float s, float v) {
+    vec3 p = abs(fract(vec3(h) + vec3(0.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
+    return v * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), s);
+}
+float hash3(vec3 p) {
+    p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+    p *= 17.0;
+    return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+float vnoise(vec3 x) {
+    vec3 i = floor(x);
+    vec3 f = fract(x);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(hash3(i + vec3(0, 0, 0)), hash3(i + vec3(1, 0, 0)), f.x),
+                   mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
+               mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x),
+                   mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+float fbm(vec3 p) {
+    float a = 0.5, s = 0.0;
+    for (int i = 0; i < 4; i++) { s += a * vnoise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; }
+    return s;
+}
+vec3 rotZ(vec3 p, float a) {
+    float c = cos(a), s = sin(a);
+    return vec3(c * p.x - s * p.y, s * p.x + c * p.y, p.z);
+}
+
+// the 12 five-fold corners of the body in equirect coordinates (north pole = hanging point)
+vec3 spike(int i) {   // the 6 corners where 4 panels meet
+    if (i == 0) return vec3(0.0000, 0.0000, 1.0000);
+    if (i == 1) return vec3(0.0000, 0.0000, -1.0000);
+    if (i == 2) return vec3(0.0000, -1.0000, 0.0000);
+    if (i == 3) return vec3(1.0000, 0.0000, 0.0000);
+    if (i == 4) return vec3(0.0000, 1.0000, 0.0000);
+    return vec3(-1.0000, 0.0000, 0.0000);
+}
+
+vec4 duoPicture(vec2 texCoord) {
+    vec2 tc = texCoord;
+    if (mat_flipy) tc.y = 1.0 - tc.y;
+
+    // equirect -> direction on the sphere (same frame as the fixture file)
+    float lon = (tc.x - 0.5) * TAU;
+    float lat = (tc.y - 0.5) * PI;
+    vec3 dir = vec3(cos(lat) * sin(lon), -cos(lat) * cos(lon), sin(lat));
+    gDuoDir = dir; gDuoLit = true;                             // duo modes: the place before any Duo turn
+    float colat = acos(clamp(dir.z, -1.0, 1.0)) / PI;          // 0 = hanging point, 1 = bottom
+
+    dir = duoDir(dir);
+
+    float t = TIME - 0.5 * duoShift();
+    bool hb = hostBeat();
+    float beats = t * 2.0;                                       // 1 beat = 0.5 TIME (follows BPM Sync / Auto BPM)
+    float bar = beats / (4.0 * floor(mat_bars + 0.5));           // playhead turns
+    float u = fract(bar);
+    float bassK = smoothstep(mat_thresh, mat_thresh + 0.35, (fftAt(0.02) + fftAt(0.05) + fftAt(0.09)) / 3.0);
+    float level = (fftAt(0.03) + fftAt(0.15) + fftAt(0.35) + fftAt(0.6)) * 0.25;
+    // instruments: Droid Player hits, otherwise rough stand-ins
+    vec3 act = hb ? vec3(mat_kick_act, mat_snare_act, mat_hat_act) : vec3(1.0);
+    vec3 pulse = hb ? vec3(mat_kick, mat_snare, mat_hat) : vec3(bassK, 0.0, 0.0);
+
+    // the necklaces sit round this axis (slowly turning, a little tilted from the hanging point)
+    vec3 ax = normalize(vec3(sin(mat_tilt) * cos(t * 0.04), sin(mat_tilt) * sin(t * 0.04), cos(mat_tilt)));
+    vec3 e1 = normalize(cross(abs(ax.z) < 0.9 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0), ax));
+    vec3 e2 = cross(ax, e1);
+    lon = atan(dot(dir, e2), dot(dir, e1)) / TAU + t * mat_spin * 0.05;   // 0..1 around
+    float cl = acos(clamp(dot(dir, ax), -1.0, 1.0)) / PI;                       // 0 top .. 1 bottom
+
+    int nr = int(mat_rings + 0.5);
+    vec3 col = vec3(0.0);
+    for (int r = 0; r < 5; r++) {
+        if (r >= nr) break;
+        float fr = float(r);
+        // ring r: steps, hits (Euclidean), instrument (0 kick, 1 snare, 2 hat, 3 level)
+        float n = (r == 0) ? 8.0 : (r == 1) ? 7.0 : (r == 2) ? 5.0 : (r == 3) ? 3.0 : 4.0;
+        float k = (r == 0) ? 5.0 : (r == 1) ? 3.0 : (r == 2) ? 3.0 : (r == 3) ? 2.0 : 4.0;
+        int ins = (r == 0) ? 2 : (r == 1) ? 1 : (r == 2) ? 3 : (r == 3) ? 1 : 0;
+        float a = ins == 0 ? act.x : ins == 1 ? act.y : ins == 2 ? act.z : clamp(level * 1.6, 0.0, 1.0);
+        float p = ins == 0 ? pulse.x : ins == 1 ? pulse.y : ins == 2 ? pulse.z : 0.0;
+        float on = mix(1.0, 0.15 + 0.85 * a, mat_follow);       // the ring fades when its instrument is silent
+        float rc = (float(nr - 1 - r) + 0.5) / float(nr) * 0.84 + 0.08;   // ring latitude (first ring at the top)
+        rc = 1.0 - rc;
+        float off = fr * 0.137;                                  // rings start a little rotated against each other
+        float hue = mat_hue + mat_spread * fr / 5.0;
+        // playhead
+        float s = u * n;
+        float cur = floor(s), fs = fract(s);
+        float head = mix(u, (cur + smoothstep(0.0, 0.25, fs)) / n, mat_tick);
+        float dh = fract(lon - off - head + 0.5) - 0.5;
+        float dl = cl - rc;
+        float ringLine = exp(-dl * dl / 0.0006);
+        col += hsv(hue, mat_sat, ringLine * 0.12 * on);
+        col += hsv(hue, mat_sat * 0.4, exp(-(dh * dh * 400.0 + dl * dl / 0.0012)) * 0.9 * on);   // the playhead
+        // beads: Euclidean hits are big and coloured, rests are small dots
+        float j = floor(fract(lon - off) * n + 0.5);
+        float hit = step(0.5, mod(j * k, n) < k ? 1.0 : 0.0);      // Euclidean (Bjorklund-like) pattern
+        float bp = fract(lon - off) * n - j;                       // offset from the bead centre, in steps
+        float bd = bp * bp / (0.012 * mat_bead * mat_bead) * n * n * 0.01 + dl * dl / (0.0011 * mat_bead * mat_bead);
+        float since = fract((s - mod(j, n)) / n) * n;            // steps since the playhead passed this bead
+        float tsince = since * 4.0 * floor(mat_bars + 0.5) / n * 0.5;   // in TIME
+        float flash = exp(-tsince * 4.0) * (1.0 + mat_hitboost * p * 2.0);
+        float bead = exp(-bd) * (hit > 0.5 ? (0.35 + 1.6 * flash) : 0.12);
+        col += hsv(hue + (hit > 0.5 ? 0.0 : 0.5), mat_sat, bead * on);
+        // ripples: the last hit bead of this ring sends a wave over the ball
+        for (int q = 0; q < 2; q++) {
+            float jq = cur - float(q);                           // the step the playhead passed q steps ago
+            float jm = mod(jq, n);
+            if (mod(jm * k, n) >= k) continue;                   // a rest: no ripple
+            float ago = (fs + float(q)) * 4.0 * floor(mat_bars + 0.5) / n * 0.5;   // TIME since that hit
+            float ang = (jm / n + off - t * mat_spin * 0.05) * TAU;
+            vec3 bpos = normalize(ax * cos(rc * PI) + (e1 * cos(ang) + e2 * sin(ang)) * sin(rc * PI));
+            float dd = acos(clamp(dot(dir, bpos), -1.0, 1.0));
+            float rr = (dd - ago * 1.8 * mat_rspeed) / 0.09;
+            col += mat_ripple * on * hsv(hue + 0.08, mat_sat, exp(-rr * rr) * exp(-ago * 2.2) * (0.6 + mat_hitboost * p));
+        }
+    }
+    col += mat_base * hsv(mat_hue, mat_sat, 1.0);
+    col = 1.0 - exp(-col * 1.4 * mat_bright);                   // soft limit
+    return vec4(col, 1.0);
+}
+
+// >>> duo modes: generated by tools/duo.py
+// the light of the mode, over the finished picture, so it also shows in shaders that hardly listen to the music
+vec3 duoLight(vec3 c) {
+    float k = mat_duo_contrast;
+    vec3 ax = vec3(cos(radians(mat_duo_angle)), sin(radians(mat_duo_angle)), 0.0);      // from A to B
+    if (mat_duo_mode == 5) {
+        float lo = (fftRaw(0.02) + fftRaw(0.05) + fftRaw(0.09)) / 3.0;
+        float mi = (fftRaw(0.25) + fftRaw(0.32) + fftRaw(0.4)) / 3.0;
+        float hi = (fftRaw(0.66) + fftRaw(0.72) + fftRaw(0.8)) / 3.0;
+        float on = smoothstep(0.03, 0.15, (lo + mi + hi) / 3.0) * k;                       // in silence both are simply lit
+        if (mat_duo_role == 1) return c * mix(1.0, 0.2 + 1.15 * smoothstep(0.1, 0.9, lo), on);        // A: heavy, the whole ball at once
+        if (mat_duo_role == 3) return c * mix(1.0, 0.4 + 0.8 * smoothstep(0.1, 0.8, mi), on);
+        vec3 q = floor(gDuoDir * 13.0) + 0.5;                                                         // B: nervous, small patches glitter
+        float h = fract(sin(dot(q, vec3(12.99, 78.23, 37.72)) + mod(floor(TIME * 16.0), 512.0) * 4.13) * 43758.5453);
+        return c * mix(1.0, (0.25 + 1.2 * smoothstep(0.05, 0.7, hi)) * (0.5 + 1.6 * h * h), on);
+    }
+    vec3 w = duoWho();
+    bool mine = abs(float(mat_duo_role) - w.x) < 0.5;
+    if (mat_duo_mode == 4) {                                 // one speaks and flares up, the other listens in the dark
+        if (mat_duo_role == 3) return c * mix(1.0, 0.45 + 0.6 * exp(-w.y * 3.5), k);
+        return c * mix(1.0, mine ? 1.0 + 0.5 * exp(-w.y * 3.5) : 0.04 + 0.7 * exp(-w.y * 6.0), k);
+    }
+    // Handover: the energy grows on one sphere, gathers on the side that faces the other, jumps over and bursts there
+    float l, edge = 0.0;
+    if (mat_duo_role == 3) {                                 // a body in the middle: the spark crosses it
+        bool soon = w.y > w.z * 0.5;
+        float q = soon ? w.y - w.z : w.y;
+        float s = dot(gDuoDir, ax) * ((w.x < 1.5) == soon ? 1.0 : -1.0);
+        edge = exp(-pow((s - q * 4.0) / 0.3, 2.0));
+        l = 0.3;
+    } else {
+        float s = dot(gDuoDir, ax) * (mat_duo_role == 1 ? 1.0 : -1.0);                     // 1 = the side that faces the other sphere
+        if (mine) {
+            float f = 1.15 - 2.3 * min(w.y / 0.8, 1.0);                                     // the spark runs in from the near side
+            float lit = smoothstep(f - 0.12, f + 0.12, s);
+            edge = exp(-pow((s - f) / 0.16, 2.0)) * (1.0 - smoothstep(0.6, 0.9, w.y));
+            l = (0.4 + 0.6 * w.y / w.z + 1.0 * exp(-w.y * 1.1)) * lit;                      // burst, calm down, charge again
+            float e = clamp(w.y - w.z + 1.0, 0.0, 1.0), g = -1.2 + 2.3 * e * e;             // the last beat: everything moves to the near side
+            l *= smoothstep(g - 0.12, g + 0.12, s) * (1.0 + 0.9 * e);
+            edge = max(edge, e * exp(-pow((s - g) / 0.16, 2.0)));
+        } else l = 0.04;                                      // empty, waits for the spark
+    }
+    vec3 spark = mix(vec3(1.0), c / max(max(c.r, max(c.g, c.b)), 1e-3), 0.35);
+    return c * mix(1.0, l, k) + spark * edge * 0.6 * k * min(mat_bright, 1.0);
+}
+vec4 materialColorForPixel(vec2 texCoord) {
+    vec4 c = duoPicture(texCoord);
+    if (gDuoLit && duoPlay()) c.rgb = duoLight(c.rgb);
+    return c;
+}
+// <<< duo modes

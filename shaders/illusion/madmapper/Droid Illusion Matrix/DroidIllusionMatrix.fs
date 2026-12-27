@@ -1,0 +1,857 @@
+/*{
+    "RESOURCE_TYPE": "Material For MadMapper",
+    "DESCRIPTION": "3D illusions for one or two rhombic triacontahedron spheres (LED matrix atlas, 30 droidmatrix fixtures). Volumetric structures live in one shared 3D space and the sphere surfaces show their cross sections: dot lattice, warp tunnel, sonar shells, gyroid, cube cage, voxels, double helix, starfield. Everything flows through both spheres. Set Role = Sphere A / Sphere B per sphere. Use \"Test LED 1-8-64\" to check the matrix order: LED 1 white, LED 2-8 grey, LED 64 red. Auto Cycle steps through the 8 effects. One step every \"Cycle Beats\" (1 beat = 0.5 s).",
+    "CREDIT": "Jonathan Bachrach & David Bizer aka Polydisco",
+    "ISFVSN": "2",
+    "CATEGORIES": [
+        "Generator",
+        "Audio Reactive"
+    ],
+    "INPUTS": [
+        {
+            "LABEL": "Illusion/Effect",
+            "NAME": "mat_effect",
+            "TYPE": "long",
+            "VALUES": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ],
+            "LABELS": [
+                "Dot Lattice",
+                "Warp Tunnel",
+                "Sonar Shells",
+                "Gyroid",
+                "Cube Cage",
+                "Voxels",
+                "Helix",
+                "Starfield"
+            ],
+            "DEFAULT": 0
+        },
+        {
+            "LABEL": "Illusion/Auto Cycle",
+            "NAME": "mat_cycle",
+            "TYPE": "bool",
+            "DEFAULT": false
+        },
+        {
+            "LABEL": "Illusion/Cycle Beats",
+            "NAME": "mat_cycle_beats",
+            "TYPE": "float",
+            "DEFAULT": 16.0,
+            "MIN": 2.0,
+            "MAX": 64.0
+        },
+        {
+            "LABEL": "Illusion/Scale",
+            "NAME": "mat_scale",
+            "TYPE": "float",
+            "MIN": 0.3,
+            "MAX": 2.0,
+            "DEFAULT": 0.7
+        },
+        {
+            "LABEL": "Illusion/Tumble",
+            "NAME": "mat_tumble",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 2.0,
+            "DEFAULT": 0.5
+        },
+        {
+            "LABEL": "Illusion/Flow",
+            "NAME": "mat_flow",
+            "TYPE": "float",
+            "MIN": -3.0,
+            "MAX": 3.0,
+            "DEFAULT": 1.0
+        },
+        {
+            "LABEL": "Illusion/Count",
+            "NAME": "mat_count",
+            "TYPE": "float",
+            "MIN": 1.0,
+            "MAX": 4.0,
+            "DEFAULT": 2.0
+        },
+        {
+            "LABEL": "Illusion/Density",
+            "NAME": "mat_density",
+            "TYPE": "float",
+            "MIN": 0.05,
+            "MAX": 1.0,
+            "DEFAULT": 0.35
+        },
+        {
+            "LABEL": "Illusion/Tail",
+            "NAME": "mat_tail",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.5
+        },
+        {
+            "LABEL": "Illusion/Rate Beats",
+            "NAME": "mat_rate",
+            "TYPE": "float",
+            "MIN": 0.25,
+            "MAX": 16.0,
+            "DEFAULT": 1.0
+        },
+        {
+            "LABEL": "Look/Width (LEDs)",
+            "NAME": "mat_width",
+            "TYPE": "float",
+            "MIN": 0.5,
+            "MAX": 6.0,
+            "DEFAULT": 1.5
+        },
+        {
+            "LABEL": "Look/Softness",
+            "NAME": "mat_soft",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.3
+        },
+        {
+            "LABEL": "Look/Glow",
+            "NAME": "mat_glow",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.4
+        },
+        {
+            "LABEL": "Duo/Role",
+            "NAME": "mat_duo_role",
+            "TYPE": "long",
+            "VALUES": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "LABELS": [
+                "Single",
+                "Sphere A",
+                "Sphere B",
+                "Centre"
+            ],
+            "DEFAULT": 0
+        },
+        {
+            "LABEL": "Duo/Mode",
+            "NAME": "mat_duo_mode",
+            "TYPE": "long",
+            "VALUES": [
+                0,
+                4,
+                5,
+                6
+            ],
+            "LABELS": [
+                "Shared Space",
+                "Call & Response",
+                "Split Frequencies",
+                "Handover"
+            ],
+            "DEFAULT": 0
+        },
+        {
+            "LABEL": "Duo/Distance",
+            "NAME": "mat_duo_dist",
+            "TYPE": "float",
+            "MIN": 2.0,
+            "MAX": 10.0,
+            "DEFAULT": 3.0
+        },
+        {
+            "LABEL": "Duo/Axis Angle",
+            "NAME": "mat_duo_angle",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 360.0,
+            "DEFAULT": 0.0
+        },
+        {
+            "LABEL": "Duo/Turn Kicks",
+            "NAME": "mat_duo_turn",
+            "TYPE": "float",
+            "MIN": 1.0,
+            "MAX": 16.0,
+            "DEFAULT": 1.0
+        },
+        {
+            "LABEL": "Duo/Handover Beats",
+            "NAME": "mat_duo_pass",
+            "TYPE": "float",
+            "MIN": 2.0,
+            "MAX": 64.0,
+            "DEFAULT": 8.0
+        },
+        {
+            "LABEL": "Duo/Contrast",
+            "NAME": "mat_duo_contrast",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.9
+        },
+        {
+            "LABEL": "Duo/Beat Clock (player)",
+            "NAME": "mat_duo_host_beat",
+            "TYPE": "float",
+            "MIN": -1.0,
+            "MAX": 1000000.0,
+            "DEFAULT": -1.0
+        },
+        {
+            "LABEL": "Duo/Kick Clock (player)",
+            "NAME": "mat_duo_host_kick",
+            "TYPE": "float",
+            "MIN": -1.0,
+            "MAX": 1000000.0,
+            "DEFAULT": -1.0
+        },
+        {
+            "LABEL": "Motion/Speed",
+            "NAME": "mat_speed",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 4.0,
+            "DEFAULT": 1.0
+        },
+        {
+            "LABEL": "Motion/BPM Sync",
+            "NAME": "mat_sync",
+            "TYPE": "bool",
+            "DEFAULT": false
+        },
+        {
+            "NAME": "mat_fft",
+            "LABEL": "Audio/Spectrum",
+            "TYPE": "audioFFT",
+            "MAX": 32
+        },
+        {
+            "LABEL": "Audio/Gain",
+            "NAME": "mat_gain",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 6.0,
+            "DEFAULT": 1.5
+        },
+        {
+            "LABEL": "Audio/Bass Threshold",
+            "NAME": "mat_thresh",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.15
+        },
+        {
+            "NAME": "mat_kicks",
+            "TYPE": "bool",
+            "DEFAULT": true,
+            "LABEL": "Audio/Detected Kicks"
+        },
+        {
+            "NAME": "mat_host_beat",
+            "TYPE": "bool",
+            "DEFAULT": false,
+            "LABEL": "Beat/From Player"
+        },
+        {
+            "NAME": "mat_onset",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.0,
+            "LABEL": "Beat/Onset"
+        },
+        {
+            "LABEL": "Audio/Kick Flash",
+            "NAME": "mat_kick_flash",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 4.0,
+            "DEFAULT": 0.5
+        },
+        {
+            "LABEL": "Audio/Bass Scale",
+            "NAME": "mat_bass_scale",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 1.0,
+            "DEFAULT": 0.5
+        },
+        {
+            "LABEL": "Audio/Kick Punch",
+            "NAME": "mat_kick_punch",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 2.5,
+            "DEFAULT": 0.5
+        },
+        {
+            "LABEL": "Color/Color Mode",
+            "NAME": "mat_colormode",
+            "TYPE": "long",
+            "VALUES": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "LABELS": [
+                "Gradient A > B",
+                "Mono A",
+                "A / B by Layer",
+                "Rainbow"
+            ],
+            "DEFAULT": 0
+        },
+        {
+            "LABEL": "Color/Color A",
+            "NAME": "mat_color",
+            "TYPE": "color",
+            "DEFAULT": [
+                0.2,
+                1.0,
+                0.8,
+                1.0
+            ]
+        },
+        {
+            "LABEL": "Color/Color B",
+            "NAME": "mat_color2",
+            "TYPE": "color",
+            "DEFAULT": [
+                0.6,
+                0.3,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "LABEL": "Color/Background",
+            "NAME": "mat_background",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 0.3,
+            "DEFAULT": 0.0
+        },
+        {
+            "LABEL": "Master/Brightness",
+            "NAME": "mat_bright",
+            "TYPE": "float",
+            "MIN": 0.0,
+            "MAX": 2.0,
+            "DEFAULT": 1.0
+        },
+        {
+            "LABEL": "Mapping/Flip Y",
+            "NAME": "mat_flipy",
+            "TYPE": "bool",
+            "DEFAULT": false
+        },
+        {
+            "LABEL": "Mapping/Show Panels",
+            "NAME": "mat_debug",
+            "TYPE": "bool",
+            "DEFAULT": false
+        },
+        {
+            "LABEL": "Matrix/Flip X",
+            "NAME": "mat_mx_flipx",
+            "TYPE": "bool",
+            "DEFAULT": false
+        },
+        {
+            "LABEL": "Matrix/Flip Y",
+            "NAME": "mat_mx_flipy",
+            "TYPE": "bool",
+            "DEFAULT": false
+        },
+        {
+            "LABEL": "Matrix/Transpose",
+            "NAME": "mat_mx_transpose",
+            "TYPE": "bool",
+            "DEFAULT": false
+        },
+        {
+            "LABEL": "Matrix/Snake",
+            "NAME": "mat_mx_snake",
+            "TYPE": "bool",
+            "DEFAULT": false
+        },
+        {
+            "LABEL": "Matrix/Swap Grid X/Y",
+            "NAME": "mat_mx_swap",
+            "TYPE": "bool",
+            "DEFAULT": true
+        },
+        {
+            "LABEL": "Matrix/Test LED 1-8-64",
+            "NAME": "mat_mx_test",
+            "TYPE": "bool",
+            "DEFAULT": false
+        },
+        {
+            "NAME": "mat_mx_aa_x",
+            "TYPE": "float",
+            "MIN": -0.5,
+            "MAX": 0.5,
+            "DEFAULT": 0.0,
+            "LABEL": "Matrix/Sub-LED X (player)"
+        },
+        {
+            "NAME": "mat_mx_aa_y",
+            "TYPE": "float",
+            "MIN": -0.5,
+            "MAX": 0.5,
+            "DEFAULT": 0.0,
+            "LABEL": "Matrix/Sub-LED Y (player)"
+        }
+    ]
+}*/
+
+
+
+const float PI  = 3.14159265;
+const float TAU = 6.28318531;
+
+// ---------- auto cycle: one step every "Cycle Beats" (1 beat = 0.5 s, 120 BPM) ----------
+
+// Droid Player beat detection in use (the player sets mat_host_beat; "Detected Kicks" switches it off)
+bool hostBeat() { return mat_host_beat && mat_kicks; }
+
+float cyX() { return TIME * 2.0 / max(mat_cycle_beats, 1.0); }
+float cyStep() { return floor(cyX()); }
+int cyPick(int user, float n) { return mat_cycle ? int(mod(cyStep(), n)) : user; }
+const float LEDU = 0.09;                // one LED pitch in world units (sphere radius = 1)
+mat3 panelM(int i) {
+    if (i == 0) return mat3(0.0862, -0.6438, -0.8507, -0.5854, -0.2816, 0.3253, -0.0870, 0.6440, -0.3248);
+    if (i == 1) return mat3(0.0862, -0.6438, -0.8507, 0.6396, -0.1165, 0.3245, -0.5854, -0.2816, 0.3253);
+    if (i == 2) return mat3(0.1403, -1.0419, -0.2010, 0.5854, 0.2816, -0.3253, 0.0005, -0.0001, 0.7265);
+    if (i == 3) return mat3(-0.4987, -0.9255, 0.2011, -0.0005, 0.0001, -0.7265, 0.6396, -0.1165, 0.3245);
+    if (i == 4) return mat3(-0.4987, -0.9255, 0.2011, -0.4485, 0.4700, 0.3253, -0.0005, 0.0001, -0.7265);
+    if (i == 5) return mat3(-0.3077, -0.5720, 0.8508, -0.6396, 0.1165, -0.3245, 0.4485, -0.4700, -0.3253);
+    if (i == 6) return mat3(-0.3077, -0.5720, 0.8508, 0.4485, -0.4700, -0.3253, 0.3085, 0.5720, 0.3248);
+    if (i == 7) return mat3(-0.3077, -0.5720, 0.8508, 0.3085, 0.5720, 0.3248, -0.6396, 0.1165, -0.3245);
+    if (i == 8) return mat3(0.6387, -0.1162, -0.8511, 0.0870, -0.6440, 0.3248, -0.6396, 0.1165, -0.3245);
+    if (i == 9) return mat3(0.3077, 0.5723, -0.8508, 0.6396, -0.1165, 0.3245, -0.3085, -0.5720, -0.3248);
+    if (i == 10) return mat3(0.6387, -0.1162, -0.8511, 0.3085, 0.5720, 0.3248, 0.0870, -0.6440, 0.3248);
+    if (i == 11) return mat3(0.7263, -0.7604, 0.2003, -0.0005, 0.0001, -0.7265, 0.3085, 0.5720, 0.3248);
+    if (i == 12) return mat3(1.0343, -0.1883, -0.2015, -0.0870, 0.6440, -0.3248, 0.0005, -0.0001, 0.7265);
+    if (i == 13) return mat3(0.9478, 0.4557, 0.2002, -0.4485, 0.4700, 0.3253, 0.0870, -0.6440, 0.3248);
+    if (i == 14) return mat3(0.7263, -0.7604, 0.2003, 0.3085, 0.5720, 0.3248, -0.5854, -0.2816, 0.3253);
+    if (i == 15) return mat3(0.4494, -0.4699, 0.8503, 0.5854, 0.2816, -0.3253, -0.4485, 0.4700, 0.3253);
+    if (i == 16) return mat3(-0.4494, 0.4702, -0.8502, 0.3085, 0.5720, 0.3248, 0.4485, -0.4700, -0.3253);
+    if (i == 17) return mat3(0.4987, 0.9257, -0.2010, 0.4485, -0.4700, -0.3253, -0.6396, 0.1165, -0.3245);
+    if (i == 18) return mat3(0.9478, 0.4557, 0.2002, -0.0005, 0.0001, -0.7265, -0.4485, 0.4700, 0.3253);
+    if (i == 19) return mat3(-0.1403, 1.0421, 0.2011, 0.6396, -0.1165, 0.3245, -0.0005, 0.0001, -0.7265);
+    if (i == 20) return mat3(-0.7263, 0.7606, -0.2002, 0.0005, -0.0001, 0.7265, 0.5854, 0.2816, -0.3253);
+    if (i == 21) return mat3(-0.0862, 0.6441, 0.8508, 0.5854, 0.2816, -0.3253, -0.6396, 0.1165, -0.3245);
+    if (i == 22) return mat3(0.5863, 0.2816, 0.8503, -0.0870, 0.6440, -0.3248, -0.5854, -0.2816, 0.3253);
+    if (i == 23) return mat3(-0.5863, -0.2814, -0.8502, -0.4485, 0.4700, 0.3253, 0.5854, 0.2816, -0.3253);
+    if (i == 24) return mat3(-0.5863, -0.2814, -0.8502, 0.0870, -0.6440, 0.3248, -0.4485, 0.4700, 0.3253);
+    if (i == 25) return mat3(-0.7263, 0.7606, -0.2002, 0.5854, 0.2816, -0.3253, -0.3085, -0.5720, -0.3248);
+    if (i == 26) return mat3(-0.7263, 0.7606, -0.2002, -0.3085, -0.5720, -0.3248, 0.0005, -0.0001, 0.7265);
+    if (i == 27) return mat3(-1.0343, 0.1885, 0.2016, -0.0005, 0.0001, -0.7265, 0.0870, -0.6440, 0.3248);
+    if (i == 28) return mat3(-0.6387, 0.1165, 0.8512, -0.0870, 0.6440, -0.3248, -0.3085, -0.5720, -0.3248);
+    return mat3(-0.0862, 0.6441, 0.8508, -0.6396, 0.1165, -0.3245, 0.0870, -0.6440, 0.3248);
+}
+vec3 faceN(int i) {
+    if (i == 0) return vec3(-0.2501, -0.4626, -0.8506);
+    if (i == 1) return vec3(0.1133, -0.8430, -0.5259);
+    if (i == 2) return vec3(0.4333, -0.9012, -0.0004);
+    if (i == 3) return vec3(-0.1792, -0.9838, 0.0001);
+    if (i == 4) return vec3(-0.7233, -0.6905, 0.0005);
+    if (i == 5) return vec3(-0.4032, -0.7488, 0.5260);
+    if (i == 6) return vec3(0.0708, -0.5210, 0.8506);
+    if (i == 7) return vec3(-0.4732, -0.2277, 0.8510);
+    if (i == 8) return vec3(0.3625, -0.3800, -0.8510);
+    if (i == 9) return vec3(0.4732, 0.2280, -0.8509);
+    if (i == 10) return vec3(0.8365, -0.1523, -0.5263);
+    if (i == 11) return vec3(0.8803, -0.4743, -0.0006);
+    if (i == 12) return vec3(0.9910, 0.1337, -0.0007);
+    if (i == 13) return vec3(0.7670, 0.3686, 0.5252);
+    if (i == 14) return vec3(0.5879, -0.6152, 0.5253);
+    if (i == 15) return vec3(0.5178, -0.0942, 0.8503);
+    if (i == 16) return vec3(-0.0708, 0.5212, -0.8505);
+    if (i == 17) return vec3(0.4032, 0.7489, -0.5259);
+    if (i == 18) return vec3(0.7232, 0.6907, -0.0004);
+    if (i == 19) return vec3(0.1792, 0.9838, 0.0000);
+    if (i == 20) return vec3(-0.4332, 0.9013, 0.0004);
+    if (i == 21) return vec3(-0.1132, 0.8430, 0.5259);
+    if (i == 22) return vec3(0.2500, 0.4628, 0.8505);
+    if (i == 23) return vec3(-0.5178, 0.0944, -0.8503);
+    if (i == 24) return vec3(-0.7671, -0.3684, -0.5252);
+    if (i == 25) return vec3(-0.5878, 0.6154, -0.5252);
+    if (i == 26) return vec3(-0.8802, 0.4745, 0.0007);
+    if (i == 27) return vec3(-0.9911, -0.1335, 0.0007);
+    if (i == 28) return vec3(-0.8365, 0.1525, 0.5264);
+    return vec3(-0.3624, 0.3802, 0.8509);
+}
+vec3 spike(int i) {
+    if (i == 0) return vec3(0.0000, 0.0000, 1.0000);
+    if (i == 1) return vec3(0.0000, 0.0010, -1.0000);
+    if (i == 2) return vec3(-0.8059, -0.3871, 0.4479);
+    if (i == 3) return vec3(-0.6181, 0.6467, 0.4469);
+    if (i == 4) return vec3(0.1201, -0.8868, 0.4462);
+    if (i == 5) return vec3(0.4252, 0.7874, 0.4463);
+    if (i == 6) return vec3(0.8800, -0.1608, 0.4470);
+    if (i == 7) return vec3(-0.8800, 0.1600, -0.4472);
+    if (i == 8) return vec3(-0.4256, -0.7871, -0.4465);
+    if (i == 9) return vec3(-0.1202, 0.8866, -0.4467);
+    if (i == 10) return vec3(0.6178, -0.6471, -0.4468);
+    return vec3(0.8057, 0.3881, -0.4475);
+}
+vec3 zoneAxis(int j) {
+    if (j == 0) return vec3(-0.8800, 0.1600, -0.4472);
+    if (j == 1) return vec3(-0.8059, -0.3871, 0.4479);
+    if (j == 2) return vec3(-0.6181, 0.6467, 0.4469);
+    if (j == 3) return vec3(-0.4256, -0.7871, -0.4465);
+    if (j == 4) return vec3(-0.1202, 0.8866, -0.4467);
+    return vec3(-0.0000, 0.0000, 1.0000);
+}
+vec3 triAxis(int i) {
+    if (i == 0) return vec3(-0.5972, 0.1089, 0.7947);
+    if (i == 1) return vec3(-0.2877, -0.5345, 0.7947);
+    if (i == 2) return vec3(-0.0810, 0.6018, 0.7945);
+    if (i == 3) return vec3(0.4196, -0.4395, 0.7942);
+    if (i == 4) return vec3(0.5476, 0.2629, 0.7944);
+    if (i == 5) return vec3(-0.5477, -0.2626, -0.7944);
+    if (i == 6) return vec3(-0.4195, 0.4394, -0.7943);
+    if (i == 7) return vec3(0.0807, -0.6016, -0.7947);
+    if (i == 8) return vec3(0.2875, 0.5350, -0.7944);
+    if (i == 9) return vec3(0.5972, -0.1082, -0.7947);
+    if (i == 10) return vec3(-0.9663, 0.1760, 0.1877);
+    if (i == 11) return vec3(-0.4662, -0.8645, 0.1878);
+    if (i == 12) return vec3(-0.8855, -0.4253, -0.1869);
+    if (i == 13) return vec3(-0.1313, 0.9735, 0.1873);
+    if (i == 14) return vec3(-0.6787, 0.7101, -0.1875);
+    if (i == 15) return vec3(0.6783, -0.7105, 0.1872);
+    if (i == 16) return vec3(0.1310, -0.9735, -0.1875);
+    if (i == 17) return vec3(0.8854, 0.4256, 0.1870);
+    if (i == 18) return vec3(0.4658, 0.8647, -0.1878);
+    return vec3(0.9663, -0.1761, -0.1876);
+}
+
+float fftRaw(float x) { return clamp(IMG_NORM_PIXEL(mat_fft, vec2(clamp(x, 0.0, 1.0), 0.5)).r * mat_gain, 0.0, 1.5); }
+// >>> duo modes: generated by tools/duo.py
+// Duo Modes 4 to 6: both spheres show the same shader, but take turns, share the music, or pass the energy on
+vec3 gDuoDir = vec3(0.0, 0.0, 1.0);                          // true place of this LED on its sphere
+bool gDuoLit = false;                                        // a picture, not a test pattern
+bool duoPlay() { return mat_duo_role > 0 && mat_duo_mode > 3; }
+// whose turn it is (x: 1 = A, 2 = B), for how long (y), and how long a turn lasts (z)
+vec3 duoWho() {
+    bool call = mat_duo_mode == 4;
+    float n = call ? max(floor(mat_duo_turn + 0.5), 1.0) : max(floor(mat_duo_pass + 0.5), 2.0);
+    float host = call ? mat_duo_host_kick : mat_duo_host_beat, c = host >= 0.0 ? host : TIME * 2.0;
+    float k = floor((c + 0.001) / n);
+    return vec3(1.0 + mod(k, 2.0), max(c - k * n, 0.0), n);
+}
+// how much of the music a sphere hears
+float duoHear(int role) {
+    if (mat_duo_mode == 5) return 1.0;
+    vec3 w = duoWho();
+    if (role == 3) return 0.7;
+    bool mine = abs(float(role) - w.x) < 0.5;
+    if (mat_duo_mode == 4) return mine ? 1.0 : 1.0 - 0.95 * mat_duo_contrast;
+    return mine ? max(mix(0.55, 1.15, w.y / w.z), 1.15 * exp(-w.y * 0.5)) : 1.0 - 0.95 * mat_duo_contrast;
+}
+float fftAt(float x) {
+    if (!duoPlay()) return fftRaw(x);
+    if (mat_duo_mode == 5) {                                 // A dances to the bass alone, B to the hi-hats alone: what a shader does on a kick, B does on a hat
+        if (mat_duo_role == 1) return fftRaw(clamp(x, 0.0, 1.0) * 0.35);
+        if (mat_duo_role == 2) return min(fftRaw(0.64 + 0.3 * clamp(x, 0.0, 1.0)) * 1.4, 1.5);
+        return fftRaw(0.2 + 0.4 * clamp(x, 0.0, 1.0));
+    }
+    return min(fftRaw(x) * duoHear(mat_duo_role), 1.5);
+}
+// <<< duo modes
+// is there music? 0 = silence. The picture only dips between the hits while something is playing
+float music() { return smoothstep(0.03, 0.15, (fftRaw(0.03) + fftRaw(0.12) + fftRaw(0.3) + fftRaw(0.55) + fftRaw(0.75)) / 5.0); }
+// kick on the whole picture: darker between the kicks, so the hit has room to stand out (a = amount)
+float hitLevel(float a, float kick) { return mix(1.0, mix(1.0 - 0.6 * a, 1.0 + 0.4 * a, kick), music()); }
+float hash1(float n) { return fract(sin(mod(n, 4096.0) * 12.9898 + 0.731) * 43758.5453); }
+float hash3(vec3 p) {
+    p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+    p *= 17.0;
+    return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+vec3 hsv(float h, float s, float v) {
+    vec3 p = abs(fract(vec3(h) + vec3(0.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
+    return v * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), s);
+}
+
+// ---------- the two spheres (radius 1, same height) ----------
+vec3 axisA2B() { float a = radians(mat_duo_angle); return vec3(cos(a), sin(a), 0.0); }
+float halfDist() { return mat_duo_role == 0 ? 0.0 : mat_duo_dist * 0.5; }
+vec3 sphereCenter() {
+    if (mat_duo_role == 1) return -axisA2B() * halfDist();
+    if (mat_duo_role == 2) return  axisA2B() * halfDist();
+    return vec3(0.0);
+}
+
+// ---------- helpers ----------
+float W_, S_, G_, LAYER;
+vec3 AX, BX, UP;
+float LINE(float d) { return 1.0 - smoothstep(W_, W_ + S_ + 1e-4, abs(d)); }
+float SHADE(float d) { return max(LINE(d), exp(-abs(d) / (W_ * 1.6 + 0.03)) * G_ * 0.8); }
+float contour(float f, float sp, float ph) { return (fract(f / sp - ph + 0.5) - 0.5) * sp; }   // signed distance to the nearest contour
+// tumbling frame: the structure slowly turns in 3D so the cuts keep changing
+vec3 tumble(vec3 p, float s) {
+    float a = s * mat_tumble * TAU / 64.0, b = s * mat_tumble * TAU / 91.0;
+    float ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);
+    p = vec3(ca * p.x - sa * p.y, sa * p.x + ca * p.y, p.z);          // around the vertical
+    return vec3(p.x, cb * p.y - sb * p.z, sb * p.y + cb * p.z);       // and around a horizontal axis
+}
+float sdBox(vec3 p, vec3 h) { vec3 q = abs(p) - h; return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0); }
+
+// ---------- the 8 structures: P = this LED in the shared world, returns brightness, sets LAYER ----------
+// 0) Dot Lattice: a 3D grid of glowing balls drifts through both spheres, the cuts appear as dots of changing size
+float fxDots(vec3 P, float s, float sc) {
+    vec3 q = tumble(P, s) / sc + AX * s * mat_flow * 0.08;
+    vec3 cell = floor(q + 0.5);
+    float r = length(q - cell) * sc;
+    LAYER = mod(cell.x + cell.y + cell.z, 2.0);
+    float R = 0.24 * sc;
+    return 1.0 - smoothstep(R - W_, R + S_ + 1e-4, r) + exp(-max(r - R, 0.0) / (W_ * 2.0 + 0.03)) * G_ * 0.6;
+}
+// 1) Warp Tunnel: tubes around the A-B axis flow outwards, plus longitudinal rails - a tunnel from sphere to sphere
+float fxTunnel(vec3 P, float s, float sc) {
+    float x = dot(P, AX);
+    vec3 rv = P - AX * x;
+    float r = length(rv);
+    float rings = contour(r, sc * 0.8, s * mat_flow * 0.12);
+    float phi = atan(dot(rv, UP), dot(rv, BX));
+    float n = 6.0;
+    float rails = (fract(phi * n / TAU + s * mat_tumble * 0.02 + x * 0.08) - 0.5) * TAU / n * r;
+    LAYER = mod(floor(r / (sc * 0.8) - s * mat_flow * 0.12 + 0.5), 2.0);
+    return max(SHADE(rings), LINE(rails) * 0.7);
+}
+// 2) Sonar Shells: spheres expand from a focus that swings between A and B
+float fxSonar(vec3 P, float s, float sc) {
+    float c = halfDist();
+    vec3 F = AX * (c + 0.3) * sin(s * TAU / 32.0) + UP * 0.5 * cos(s * TAU / 23.0) + BX * 0.4 * sin(s * TAU / 19.0);
+    float d = length(P - F);
+    float sh = contour(d, sc * 0.6, s * mat_flow * 0.25);
+    LAYER = mod(floor(d / (sc * 0.6) - s * mat_flow * 0.25 + 0.5), 2.0);
+    return SHADE(sh) * (0.35 + 0.65 * exp(-d * 0.25));
+}
+// 3) Gyroid: a triply periodic minimal surface - an endless organic labyrinth that scrolls through both spheres
+float fxGyroid(vec3 P, float s, float sc) {
+    vec3 q = (tumble(P, s) + UP * s * mat_flow * 0.05) * TAU / (sc * 2.0);
+    float g = sin(q.x) * cos(q.y) + sin(q.y) * cos(q.z) + sin(q.z) * cos(q.x);
+    float d = g * sc * 2.0 / (TAU * 1.5);
+    LAYER = step(0.0, g);
+    return SHADE(d);
+}
+// 4) Cube Cage: nested wire cubes turn around both spheres, their faces cut glowing lines
+float fxCubes(vec3 P, float s, float sc) {
+    float c = halfDist();
+    float m = 0.0;
+    int cnt = int(mat_count);
+    for (int k = 0; k < 4; k++) {
+        if (k >= cnt) break;
+        float fk = float(k);
+        vec3 q = tumble(P, s * (1.0 + 0.6 * fk) * (mod(fk, 2.0) < 0.5 ? 1.0 : -1.0));
+        float size = sc * (1.3 - 0.22 * fk) * (1.0 + 0.08 * sin(s * TAU / 8.0 + fk));
+        vec3 h = vec3(c * 0.75 + size, size, size);
+        float v = SHADE(sdBox(q, h));
+        if (v > m) { m = v; LAYER = mod(fk, 2.0); }
+    }
+    return m;
+}
+// 5) Voxels: a 3D field of blocks switches on and off, you see their cross sections as moving tiles
+float fxVoxels(vec3 P, float s, float sc) {
+    vec3 q = tumble(P, s) / sc + vec3(0.0, 0.0, s * mat_flow * 0.05);
+    vec3 cell = floor(q), f = fract(q);
+    float step_ = floor(s / max(mat_rate, 0.25));
+    float h = hash3(cell + vec3(step_ * 0.37));
+    float on = step(1.0 - mat_density, h);
+    float edge = min(min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y)), min(f.z, 1.0 - f.z)) * sc;
+    LAYER = step(0.5, hash3(cell + 7.7));
+    return on * (0.55 + 0.45 * LINE(edge)) + (1.0 - on) * LINE(edge) * 0.25 * G_;
+}
+// 6) Helix: a double helix twists along the A-B axis through both spheres like DNA
+float fxHelix(vec3 P, float s, float sc) {
+    float x = dot(P, AX);
+    vec3 rv = P - AX * x;
+    float r = length(rv);
+    float phi = atan(dot(rv, UP), dot(rv, BX));
+    float n = max(floor(mat_count), 1.0) * 2.0;                       // strands
+    float u = phi * n / TAU - x / sc * 1.2 - s * mat_flow * 0.08;
+    float d = (fract(u + 0.5) - 0.5) * TAU / n * max(r, 0.2);
+    LAYER = mod(floor(u + 0.5), 2.0);
+    float rung = contour(x, sc * 0.35, 0.0);                          // ladder rungs between the strands
+    return max(SHADE(d), LINE(rung) * 0.35 * G_);
+}
+// 7) Starfield: stars stream along the A-B axis through both spheres, stretched into hyperspace streaks
+float fxStars(vec3 P, float s, float sc) {
+    float spd = s * mat_flow * 0.6;
+    vec3 q = vec3(dot(P, AX) + spd, dot(P, BX), dot(P, UP)) / sc;
+    vec3 cell = floor(q);
+    float m = 0.0;
+    for (int i = 0; i < 2; i++) {                                     // two interleaved layers
+        vec3 cc = cell + vec3(float(i) * 0.5);
+        vec3 c0 = floor(q + vec3(float(i) * 0.5));
+        float h = hash3(c0 + 3.1 * float(i));
+        if (h < 1.0 - min(mat_density * 1.6, 1.0)) continue;
+        vec3 sp = c0 + vec3(hash3(c0 + 1.3), hash3(c0 + 2.7), hash3(c0 + 5.1)) - vec3(float(i) * 0.5);
+        vec3 dv = (q - sp) * sc;
+        float Ls = sc * (0.4 + 4.0 * mat_tail);                         // streak length along the flight direction
+        float R = 0.16 * sc + W_;
+        float along = dv.x <= 0.0 ? clamp(1.0 + dv.x / Ls, 0.0, 1.0) : 1.0 - smoothstep(0.0, R, dv.x);
+        float v = (1.0 - smoothstep(R * 0.45, R + S_, length(dv.yz))) * along * along;
+        if (v > m) { m = v; LAYER = float(i); }
+    }
+    return m;
+}
+
+vec4 illusionShade(vec3 dir) {
+    float s = mat_sync ? TIME * mat_speed * 2.0 : TIME * mat_speed * 2.0;                       // beats
+    float bass = (fftAt(0.02) + fftAt(0.05) + fftAt(0.09)) / 3.0;
+    float kick = smoothstep(mat_thresh, mat_thresh + 0.35, bass);
+    if (hostBeat()) kick = mat_onset;              // Droid Player: the detected kick
+
+    vec3 P = sphereCenter() + dir;                                   // this LED in the shared world
+    AX = axisA2B(); BX = vec3(-AX.y, AX.x, 0.0); UP = vec3(0.0, 0.0, 1.0);
+    W_ = mat_width * LEDU * 0.5;
+    S_ = mat_soft * LEDU * 1.5;
+    G_ = mat_glow;
+    LAYER = 0.0;
+    float sc = mat_scale * (1.0 + mat_bass_scale * (0.25 * bass + 0.35 * kick * music()));
+
+    float v;
+    int fx = cyPick(mat_effect, 8.0);
+    if (fx == 0) v = fxDots(P, s, sc);
+    else if (fx == 1) v = fxTunnel(P, s, sc);
+    else if (fx == 2) v = fxSonar(P, s, sc);
+    else if (fx == 3) v = fxGyroid(P, s, sc);
+    else if (fx == 4) v = fxCubes(P, s, sc);
+    else if (fx == 5) v = fxVoxels(P, s, sc);
+    else if (fx == 6) v = fxHelix(P, s, sc);
+    else v = fxStars(P, s, sc);
+
+    vec3 col;
+    float span = halfDist() + 1.0;
+    if (mat_colormode == 0) col = mix(mat_color.rgb, mat_color2.rgb, smoothstep(-span, span, dot(P, AX)));
+    else if (mat_colormode == 1) col = mat_color.rgb;
+    else if (mat_colormode == 2) col = LAYER > 0.5 ? mat_color2.rgb : mat_color.rgb;
+    else col = hsv(fract(dot(P, vec3(0.13, 0.09, 0.11)) + s * 0.015 + LAYER * 0.15), 0.85, 1.0);
+
+    col *= v;
+    col += vec3(1.0) * mat_kick_flash * kick * kick * smoothstep(0.4, 1.0, v) * 0.6;
+    col *= hitLevel(mat_kick_punch, kick);
+    col = max(col * mat_bright, vec3(mat_background));
+    return vec4(col, 1.0);
+}
+
+
+// Per-panel orientation fix for the matrix fixtures (a panel mounted turned or mirrored)
+float panelOrient(int i) {
+    return 0.0;
+}
+
+vec2 panelFix(vec2 l, int i) {
+    float o = panelOrient(i);
+    if (o >= 3.5) { l.x = 1.0 - l.x; o -= 4.0; }
+    if (o > 0.5 && o < 1.5) l = vec2(1.0 - l.y, l.x);
+    else if (o > 1.5 && o < 2.5) l = vec2(1.0 - l.x, 1.0 - l.y);
+    else if (o > 2.5) l = vec2(l.y, 1.0 - l.x);
+    return clamp(l, 0.0, 0.999);
+}
+// matrix fixture: tile pixel -> LED number k (data order) -> position on the panel
+vec2 matrixToUV(vec2 local, out float k) {
+    float mc = min(floor(local.x * 8.0), 7.0), mr = min(floor(local.y * 8.0), 7.0);
+    if (mat_mx_flipx) mc = 7.0 - mc;
+    if (mat_mx_flipy) mr = 7.0 - mr;
+    if (mat_mx_transpose) { float t_ = mc; mc = mr; mr = t_; }
+    k = mr * 8.0 + ((mat_mx_snake && mod(mr, 2.0) > 0.5) ? 7.0 - mc : mc);
+    float r = floor(k / 8.0), c = mod(k, 8.0);
+    float cc = mod(r, 2.0) > 0.5 ? 7.0 - c : c;              // panels are wired column by column in a serpentine
+    return vec2((cc + 0.5 + mat_mx_aa_x) / 8.0, (r + 0.5 + mat_mx_aa_y) / 8.0);   // + sub-LED offset (player antialiasing)
+}
+vec4 matrixTest(float k) {
+    if (k < 0.5) return vec4(1.0);                              // LED 1: white
+    if (k < 7.5) return vec4(vec3(0.3), 1.0);                   // LED 2-8: grey (first column)
+    if (k > 62.5) return vec4(1.0, 0.0, 0.0, 1.0);              // LED 64: red
+    return vec4(0.0, 0.0, 0.0, 1.0);
+}
+vec4 duoPicture(vec2 texCoord) {
+    vec2 c = vec2(texCoord.x, mat_flipy ? texCoord.y : 1.0 - texCoord.y) * vec2(6.0, 5.0);
+    vec2 cell = clamp(floor(c), vec2(0.0), vec2(5.0, 4.0));
+    float k_;
+    vec2 uv = matrixToUV(panelFix(c - cell, int(cell.y) * 6 + int(cell.x)), k_);
+    if (mat_mx_test) return matrixTest(k_);
+    int pi = int(cell.y) * 6 + int(cell.x);
+    mat3 P = panelM(pi);
+    vec3 dir = normalize(P[0] + P[1] * uv.x + P[2] * uv.y);
+    gDuoDir = dir; gDuoLit = !mat_debug;                       // duo modes: the place before any Duo turn
+    if (mat_debug) return vec4(dir.z > 0.93 ? vec3(1.0) : vec3(0.15 + 0.6 * fract(float(pi) * 0.618)), 1.0);
+    return illusionShade(dir);
+}
+
+// >>> duo modes: generated by tools/duo.py
+// the light of the mode, over the finished picture, so it also shows in shaders that hardly listen to the music
+vec3 duoLight(vec3 c) {
+    float k = mat_duo_contrast;
+    vec3 ax = vec3(cos(radians(mat_duo_angle)), sin(radians(mat_duo_angle)), 0.0);      // from A to B
+    if (mat_duo_mode == 5) {
+        float lo = (fftRaw(0.02) + fftRaw(0.05) + fftRaw(0.09)) / 3.0;
+        float mi = (fftRaw(0.25) + fftRaw(0.32) + fftRaw(0.4)) / 3.0;
+        float hi = (fftRaw(0.66) + fftRaw(0.72) + fftRaw(0.8)) / 3.0;
+        float on = smoothstep(0.03, 0.15, (lo + mi + hi) / 3.0) * k;                       // in silence both are simply lit
+        if (mat_duo_role == 1) return c * mix(1.0, 0.2 + 1.15 * smoothstep(0.1, 0.9, lo), on);        // A: heavy, the whole ball at once
+        if (mat_duo_role == 3) return c * mix(1.0, 0.4 + 0.8 * smoothstep(0.1, 0.8, mi), on);
+        vec3 q = floor(gDuoDir * 13.0) + 0.5;                                                         // B: nervous, small patches glitter
+        float h = fract(sin(dot(q, vec3(12.99, 78.23, 37.72)) + mod(floor(TIME * 16.0), 512.0) * 4.13) * 43758.5453);
+        return c * mix(1.0, (0.25 + 1.2 * smoothstep(0.05, 0.7, hi)) * (0.5 + 1.6 * h * h), on);
+    }
+    vec3 w = duoWho();
+    bool mine = abs(float(mat_duo_role) - w.x) < 0.5;
+    if (mat_duo_mode == 4) {                                 // one speaks and flares up, the other listens in the dark
+        if (mat_duo_role == 3) return c * mix(1.0, 0.45 + 0.6 * exp(-w.y * 3.5), k);
+        return c * mix(1.0, mine ? 1.0 + 0.5 * exp(-w.y * 3.5) : 0.04 + 0.7 * exp(-w.y * 6.0), k);
+    }
+    // Handover: the energy grows on one sphere, gathers on the side that faces the other, jumps over and bursts there
+    float l, edge = 0.0;
+    if (mat_duo_role == 3) {                                 // a body in the middle: the spark crosses it
+        bool soon = w.y > w.z * 0.5;
+        float q = soon ? w.y - w.z : w.y;
+        float s = dot(gDuoDir, ax) * ((w.x < 1.5) == soon ? 1.0 : -1.0);
+        edge = exp(-pow((s - q * 4.0) / 0.3, 2.0));
+        l = 0.3;
+    } else {
+        float s = dot(gDuoDir, ax) * (mat_duo_role == 1 ? 1.0 : -1.0);                     // 1 = the side that faces the other sphere
+        if (mine) {
+            float f = 1.15 - 2.3 * min(w.y / 0.8, 1.0);                                     // the spark runs in from the near side
+            float lit = smoothstep(f - 0.12, f + 0.12, s);
+            edge = exp(-pow((s - f) / 0.16, 2.0)) * (1.0 - smoothstep(0.6, 0.9, w.y));
+            l = (0.4 + 0.6 * w.y / w.z + 1.0 * exp(-w.y * 1.1)) * lit;                      // burst, calm down, charge again
+            float e = clamp(w.y - w.z + 1.0, 0.0, 1.0), g = -1.2 + 2.3 * e * e;             // the last beat: everything moves to the near side
+            l *= smoothstep(g - 0.12, g + 0.12, s) * (1.0 + 0.9 * e);
+            edge = max(edge, e * exp(-pow((s - g) / 0.16, 2.0)));
+        } else l = 0.04;                                      // empty, waits for the spark
+    }
+    vec3 spark = mix(vec3(1.0), c / max(max(c.r, max(c.g, c.b)), 1e-3), 0.35);
+    return c * mix(1.0, l, k) + spark * edge * 0.6 * k * min(mat_bright, 1.0);
+}
+vec4 materialColorForPixel(vec2 texCoord) {
+    if (mat_mx_swap) texCoord = vec2(1.0 - texCoord.y, 1.0 - texCoord.x);   // input shows the grid transposed
+    vec4 c = duoPicture(texCoord);
+    if (gDuoLit && duoPlay()) c.rgb = duoLight(c.rgb);
+    return c;
+}
+// <<< duo modes

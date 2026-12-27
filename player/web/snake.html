@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pixelboss Games</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='44 -174.5 1067 1067'%3E%3Cpath fill='%23031202' d='M44 -174.5h1067v1067h-1067z'/%3E%3Cpath fill='%2375B54B' fill-rule='evenodd' d='M577 704L86 416L313 284L220 190L268 143L372 247L543 149V14H611V149L782 247L886 143L934 190L843 284L1069 416ZM577 267a149 149 0 1 0 .1 0Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
+<style>
+:root { --bg: #0b0d14; --panel: #141826; --line: #262c42; --text: #e6e8f1; --dim: #8a91ab; --c: #93a4ff; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+  font: 16px/1.3 var(--sans);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; overscroll-behavior: none; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: none; }
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.hide { display: none !important; }
+
+/* pick a snake */
+#pick { justify-content: center; gap: 14px; padding-left: 16px; padding-right: 16px; }
+#pick h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: .06em; text-align: center; }
+#pick h1 span { color: var(--dim); font-weight: 400; }
+.slot { display: flex; align-items: center; gap: 14px; padding: 22px 18px; border-radius: 16px; background: var(--panel);
+  border: 2px solid var(--line); text-align: left; }
+.slot i { width: 34px; height: 34px; border-radius: 50%; flex: none; box-shadow: 0 0 22px currentColor; background: currentColor; }
+.slot b { font-size: 20px; display: block; }
+.slot small { color: var(--dim); }
+.note { color: var(--dim); font-size: 13px; text-align: center; min-height: 18px; }
+
+/* play */
+#play { background: var(--bg); }
+.top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 2px solid var(--c); }
+.top .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); }
+.top b { font-size: 17px; }
+.top .grow { flex: 1; }
+.top .score { font-variant-numeric: tabular-nums; color: var(--dim); font-size: 14px; text-align: right; }
+.top .score strong { color: var(--text); font-size: 18px; }
+#leave { background: none; color: var(--dim); font-size: 13px; padding: 6px 8px; }
+.mid { padding: 12px 16px; text-align: center; min-height: 112px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+#msg { font-size: 26px; font-weight: 700; letter-spacing: .02em; }
+#msg.big { font-size: 64px; color: var(--c); }
+#sub { color: var(--dim); font-size: 14px; min-height: 18px; }
+#start { align-self: center; padding: 14px 34px; border-radius: 99px; background: var(--c); color: var(--on); font-weight: 700; font-size: 18px; }
+.pads { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 10px 12px; }
+.pad { border-radius: 18px; background: var(--panel); border: 2px solid var(--line); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 20px; letter-spacing: .08em; color: var(--dim);
+  transition: background .08s, border-color .08s, color .08s; }
+.pad svg { width: 64px; height: 64px; }
+.pad.down { background: var(--c); border-color: var(--c); color: var(--on); }
+.pad.off { opacity: .35; }
+.flash { position: fixed; inset: 0; pointer-events: none; background: var(--c); opacity: 0; transition: opacity .35s; }
+.pads.three { grid-template-columns: 1fr .8fr 1fr; }
+#padB { font-size: 16px; }
+</style>
+</head>
+<body class="phone">
+
+<div class="screen" id="pick">
+  <h1>PIXELBOSS <span id="gameName">GAMES</span></h1>
+  <button class="slot" data-slot="0"><i style="color:#00e5ff"></i><div><b>Player 1</b><small>free</small></div></button>
+  <button class="slot" data-slot="1"><i style="color:#ff2bd6"></i><div><b>Player 2</b><small>free</small></div></button>
+  <div class="note" id="pickNote">Pick your player. Then walk around the sphere and steer.</div>
+</div>
+
+<div class="screen hide" id="play">
+  <div class="top">
+    <span class="dot"></span><b id="who">Player 1</b>
+    <span class="grow"></span>
+    <span class="score" id="score"></span>
+    <button id="leave">Leave</button>
+  </div>
+  <div class="mid">
+    <div id="msg">–</div>
+    <div id="sub"></div>
+    <button id="start" class="hide">Start</button>
+  </div>
+  <div class="pads" id="pads">
+    <button class="pad" id="padL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>LEFT</button>
+    <button class="pad hide" id="padB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7 7 7-7"/></svg>BACK</button>
+    <button class="pad" id="padR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>RIGHT</button>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let TOKEN = null, SLOT = null, S = null, last = { eaten: -1, deaths: -1, phase: '', score: -1 }, pollTimer = null, joinedAt = 0;
+try { TOKEN = localStorage.getItem('droidSnakeToken'); } catch (e) {}
+if (!TOKEN) {
+  TOKEN = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  try { localStorage.setItem('droidSnakeToken', TOKEN); } catch (e) {}
+}
+const NAMES = ['Player 1', 'Player 2'];
+
+function api(body) {
+  body.token = TOKEN;
+  return fetch('/api/snake', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true })
+    .then(r => r.json()).catch(() => ({ ok: false }));
+}
+function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+function flash() { const f = $('flash'); f.style.transition = 'none'; f.style.opacity = .5; requestAnimationFrame(() => { f.style.transition = 'opacity .45s'; f.style.opacity = 0; }); }
+
+// ---------- pick ----------
+function join(slot, force) {
+  api({ action: 'join', slot, force: !!force }).then(r => {
+    if (r.ok) { SLOT = slot; joinedAt = Date.now(); show(); return; }
+    if (r.taken) {
+      if (confirm(NAMES[slot] + ' is already playing on another phone. Take it over?')) join(slot, true);
+    } else $('pickNote').textContent = 'The player is not reachable. Same Wi-Fi?';
+  });
+}
+document.querySelectorAll('.slot').forEach(b => b.onclick = () => join(+b.dataset.slot));
+$('leave').onclick = () => { api({ action: 'leave' }); SLOT = null; show(); };
+$('start').onclick = () => api({ action: 'start' });
+
+function show() {
+  $('pick').classList.toggle('hide', SLOT != null);
+  $('play').classList.toggle('hide', SLOT == null);
+}
+
+// ---------- steering: react on touch-down, not on release ----------
+function steer(dir, pad) {
+  if (SLOT == null) return;
+  api({ action: 'turn', dir });
+  pad.classList.add('down'); buzz(12);
+  clearTimeout(pad._t); pad._t = setTimeout(() => pad.classList.remove('down'), 120);
+}
+[['padL', 'L'], ['padR', 'R'], ['padB', 'B']].forEach(([id, d]) => {
+  const p = $(id);
+  p.addEventListener('pointerdown', e => { e.preventDefault(); steer(d, p); });
+  p.addEventListener('contextmenu', e => e.preventDefault());
+});
+addEventListener('keydown', e => {
+  if (e.repeat || SLOT == null) return;
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') steer('L', $('padL'));
+  else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') steer('R', $('padR'));
+  else if ((e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') && S && S.kind === 'pacman') steer('B', $('padB'));
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!$('start').classList.contains('hide')) $('start').click(); }
+});
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+
+// ---------- status ----------
+function render() {
+  const s = S, cols = s.settings.colors;
+  document.querySelectorAll('.slot').forEach(b => {
+    const i = +b.dataset.slot, p = s.players[i];
+    b.querySelector('i').style.color = cols[i];
+    b.querySelector('small').textContent = p.joined ? (p.online ? 'playing – tap to take over' : 'free') : 'free';
+  });
+  $('gameName').textContent = s.kind === 'pacman' ? 'PAC-MAN' : 'SNAKE';
+  if (SLOT == null) return;
+  if (s.you !== SLOT && Date.now() - joinedAt > 1500) {                     // someone took our player over, or the slot timed out
+    SLOT = s.you; show();
+    if (SLOT == null) { $('pickNote').textContent = 'Your player was taken over on another phone.'; return; }
+  }
+  if (s.you !== SLOT) return;
+  const me = s.players[SLOT], other = s.players[1 - SLOT], two = me.joined && other.joined, pac = s.kind === 'pacman';
+  document.documentElement.style.setProperty('--c', cols[SLOT]);
+  $('who').textContent = NAMES[SLOT];
+  document.title = pac ? 'Droid Pac-Man' : 'Droid Snake';
+  $('padB').classList.toggle('hide', !pac); $('pads').classList.toggle('three', pac);
+  const hearts = n => '♥'.repeat(Math.max(0, n)) || '–';
+  if (pac) $('score').innerHTML = `<strong>${me.score}</strong> <span style="color:var(--c)">${hearts(me.lives)}</span>` + (two ? ` · <span style="color:${cols[1 - SLOT]}">${other.score}</span>` : '');
+  else $('score').innerHTML = two
+    ? `rounds <strong>${me.score}</strong> : <strong style="color:${cols[1 - SLOT]}">${other.score}</strong> · length ${me.length}`
+    : `length <strong>${me.length}</strong> · best ${me.best}`;
+
+  let msg = '', sub = '', big = false, startBtn = false;
+  const W = s.winner;
+  if (!s.on) { msg = 'Game mode is off'; sub = 'Press Start: the sphere switches to ' + (pac ? 'Pac-Man.' : 'Snake.'); startBtn = true; }
+  else if (s.phase === 'lobby') {
+    msg = two ? 'Both players ready' : 'Waiting for ' + NAMES[1 - SLOT];
+    sub = pac ? (two ? 'Eat the dots together, most points wins.' : 'Or start alone.') : (two ? `First to ${s.settings.rounds} rounds wins.` : 'Or start alone and practise.');
+    startBtn = true;
+  } else if (s.phase === 'countdown') {
+    msg = String(s.countdown || 'GO'); big = true;
+    sub = pac ? `Level ${s.level} · find your blinking Pac-Man` : 'Find your blinking head on the sphere';
+  } else if (s.phase === 'play') {
+    if (pac) {
+      if (me.alive) { msg = s.fright > 0 ? 'Ghosts are blue: eat them!' : 'Eat the dots'; sub = `Level ${s.level} · ${s.dots_left} dots left · LEFT / RIGHT at the next crossing, BACK turns around`; }
+      else if (me.lives > 0) { msg = 'Caught!'; sub = 'Back in a moment'; }
+      else { msg = 'Out of lives'; sub = 'You are back in the next level'; }
+    } else if (me.alive) { msg = 'Go!'; sub = 'Eat the gold, avoid every tail. Double-tap = U-turn.'; }
+    else { msg = 'Out for this round'; sub = 'You join in the next round'; }
+  } else if (s.phase === 'round_over') {
+    if (pac) { msg = `Level ${s.level} cleared!`; sub = 'A new maze is coming'; }
+    else if (!two) { msg = 'Crashed!'; sub = `Length ${me.length} · next try in a moment`; }
+    else if (W === 'draw') { msg = 'Head-on: draw'; sub = 'Nobody scores'; }
+    else if (W === SLOT) { msg = 'You win the round!'; sub = 'Next round is coming'; }
+    else { msg = NAMES[W] + ' wins the round'; sub = 'Next round is coming'; }
+  } else if (s.phase === 'match_over') {
+    if (pac) {
+      msg = !two ? 'Game over' : W === 'draw' ? 'Game over: draw' : W === SLOT ? 'You win! 🏆' : NAMES[W] + ' wins';
+      sub = two ? `${s.players[0].score} : ${s.players[1].score} · level ${s.level}` : `${me.score} points · level ${s.level}`;
+    } else {
+      msg = W === SLOT ? 'You win the match! 🏆' : NAMES[W] + ' wins the match';
+      sub = `${s.players[0].score} : ${s.players[1].score}`;
+    }
+    startBtn = true;
+  }
+  $('msg').textContent = msg; $('msg').classList.toggle('big', big);
+  $('sub').textContent = sub;
+  $('start').classList.toggle('hide', !startBtn);
+  $('start').textContent = s.phase === 'match_over' ? 'Play again' : 'Start';
+  const live = s.phase === 'play' && me.alive;
+  $('padL').classList.toggle('off', !live && s.phase !== 'countdown');
+  $('padR').classList.toggle('off', !live && s.phase !== 'countdown');
+  $('padB').classList.toggle('off', !live && s.phase !== 'countdown');
+
+  if (pac) { if (last.score >= 0 && me.score - last.score >= 50 && s.phase === 'play') { buzz(30); flash(); } }
+  else if (last.eaten >= 0 && me.eaten > last.eaten && s.phase === 'play') { buzz(30); flash(); }
+  if (last.deaths >= 0 && me.deaths > last.deaths) buzz([80, 60, 220]);
+  if (s.phase === 'countdown' && last.phase !== 'countdown') buzz(40);
+  last = { eaten: me.eaten, deaths: me.deaths, phase: s.phase, score: me.score };
+}
+
+function poll() {
+  fetch('/api/snake?token=' + encodeURIComponent(TOKEN)).then(r => r.json()).then(j => {
+    S = j; render();
+    if (SLOT == null && j.you != null) { SLOT = j.you; show(); }     // reload: back into your snake
+  }).catch(() => { if (SLOT != null) { $('msg').textContent = 'Connection lost …'; $('sub').textContent = 'Same Wi-Fi as the player?'; } })
+    .finally(() => { pollTimer = setTimeout(poll, document.hidden ? 1000 : 150); });
+}
+
+// QR code / link with ?p=1 or ?p=2 joins that snake straight away
+const want = parseInt(new URLSearchParams(location.search).get('p'));
+fetch('/api/snake?token=' + encodeURIComponent(TOKEN)).then(r => r.json()).then(j => {
+  S = j;
+  if (j.you != null) { SLOT = j.you; show(); }
+  else if (want === 1 || want === 2) {
+    const p = j.players[want - 1];
+    if (!p.joined || !p.online) join(want - 1);
+  }
+  render();
+}).catch(() => {}).finally(poll);
+
+// keep the screen awake where the browser allows it
+async function wake() { try { if (navigator.wakeLock && !document.hidden) await navigator.wakeLock.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', wake); wake();
+</script>
+</body>
+</html>

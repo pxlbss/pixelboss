@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelboss Viewer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='44 -174.5 1067 1067'%3E%3Cpath fill='%23031202' d='M44 -174.5h1067v1067h-1067z'/%3E%3Cpath fill='%2375B54B' fill-rule='evenodd' d='M577 704L86 416L313 284L220 190L268 143L372 247L543 149V14H611V149L782 247L886 143L934 190L843 284L1069 416ZM577 267a149 149 0 1 0 .1 0Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
+<style>
+html, body { margin: 0; height: 100%; background: #0b0d16; overflow: hidden; }
+#ball { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none;
+        background: var(--stage); }
+body.idle, body.idle #ball { cursor: none; }
+#hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px;
+        background: rgba(20, 24, 38, .82); color: #c9cfe6; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+        white-space: nowrap; transition: opacity .6s; pointer-events: none; }
+body.idle #hint { opacity: 0; }
+#lost { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); color: #ff8a8a;
+        font: 13px ui-monospace, Menlo, monospace; display: none; }
+</style>
+</head>
+<body class="viewer">
+<canvas id="ball" title="Drag to turn, double-click to start/stop turning"></canvas>
+<div id="hint">F full screen · drag to turn · double-click / space: rotate · S sharp · D diffuse · E edges · + − zoom · 0 reset</div>
+<div id="lost">Player not reachable – retrying …</div>
+<script src="/ball.js"></script>
+<script>
+// The ball alone, for a second screen: it shows what the player sends to the LEDs.
+const cv = document.getElementById('ball');
+const ball = DroidBall(cv, { storageKey: 'droid_viewer' });
+try { const z = parseFloat(localStorage.getItem('droid_viewer_zoom')); if (z > 0) ball.zoom = z; } catch (e) {}
+const saveZoom = () => { try { localStorage.setItem('droid_viewer_zoom', String(ball.zoom)); } catch (e) {} };
+
+// keyboard: nothing on screen but the ball
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'f') ball.toggleFull(document.documentElement);
+  else if (k === 's') ball.look('sharp');
+  else if (k === 'd') ball.look('diffuse');
+  else if (k === 'e') { ball.VIEW.edges = !ball.VIEW.edges; ball.saveView(); }
+  else if (k === ' ') { ball.auto = !ball.auto; e.preventDefault(); }
+  else if (k === '+' || k === '=') { ball.zoom = Math.min(2.5, ball.zoom * 1.1); saveZoom(); }
+  else if (k === '-' || k === '_') { ball.zoom = Math.max(0.4, ball.zoom / 1.1); saveZoom(); }
+  else if (k === '0') { ball.zoom = 1; ball.look('reset'); saveZoom(); }
+  else return;
+  wake();
+});
+cv.addEventListener('wheel', e => { ball.zoom = Math.max(0.4, Math.min(2.5, ball.zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06))); saveZoom(); e.preventDefault(); }, { passive: false });
+
+// the pointer and the hint disappear when nothing moves for a moment
+let idleT = null;
+function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); }
+addEventListener('pointermove', wake);
+addEventListener('pointerdown', wake);
+wake();
+
+// status (for Duo: two balls and their distance), refreshed now and then
+function poll() {
+  fetch('/api/status').then(r => r.json()).then(s => { ball.status = s; document.getElementById('lost').style.display = 'none'; })
+    .catch(() => { document.getElementById('lost').style.display = 'block'; })
+    .finally(() => setTimeout(poll, 1000));
+}
+function start() {
+  fetch('/api/info').then(r => r.json()).then(info => { ball.setInfo(info); poll(); ball.start(); })
+    .catch(() => { document.getElementById('lost').style.display = 'block'; setTimeout(start, 2000); });
+}
+start();
+</script>
+</body>
+</html>

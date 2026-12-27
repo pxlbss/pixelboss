@@ -1,0 +1,982 @@
+# What every control does: one short sentence each, shown when the mouse rests on a control
+# (Pixelboss and the preview page). "## *" = for all shaders, unless the shader has its own line.
+# name = the input's NAME without "mat_". A line "name: -" hides a control that does nothing in that shader.
+# "> Label = value" at the end says what the control needs before it does anything.
+# tools/build.py turns this file into player/web/help.json and web/help.json and warns about missing texts.
+
+## *
+gain: How loud the shader hears the music. Turn it up when it reacts too little.
+thresh: How strong the bass must be to count as a kick. > Detected Kicks = off
+kicks: On: kicks come from the player's beat detection. Off: from the bass level, set with Bass Threshold.
+kick_flash: How bright the picture flashes on every kick.
+kick_punch: Darker between the kicks, so every kick stands out more.
+kick_hue: How far the colour jumps on a kick.
+pump: The whole picture dips and swells with the beat.
+hitboost: Hits of the instruments light up extra bright.
+bass_swell: Bass makes the shapes swell.
+bass_pump: Bass makes the shapes grow.
+audio_react: How much the brightness follows the music. 0 = steady light.
+audio_width: Lines get thicker with the bass.
+hue: The basic colour, once round the colour wheel.
+spread: How different the colours within the picture are. 0 = one colour.
+sat: Left = white, right = full colour.
+palette: The set of colours.
+color: The first colour.
+color2: The second colour.
+tint: The first colour of your own palette. > Color Palette = Tint A/B
+tint2: The second colour of your own palette. > Color Palette = Tint A/B
+background: Brightness of the areas between the shapes.
+invert: Swaps light and dark.
+colormode: How the colours are spread over the picture.
+bright: Brightness of this shader.
+base: A faint glow on all LEDs, so the ball never goes fully dark.
+speed: How fast everything moves. 0 = stands still.
+sync: Counts the speed in beats instead of seconds, so the movement is twice as fast.
+spin: Turns the whole picture round the ball. Negative = the other way.
+flow: How fast the pattern drifts.
+drift: How fast the colours wander by themselves.
+soft: Left = hard edges, right = soft, blurred edges.
+width: Thickness of the lines, in LEDs.
+cycle: Steps through the variants by itself.
+cycle_beats: How many beats each variant stays on. > Auto Cycle = on
+duo_mode: How two spheres play together. Shared Space: the pattern runs on from A to B. Mirror, delayed, or the same on both. Call & Response: the kicks go to A and B in turn. Split Frequencies: A gets the bass, B the hi-hats. Handover: energy grows on one sphere, then jumps over and bursts on the other. > two spheres
+duo_turn: How many kicks one sphere gets before it is the other one's turn. > Duo Mode = Call & Response, two spheres
+duo_pass: Beats until the energy jumps to the other sphere. > Duo Mode = Handover, two spheres
+duo_contrast: How dark the sphere gets that is not playing, and how strong the flashes are. > Duo Mode = Call & Response, Split Frequencies or Handover, two spheres
+duo_dist: How far apart the two spheres are. Counts for shaders with a real room, such as Planes, Orbit or Blobs. > two spheres
+duo_angle: Direction from sphere A to sphere B. > two spheres
+duo_echo: How many beats sphere B lags behind. > Duo Mode = Echo, two spheres
+duo_role: Which sphere this is.
+migrate: Lets a shape travel from one sphere to the other. > two spheres in Shared Space
+debug: Test picture: every panel in its own grey, the hanging point white.
+flipy: Turns the picture upside down.
+mx_flipx: Wiring: mirrors every panel left to right.
+mx_flipy: Wiring: mirrors every panel top to bottom.
+mx_transpose: Wiring: swaps rows and columns of every panel.
+mx_snake: Wiring: every second row runs backwards.
+mx_test: Test picture for the wiring: first LED white, last LED red.
+
+## Arc
+play: There and Back = one kick from A to B, the next from B to A. Both at Once = both spheres are struck on every kick. Storm = strikes in between as well.
+style: Bolts = free lightning. Panel Edges = the lightning follows the edges of the panels.
+count: Number of bolts.
+fork: How much the bolts branch out on the sphere that is struck.
+jag: Left = soft curves, right = sharp zigzag.
+width: Thickness of the bolts.
+time: How long a strike takes from the far side of one sphere to the far side of the other, in beats.
+tail: How long the lightning flickers on after the strike.
+on_beat: Strikes on the running beat instead of the detected kicks.
+plasma: Thin threads that crackle around the facing sides all the time. The bass makes them longer.
+charge: Glow on the facing side of the sphere that fires next.
+kick_flash: The whole struck sphere lights up for a moment.
+hats: The hi-hats make short sparks on the facing sides.
+color: Colour of the lightning.
+color2: Colour of the hot core of the bolts.
+
+## Beam Hit
+react: What the ball does when it is hit. Change = another one with every hit.
+time: How long the reaction takes, in beats.
+size: How hard the beam hits: small and tight, or over the whole ball.
+edges: How much the edges of the panels light up with it.
+contact: The hot spot where the beam touches the ball, as long as it is on. 0 = leave that place to the real beam.
+trigger: Kicks or Beat = hits by itself. Desk or Pad = only when Beam Dimmer A / B goes up, in sync with the real beams.
+every: Kicks or beats from one hit to the next. > Trigger = Kicks or Beat
+hold: How long the beam stays on, in beats. > Trigger = Kicks or Beat
+in_a: The beam on sphere A. Press Learn and move the dimmer channel of the moving head on the desk. Up = hit, down = beam off. > Trigger = Desk or Pad
+in_b: The same for the beam on sphere B. > Trigger = Desk or Pad
+play: Both = both are hit at once. In Turn = A, then B. Ricochet = the beam bounces off one sphere and hits the other one. > two spheres, Duo Mode = Shared Space
+aim: Set by Hand = the hit sits where the real beam comes from.
+angle_a: Direction the beam comes from, round sphere A. > From = Set by Hand
+height_a: From above (right) or from below (left). > From = Set by Hand
+angle_b: Direction the beam comes from, round sphere B. > From = Set by Hand
+height_b: From above (right) or from below (left). > From = Set by Hand
+kick_flash: While the beam is on, every kick makes the ball flare up.
+hats: The hi-hats throw sparks off the ball while it reacts.
+color: Colour of the hottest light. Set it to the colour of the real beam.
+color2: Colour in which it glows out.
+
+## Beat
+ripple: Brightness of the spectrum rings that run down the ball.
+bloom: Brightness of the rings that spread on every kick.
+fall: How much time the ball shows. Small = the rings run down fast.
+band: Left = the angle shows the pitch, right = closed rings of overall loudness.
+rise: The rings start at the bottom and run up.
+bloom_speed: How fast the kick rings spread.
+bloom_width: How thick the kick rings are.
+bloom_fade: How quickly the kick rings fade. Left = long, right = short.
+
+## Blaze
+react: How much the music fans the fire. 0 = it ignores the music.
+flare: How much heat every kick throws up from the bottom.
+heat: How much of the ball is burning.
+scale: Left = few big flames, right = many small ones.
+rise: How fast the flames climb.
+tongue: How long and stretched the flames are.
+turb: How wildly the flames twist.
+base_heat: Makes the bottom hotter than the top.
+sparks: Tiny sparks thrown by the treble. Subtle; they need hi-hats.
+hue: Shifts the colour of the whole fire.
+white: How white the hottest spots get.
+base: Glow of the embers where nothing burns.
+
+## Blobs
+style: The look of the blobs, from amoeba to lava lamp.
+count: How many blobs.
+size: How big the blobs are.
+goo: How early blobs melt into each other.
+depth: How deep inside the ball the blobs swim. Changes the size of the cut you see.
+wobble: How strongly the outline bends.
+wobble_speed: How fast the outline bends.
+drift: How fast the blobs swim around.
+membrane: Brightness of the outline.
+nucleus: Brightness of the core of each blob. Small spots, so a subtle effect.
+texture: Grain inside the blobs.
+kick_wobble: Every kick shakes the blobs.
+sync: -
+
+## Breath
+mode: Where the light comes from.
+beats: Beats for one breath in and out.
+soft: How soft the edge of the light is. > Mode other than Whole Ball
+depth: How far it breathes out. 0 = always bright.
+low: How much light stays at the end of a breath.
+drift: Makes the edge of the light uneven, it wanders slowly.
+bass_swell: The bass makes it breathe deeper.
+heart: Every kick is a soft heartbeat.
+peak: The brightest parts turn whiter.
+hue_drift: The colour changes slowly from breath to breath.
+
+## Crack
+cover: How many of the edges are cracked open.
+width: How wide the cracks are at rest.
+rough: Left = clean straight lines, right = ragged cracks.
+glow: Light on the shell next to the cracks.
+flicker: The light in the cracks glimmers like embers.
+burst_beats: Beats from one burst to the next. The cracks grow in between.
+burst: How far the shell bursts open. 0 = no bursts.
+heal: Beats until the shell has closed again.
+spread: Left = everything bursts at once, right = the burst runs over the ball.
+open: Opens the shell by hand. Learn it on a MIDI fader and pull it up on the drop.
+bass_open: The bass forces the cracks apart.
+kick_open: Every kick forces the cracks apart for a moment.
+color: Colour of the light inside. > Palette = Custom
+heat: The brightest spots turn white-hot.
+
+## Cubes
+mode: Which kind of cubes you see.
+count: How many cubes are lit at the same time.
+jump: After how many beats the cubes jump to other corners.
+stagger: The cubes appear one after another instead of together.
+base: Brightness of the blocks behind the cubes. > Mode = Cubes on Blocks
+contrast: Difference between the lit and the shaded sides.
+light_angle: Where the light comes from, going round.
+light_height: Where the light comes from, low to high.
+edge: How dark the cube's edges are drawn.
+edge_glow: Makes the edges shine.
+edge_w: Thickness of the wireframe lines. > Mode = Wireframe
+spin: How fast the light circles round the cubes.
+spin_wave: The light turns later from cube to cube, like a wave.
+flip_beats: After how many beats the cubes turn inside out.
+flip_spread: The cubes flip at different moments. 0 = all together.
+flip_soft: Left = the flip snaps, right = it melts over.
+kick_flip: Every kick turns the cubes inside out.
+bass_pop: Cubes light up with the bass.
+music_spin: The bass turns the light.
+sync: -
+color: The first colour. > Palette = Duotone A/B
+color2: The second colour. > Palette = Duotone A/B
+
+## Draw Sample
+elem: Which of the drawings is shown.
+sym: How the drawing is repeated in the four quarters of a panel.
+elem_cycle: Steps through the drawings by itself.
+elem_beats: How many beats each drawing stays on. > Element Auto Cycle = on
+anim: How the drawing is animated.
+step: Beats per animation step. Small = fast.
+count: How many waves or spikes. > Animation = Wave or Spikes
+tail: How long the lit parts take to fade.
+density: How many panels sparkle at once. > Animation = Sparkle
+cycle: Steps through the animations by itself.
+cycle_beats: How many beats each animation stays on. > Motion Auto Cycle = on
+cmode: How the two colours are used.
+color2: The second colour. > Color Mode = Alternate Quarters, Vertical Gradient or Rows
+hue_speed: How fast the rainbow moves. > Color Mode = Rainbow
+
+## Eclipse
+rsize: How big the black disc is. 1 = the ring runs round the widest part of the ball.
+both: On = people on both sides see the eclipse, Off = on one side only.
+width: How thick the ring is.
+ring: Brightness of the ring.
+corona: Brightness of the faint light behind the ring.
+rays: Left = even corona, right = rays of different length.
+size: How big the diamond is.
+flare: How far the diamond's light runs along the ring and across it.
+decay: How long the diamond glows on.
+every: Beats between two diamonds. > without music or Kick Diamond = 0
+hold: How many times it flashes at one place before it moves on.
+turn: Beats for one turn round the hanging axis.
+front: Turns the eclipse towards the audience.
+tilt: Leans the ring.
+kick_diamond: Every kick makes the diamond flash.
+bass_corona: The bass makes the corona grow.
+color: Colour of the ring and the diamond's light. > Palette = Custom A/B
+color2: Colour of the corona. > Palette = Custom A/B
+
+## Equalizer
+view: Which view you see. Change on Drop goes through Sunflower, Spiral and Ridges, one step whenever the music drops. Meter is the classic equalizer: one band per panel.
+size: How far a loud band swells.
+wind: Sunflower: how much the arms wind and unwind. Spiral: how fast the ribbon screws along. Ridges: how fast the mountains turn round the ball. > not for Meter
+spin: Turns the whole picture. Left of the middle = the other way round. > not for Meter
+run: How fast the rings run. Ridges: a new line every second beat, every beat or twice a beat. > not for Meter
+roam: How far the axis from bass to treble leans and wanders. 0 = the bass stays at the bottom. > not for Meter
+peak: Light where a band had its last peak. > Style = Meter
+lag: How far the inner rings trail behind when a band turns. > Style = Sunflower
+turns: How often the ribbon goes round the ball. > Style = Spiral
+lines: How many mountain lines there are. > Style = Ridges
+fill: How the panels fill up. > Style = Meter
+flow: How fast the colours move along the bands.
+low: The deepest tone shown.
+high: The highest tone shown.
+burst: When the music drops, all bands swell at once.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+
+## Eye
+arr: Where the eyes are and how many.
+size: How big the eyes are.
+gap: Distance between the big eyes. > Pattern = Big Eyes
+cycle: How many beats each pattern stays on. > Pattern = Auto Cycle
+style: Filled eye, outline only, or cut out of a bright panel.
+pupil: How big the pupil is.
+iris: Glow round the pupil.
+lines: Brightness of the lines that run over the ball. > Pattern = Echo
+lashes: Length of the lashes.
+scroll: How fast the lines or eyes travel.
+look: How far the pupils look around.
+blink: How often the eyes blink. > a pattern other than Echo shows it best
+kick_lash: The lashes jump on every kick.
+kick_blink: The eyes blink on every kick.
+bass_scroll: The bass pushes the movement along.
+color2: The second colour. > Palette = A / B Alternate
+sync: -
+
+## Ferrofluid
+count: How many spikes there are. Few = big ones.
+climb: How fast the spikes climb the ball. Left of the middle = down.
+twist: How far their rows wind round the ball.
+glint: Light on the tips with the hi-hats.
+field: How strong the magnet is. Left = nearly always smooth, right = spikes everywhere.
+glide: How fast the magnet moves, with the crown behind it.
+lamp: How fast the light moves round the ball.
+kick: How hard a kick pulls on the liquid.
+ripple: Waves that run over the liquid with every kick.
+burst: When the music drops, the whole ball locks into spikes.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+
+## Fireball
+effect: Which fire effect is shown.
+cycle_beats: Beats per pass or per step. Small = fast.
+size: How big the fireball is.
+alt: How high above the surface the fireball flies. Negative = it cuts through the ball.
+tail: Length of the fiery tail.
+flicker: Uneven, flickering edge of the fire front. > Effect = Fire Wave
+height: How high the flames reach. > Effect = Ignite or Inferno
+turb: How wildly the flames twist. > Effect = Ignite, Inferno or Fire Wave
+flow: How fast the flames climb.
+embers: Little glowing spots in the dark areas.
+glow: Smouldering glow over the whole ball.
+kick_flare: The fire flares up on every kick.
+bass_height: The flames shoot higher with the bass. > Effect = Inferno
+kick_sparks: Every kick throws sparks.
+tint: Your own fire colour. > Palette = Tint Color
+heat: How hot the fire burns, from dark red to white.
+sync: -
+
+## Firefly
+count: How many fireflies.
+size: How big each firefly is.
+wander: How far they drift about.
+rest: Faint light of a firefly between two flashes.
+round: Beats for one round: from wild blinking to all together and back.
+hand: Pulls all of them into step by hand. 1 = all flash together.
+flash_beats: Every how many beats each one flashes.
+decay: How long a flash glows on.
+together: When all are in step, the whole ball lights up a little too.
+kick_sync: In step, they flash on the real kick instead of the counted beat. > needs music
+color: Colour of the fireflies.
+variety: How different their colours are.
+core: The middle of a flash turns white.
+
+## Flip Strobe
+play: Turns = one sphere strobes, then the other. Ping-Pong = flash by flash. Hourglass = one fills with what the other loses. Speed Up = shorter and shorter turns, then both together. Auto = all four.
+turn: How long one sphere strobes before the other one answers. > Play = Turns, Ping-Pong or Hourglass
+flashes: Flashes in one turn. The last one fills the whole ball and lands on the beat.
+len: How long each flash stays on. Left = short and hard.
+tail: How long the full ball glows out after its last flash.
+on_kick: The spheres swap on the detected kicks instead of the running beat. > Play = Turns, Ping-Pong or Hourglass
+auto_beats: Beats until the next way of playing. > Play = Auto
+figure: The shape in which the light fills the ball. Change = another one every time both had their turn.
+shrink: The other way round: the full ball first, then less and less.
+old: Brightness of what was already filled. The newest part is always at full.
+punch: The full flash stands out more: the flashes before it are darker.
+follow: The strobe gets darker when the bass is quiet.
+color: Colour of sphere A.
+color2: Colour of sphere B.
+
+## Gear Train
+follow: A gear dims while its instrument is silent.
+jolt: Every kick jerks the gears on.
+gears: How many gears.
+size: How big the gears are.
+rate: How often the gears tick.
+snap: Left = the gears turn smoothly, right = they snap from tooth to tooth.
+spring: How much the gears swing after each tick. A fine detail.
+marker: Brightness of the marked tooth, which flashes at the top.
+sparks: Tiny sparks where the teeth touch. A fine detail.
+spread: How different the colours of the gears are.
+metal: Metallic shine on the gears.
+
+## Geometry
+edges: Brightness of the panel edges.
+zones: Brightness of the belts that run round the ball.
+hits: Random panels light up on the kick.
+ripples: Rhombic rings that run outwards inside the panels.
+corners: Stars on the corners of the ball.
+eq: Every panel becomes a level meter.
+cycle: Steps through seven mixtures of these layers.
+cycle_beats: How many beats each mixture stays on. > Layer Auto Cycle = on
+ew: Thickness of the panel edges.
+rate: How often other panels are picked.
+amount: How many panels are picked at once.
+
+## Girih
+preset: Which star pattern.
+angle_offset: Opens or closes the stars.
+pos_offset: Moves the points where the lines meet.
+fill: Fills the stars with light instead of drawing only the lines.
+morph: The stars open and close by themselves.
+morph_beats: Beats for one opening and closing.
+draw: Draws the pattern line by line again and again.
+draw_beats: Beats until the pattern is drawn. > Draw = on
+audio_morph: Every kick bends the stars.
+cycle: Steps through the patterns by itself.
+cycle_beats: How many beats each pattern stays on. > Motion Auto Cycle = on
+width: Thickness of the lines.
+
+## Goo
+mode: Whether the strands hang down, grow up, or both.
+count: How many strands.
+length: How long the strands are.
+thick: How thick the strands are.
+bulb: How big the drops at the tips are.
+neck: How thin the strand gets just above the drop.
+pool: How much goo collects where the strands start.
+drip: How often drops snap off and fall.
+wobble: How strongly the strands swing.
+visc: Left = runny like water, right = thick like honey.
+current: A current that pushes all strands to one side.
+turb: Uneven, swirling movement.
+gloss: Small wet highlight on the strands. A fine detail.
+glow: Light from inside the goo.
+swell: Drops and strands swell with the bass.
+push: Every kick makes the strands swing harder.
+hue: Your own goo colour. > Palette = Custom (Hue)
+
+## Harmonograph
+figures: Which figure is woven. From the music = the interval between the two strongest notes.
+bars: How often a new figure comes. A drop in the music always brings one. > Figure = From the music
+swing: How far the figure opens. Left = a narrow band, right = the whole ball.
+nest: Simple figures go round several times, each time with a smaller swing. 0 = one line only.
+turn: How fast the figure turns.
+lean: How far the whole figure sways.
+pens: How many pens race along the thread.
+pace: How fast the pens run. Loud music and kicks push them on.
+tail: How long the thread shines behind a pen.
+line: Light of the whole thread between the pens.
+thick: Thickness of the thread.
+ghost: Brightness of the afterglow.
+after: Seconds until the afterglow is gone.
+smoke: How far the afterglow drifts away, like smoke.
+spread: How many colours lie along the thread.
+push: How hard a kick pushes the pendulums.
+hum: The thread trembles like a string with the middle tones.
+knots: Sparks where the thread crosses itself, with the hi-hats and kicks.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+
+## Hunt
+size: How big the creature is.
+wobble: How much its body wobbles.
+nucleus: Glowing core of the creature. A small spot.
+cilia: Fine hairs round its edge. A fine detail.
+seeds: How many seeds lie on the ball.
+seed_size: How big the seeds are.
+respawn: Beats until an eaten seed grows back.
+pull: How early the creature sucks seeds in. Shows only next to a seed.
+hunters: How many comets chase the creature.
+lag: How far behind the creature the hunters are.
+hunter_size: How big the hunters are.
+tail: How long the hunters' tails are.
+weave: How much the hunters swerve.
+pace: How fast the whole chase is.
+turn: How often the creature changes direction.
+kick_gulp: The creature swells on every kick.
+kick_dash: The hunters leap forward on every kick.
+twinkle: The seeds twinkle with the hi-hats.
+color: Colour of the creature. > Palette = Custom
+color2: Colour of the seeds. > Palette = Custom
+color3: Colour of the hunters. > Palette = Custom
+sync: -
+
+## Illusion
+effect: Which 3D structure the ball cuts through.
+scale: How coarse the structure is.
+tumble: How fast the structure turns.
+flow: How fast it moves through the ball.
+count: How many frames or strands. > Effect = Cube Cage or Helix
+density: How many blocks or stars. > Effect = Voxels or Starfield
+tail: How long the stars' streaks are. > Effect = Starfield
+rate: Beats until new blocks light up. > Effect = Voxels
+glow: Soft light round the lines.
+bass_scale: The structure grows with bass and kick.
+sync: -
+
+## Lava
+count: How many blobs of wax.
+size: How big the blobs are.
+goo: How early the blobs melt into each other.
+pool: How much wax lies at the bottom. Right = the ball is half full.
+depth: How deep inside the ball the blobs rise. Left = they hardly reach the surface, right = small tips only.
+flow: How fast the blobs rise and sink.
+stretch: How long the blobs stretch while they rise.
+wobble: How much the wax bends and curls.
+pulse_mode: What makes the lava pulse: a slow breath, a heartbeat or the music.
+pulse: How strongly it pulses. > Pulse Mode other than Off
+pulse_beats: Beats per breath or heartbeat. > Pulse Mode = Breath or Heartbeat
+heatwave: A hot band climbs up with every pulse. > Pulse Mode = Breath or Heartbeat
+soft: Left = the wax is cut out sharply, right = fog.
+core: Left = dull, cold wax, right = the wax glows white from inside.
+bulb: Left = evenly lit, right = only the lamp at the bottom shines, the top is dark.
+rim: Bright outline. Right = only the outline is left.
+halo: Glow in the liquid round the wax.
+liquid: Brightness of the coloured liquid.
+burst: The wax swells and flashes on every kick.
+bass_heat: The wax gets hotter with the bass.
+variety: Right = every blob has its own colour.
+cycle: Fades slowly through the palettes.
+cycle_beats: How many beats each palette stays on. > Color Auto Cycle = on
+sync: -
+
+## Life
+rate: How often a new generation is born.
+density: How many cells are alive at the start.
+seed: How much new life every kick plants.
+sprinkle: The hi-hats scatter single cells.
+plague: The snare wipes out a part of the cells.
+flash: Newborn cells flash.
+trail: How long dead cells keep glowing.
+trail_glow: Brightness of the trails.
+age_hue: Old cells take on another colour.
+
+## Lighthouse
+count: How many beams.
+width: How wide the beam is.
+height: Right = from pole to pole, left = a lamp at the horizon.
+trail: How far the afterglow reaches.
+trail_level: Brightness of the afterglow.
+turn: Beats for one turn. Small = fast.
+reverse: Turns the other way round.
+tilt: Leans the axis the beam turns round.
+sway: The axis sways slowly.
+kick_beam: Every kick makes the beam wider and brighter.
+bass_trail: The bass draws out the afterglow.
+color: Colour of the beam.
+color2: Colour the afterglow fades to.
+core: The middle of the beam turns white.
+
+## Lines
+pattern: Which line pattern.
+axis: The direction the pattern follows.
+count: How many lines.
+cycle: Steps through the patterns by itself.
+cycle_beats: How many beats each pattern stays on. > Pattern Auto Cycle = on
+
+## Moon
+phase: Month = the phases run through smoothly, Eight Steps = from phase to phase, Fixed = stays at Moon Age.
+month: Beats from one new moon to the next. Small = fast.
+age: 0 = new moon, 0.25 = half (waxing), 0.5 = full, 0.75 = half (waning). In Month it moves the start. > Mode = Month or Fixed
+seas: How dark the moon's seas are.
+relief: Hills and craters: rough ground and a ragged edge of the shadow.
+rays: The bright young craters, Tycho with its rays.
+soft: How soft the border between day and night is.
+earth: Faint light from the Earth on the night side, strongest at new moon.
+sides: One Side = like the real moon, people behind the ball see the opposite phase. Front and Back = both sides show the same.
+front: Turns the moon's face towards the audience.
+tilt: Leans the moon to the side. 180 = as seen from the southern half of the Earth.
+turn: The moon turns round the hanging axis. 1 = one turn in 32 beats.
+kick_rays: The bright craters light up on every kick. > Bright Craters above 0
+bass_earth: The bass lights up the night side.
+color: Colour of the sunlit side. > Palette = Custom A/B
+color2: Colour of the night side. > Palette = Custom A/B
+
+## Moving Head
+fx: The movement of the light beam.
+fx_beats: Beats for one round of the movement.
+fx_pan: How far the movement swings sideways.
+fx_tilt: How far the movement swings up and down.
+pan: Points the beam round the ball.
+tilt: Points the beam up or down.
+snap_time: How long the jump to the next position takes. > Movement FX = Snap
+heads: How many beams.
+fan: Spreads the beams apart. > Heads Count 2 or more
+fx_phase: The beams move one after another. > Heads Count 2 or more
+lens: The kind of lamp.
+iris: How big the light spot is.
+focus: Left = sharp edge, right = out of focus.
+hotspot: Brighter middle of the spot.
+halo: Soft light round the spot.
+halo_size: How far that soft light reaches. > Halo above 0
+ring_chase: How fast the light runs round the rings. > Lens Type = Wash Rings
+gobo: The pattern in the light spot.
+gobo_rot: How fast the pattern turns. > Gobo other than Open or Ring
+prism: Splits the spot into three or five.
+prism_rot: How fast the split spots circle. > Prism = 3 or 5 Facet
+prism_spread: How far apart the split spots are. > Prism = 3 or 5 Facet
+color: The colour of the light.
+color_scroll: How fast the colour wheel turns.
+color_spread: Every beam gets another colour. > Heads Count 2 or more
+cto: Makes the light warmer, like a filter.
+custom: Your own colour. > Color Wheel = Custom
+shutter: How the light is chopped.
+strobe_rate: Flashes per beat. > Shutter Mode = Strobe, Pulse or Random
+dimmer: Brightness of the beams.
+bass_dim: The beams go dark when the bass pauses.
+bass_zoom: The spot grows with bass and kick.
+sync: -
+
+## Necklaces
+follow: A ring dims while its instrument is silent.
+rings: How many rings.
+bead: How big the beads are.
+ripple: Every hit sends a small wave over the ball.
+rspeed: How fast those waves spread.
+tick: Left = the playhead glides, right = it jumps from bead to bead.
+bars: Bars for one turn of the playhead.
+tilt: Tilts the rings.
+spread: How different the colours of the rings are.
+
+## Noise
+style: Dark veins, glowing lines, clouds or contour lines.
+scale: Left = big shapes, right = small ones.
+detail: Adds finer structure.
+warp: Bends the pattern into liquid shapes.
+width: How thick the veins are.
+bands: How many contour lines. > Style = Contours
+swell: The pattern swells with the bass.
+push: The veins widen on every kick.
+music_flow: The bass pushes the pattern along.
+
+## Oil
+visc: Left = thin like petrol, the swirls go on for long and tear the oil into threads. Right = thick like honey, big slow shapes that stop soon after the kick.
+speed: How fast the liquid flows. The kicks stay on the beat.
+stir: How much the liquid moves by itself, without music.
+jet: How big the swirls of a kick are.
+amount: How much of the ball is covered with oil.
+scale: Left = many small patches of oil, right = few big ones.
+tension: Left = the oil blurs into the liquid, right = it pulls itself together into drops with a clean edge.
+turb: How hard every kick shoots into the liquid. This makes the turbulence. 0 = the kicks do not move it.
+bass_stir: The bass stirs the liquid.
+hats: The hi-hats ruffle the surface. A fine detail.
+kick_light: Every kick lights up the place it hits, and the flow carries the light away.
+gloss: Wet highlights on the upper edges of the oil.
+rim: Brighter edges of the oil.
+deep: Brightness of the liquid between the oil. 0 = black.
+
+## Orb
+style: Solid ball, layers, hollow shell or plasma.
+count: How many orbs.
+size: How big the orb is.
+goo: How early the orbs melt together. > Orb Count 2 or more
+blur: Left = hard edge, right = soft glow.
+wall_glow: Brightness of the orb's edge.
+wall_width: Thickness of the orb's edge.
+gradient: How the colour changes from the core to the edge.
+layers: How many layers. > Style = Layers
+layer_flow: How fast the layers move outwards. > Style = Layers
+outside: Brightness of the area outside the orb.
+path: How the orb moves.
+path_beats: Beats for one round of the movement. > Path other than Still
+offset: How far the orb moves away from the centre.
+pan: Where the orb sits, going round. > Path = Still
+tilt: Where the orb sits, up or down. > Path = Still
+bass_size: The orb grows with the bass.
+kick_pulse: The orb jumps bigger on every kick.
+kick_blur: The edge goes soft on every kick.
+color: Colour of the core. > Palette = Custom A/B
+color2: Colour of the edge. > Palette = Custom A/B
+sync: -
+
+## Orbit
+path: The course the lights fly.
+radius: How wide the course is.
+tilt: Tilts the course.
+height: Moves the course up or down.
+precess: The course slowly rocks.
+lap_beats: Beats for one lap.
+count: How many lights.
+counter: Every second light flies the other way.
+size: How big the lights are.
+tail: How long the comet tails are.
+wash: The lights also light up the ball beside them.
+bass_radius: The course widens with the bass.
+kick_flare: The lights flare up on every kick.
+color2: The second colour. > Color Mode = Alternate A / B
+sync: -
+
+## Phase
+follow: A voice dims while its instrument is silent.
+pattern: The rhythm.
+voices: How many voices.
+hold: Bars until the second voice moves one step ahead.
+drift: How long the slide to the next step takes. Left = it jumps.
+twist: How strongly the spirals wind.
+width: How wide the bright bumps are.
+flash: How bright every clap flashes.
+tilt: Tilts the spirals.
+split: How different the colours of the voices are.
+
+## Planes
+effect: How the planes cut through the ball.
+display: Line only, line with glow, or one side filled.
+count: How many planes.
+tilt: Tilts the planes.
+turn: Turns the planes round the ball.
+spin: How fast the planes keep turning.
+spacing: Distance between the planes. > Effect = Stack or Grid
+flow: How fast the stack moves. > Effect = Stack
+rate: Beats for one pass. Small = fast.
+pingpong: Every second pass runs back.
+glow: Soft light next to the lines.
+bass_width: The lines get thicker with the bass.
+sync: -
+
+## Pulse
+pattern: Which pattern.
+axis: The direction the pattern follows.
+count: How many elements.
+tail: How long the tails are. > Pattern = Snake, Orbits, Rain, Ripple, Vertex Seq or Wipe
+rate: Steps per beat. Right = faster.
+cycle: Steps through the patterns by itself.
+cycle_beats: How many beats each pattern stays on. > Pattern Auto Cycle = on
+
+## Rain
+rainfall: How hard it rains. Loud music makes it rain harder by itself.
+size: How big the drops are.
+fall: How fast the drops run down.
+meander: Left = straight down, right = they wind their way like rain on a window.
+wind: Gusts that blow the drops sideways.
+dry: Seconds until a wet trail is dry.
+shine: White light in the drops.
+puddle: How high the pool at the bottom stands. Loud music fills it.
+rings: Rings in the pool where the drops fall in.
+cloud: The cloud at the top, which rumbles with the bass.
+thunder: Lightning on big kicks and when the music drops. 0 = no flashes.
+spread: How many colours the drops have.
+shake: How many clinging drops a kick shakes loose, and how hard it pushes the running ones.
+splash: Splashes on the snares.
+spray: Fine glints on the hi-hats.
+freeze: In a breakdown the rain stops in mid-air and creeps up, until the drop. 0 = it rains on.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+
+## Reaction
+mode: Which kind of pattern grows.
+scale: How coarse the pattern is, in LEDs.
+balance: Left = more light, right = more dark.
+soft: Left = sharp edges, right = soft ones.
+order: Left = the stripes wind, right = they run straight. > Mode = Stripes
+uniform: Makes all lines equally thick.
+edge: Bright line along the edges.
+depth: Makes the bright parts look rounded.
+grow_beats: Beats until the coral is grown. > Mode = Coral Growth
+cycle: How many beats each pattern stays on. > Mode = Auto Cycle
+turn: How fast the whole pattern turns.
+bass_feed: The bass makes the bright parts grow.
+kick_ripple: Every kick sends a ring through the pattern.
+music_flow: The bass speeds the pattern up.
+color: The background colour. > Palette = Custom A/B
+color2: The pattern's colour. > Palette = Custom A/B
+sync: -
+
+## Resonance
+snap: How many of the voices jump to a new pattern on a kick.
+lines: Brightness of the still lines between the lobes.
+width: Thickness of those lines.
+detail: Fine pattern from the treble.
+ring: How fast the lobes swing.
+keep: Keeps the pattern visible in quiet parts.
+split: How different the two halves of the pattern are.
+line_hue: Colour of the still lines.
+
+## Ripple Tank
+snap: How often a kick drops the stones in a new place.
+sources: How many stones make waves.
+size: How long the waves are.
+breathe: The waves get shorter and longer with the music.
+speed: How fast the waves run.
+decay: How quickly the waves fade on their way.
+crest: Bright crests on the waves.
+split: How different the crests and the troughs are in colour.
+
+## Scan
+mode: Moving planes, or one plane per hit (BZA).
+scan: Which way the planes move. > Mode = Sound Planes
+count: How many planes. > Mode = Sound Planes
+hangle: Turns the sideways scan round the ball.
+vdrive: What moves the vertical planes. > Mode = Sound Planes
+hdrive: What moves the horizontal planes. > Mode = Sound Planes
+drive_amt: How strongly the music moves the planes. > a drive other than Constant
+wob: How much the planes bend.
+wob_drive: What makes the planes bend. > Wobble Amount above 0
+wob_waves: How many bends. > Wobble Amount above 0
+wob_speed: How fast the bends move. > Wobble Amount above 0
+travel: How long a plane takes across the ball. > Mode = BZA
+kdir: Which way the kick's plane runs. > Mode = BZA
+bdir: Which way the bass's plane runs. > Mode = BZA
+ring_src: What triggers the dim rings. > Mode = BZA
+ring_level: Brightness of those rings. > Mode = BZA
+trail: Glow behind the planes. > Mode = BZA
+kick_sens: How easily a kick is recognised.
+bass_sens: How easily a bass hit is recognised.
+ring_sens: How easily claps and hi-hats are recognised.
+vcolor: Colour of the vertical scan.
+hcolor: Colour of the horizontal scan.
+rcolor: Colour of the rings.
+
+## Shadow
+lamp: Orbit = round both spheres. Figure Eight = round one, between them, round the other. Kick Lamps = every kick flashes from another place. Each Other = one sphere glows and lights the other, in turn. Auto = one after the other.
+beats: Beats for one round of the lamp. Small = fast. > Path = Orbit or Figure Eight
+tilt: How far the lamp climbs and dives on its way.
+near: How far away from the spheres the lamp flies. Near = small bright spot.
+second: Brightness of the second lamp on the other side. It colours the shadows.
+auto_beats: Beats until the next path. > Path = Auto
+facets: Right = every panel is one flat face, left = smooth like a ball.
+hard: How fast the light falls off towards the side.
+soft: Edge of the shadow that one sphere throws on the other.
+shadow: How dark that shadow is.
+bass_near: The bass makes the lamps brighter.
+color: Colour of the lamp.
+color2: Colour of the second lamp. The shadows of the first lamp take this colour. > Second Lamp above 0
+
+## Sound
+rings: Brightness of the spectrum rings.
+spikes: The twelve corners light up with the music.
+wave: Every kick sends a bass wave down the ball.
+aurora: Soft coloured clouds.
+sparkle: Single LEDs twinkle with the treble. A fine detail.
+cycle: Steps through six mixtures of these layers.
+cycle_beats: How many beats each mixture stays on. > Layer Auto Cycle = on
+
+## Strip
+mode: How the music is drawn.
+origin: Where on the ball the picture starts.
+length: How many seconds of music fit on the ball. > Mode = Scroll
+fade: How quickly old sound gets darker. > Mode = Scroll
+punch: How much single hits stand out. > Mode = Scroll
+reach: How far loud music reaches over the ball. > Mode = Energy
+blur: Soft edges. > Mode = Scroll or Energy
+wander: How fast the start point wanders. > Origin = Wanders
+twist: Turns the picture round the ball all the time.
+swirl: The mids turn the picture.
+sg_sec: How many seconds of music fit on the ball. > Mode = Spectrogram
+sg_color: Colours of the tones. > Mode = Spectrogram or Phonograph
+bars: How many bars fit on one turn of the record. > Mode = Phonograph
+groove: Dark grooves like on a record. > Mode = Phonograph
+hand: Line that shows where the music is right now. > Mode = Phonograph
+drum_sec: Seconds for one turn of the drum. > Mode = Drum
+drum_move: Whether the pen or the paper moves. > Mode = Drum
+drum_color: Colours of the recording. > Mode = Drum
+drum_bg: Brightness of the paper. > Mode = Drum
+drum_pen: Brightness of the pen. > Mode = Drum
+rot: Shifts all colours round the colour wheel.
+contrast: Right = quiet sounds disappear, only the loud ones stay.
+thresh: -
+kicks: Kicks come from the player's beat detection. > Origin = Jumps on the kick
+
+## Strobe
+effect: Which flash.
+rate: How often it flashes.
+sweep: How long each flash travels. Left = quick jabs, right = the whole step.
+count: How many flashes run at the same time.
+tail: How long the afterglow is.
+gate: Chops the picture into hard flashes.
+gate_rate: How fast it is chopped. > Gate above 0
+kick_gate: The ball is only lit during kicks.
+kick_fire: On: every kick starts a flash. Off: flashes follow the tempo.
+gain: How loud the shader hears the music. > Detected Kicks = off
+cycle: Steps through the effects by itself.
+cycle_beats: How many beats each effect stays on. > Effect Auto Cycle = on
+color2: The second colour. > Color Mode = A / B Alternate or White Core
+sync: -
+
+## Swap
+pattern: Which panels change over. One by One = the whole ball moves over panel by panel and back. The others trade the whole picture on every step. Auto = one after the other.
+order: Which panels go first. > Pattern = One by One or Auto
+pass: Steps until the whole ball has moved over. In the other patterns: steps until the picture changes.
+every: How often panels jump. > Swap on Kicks = off
+on_kick: Panels jump on every detected kick instead of the running beat.
+fly: How long a jump takes, in beats: closing here, opening there.
+size: Size of a glowing panel. Smaller = dark gaps between the panels.
+hollow: Only the outline of the panels glows.
+ghost: Faint outline where a panel is missing.
+flash: White flash of a panel that lands.
+pump: The glowing panels dip between the kicks.
+color: Colour of the light on sphere A. It changes when a panel jumps.
+color2: Colour of the light on sphere B.
+
+## Text
+arr: How the text runs round the ball.
+size: How big the letters are.
+tilt: Tilts the ring of text. > Arrangement = Tilted Ring
+spacing: Distance between the lines of text. > Arrangement = Twin Rings, Stack or Spiral
+turns: How often the text winds round the ball. > Arrangement = Spiral
+repeats: How often the word appears on one ring. 0 = as often as it fits.
+cycle: How many beats each arrangement stays on. > Arrangement = Auto Cycle or Zone Belts
+bold: Thicker letters.
+tracking: Space between the letters.
+sep: What stands between the words.
+gap: Space between the words. > Loop other than Seamless
+style: Plain letters, letters on a band, or cut out of a bright band.
+band_pad: How far the band sticks out over the letters. > Style = Band or Knockout
+scroll: How fast the text runs. Negative = backwards.
+precess: How fast the ring of text tumbles. > Arrangement = Tilted Ring, Over the Top, Gyro or Tumble
+wave: The line of text snakes up and down.
+bounce: The letters hop to the beat.
+pop: Single letters jump out bigger.
+pop_rate: How often letters jump out. > Letter Pop above 0
+bass_scroll: The bass pushes the text along.
+color: The first colour. > Palette = Color A, A/B Wave or P A L Colours
+color2: The second colour. > Palette = A/B Wave or P A L Colours, or Style = Band
+sync: -
+
+## Truchet
+style: Round blobs, classic arcs or outlines.
+grid: How many small tiles per panel.
+size: How big the dots are.
+density: How many dots there are.
+region: Size of the big two-colour areas.
+balance: Which of the two colours gets more room.
+edge: Dark seam between the two colours.
+edge_width: Thickness of that seam.
+fill: Fills the outlines with light. > Style = Outline
+morph: How fast and how much the dots grow and shrink.
+swirl: Turns the coloured areas round the ball.
+pop: Dots jump bigger on the beat.
+pop_beats: Beats between the jumps. > Pop above 0
+kick_invert: Every kick swaps the two colours.
+level_b: Brightness of the second colour.
+color: The first colour. > Palette = Custom A/B
+color2: The second colour. > Palette = Custom A/B
+sync: -
+
+## Tug
+style: Panels = every panel flips over from its middle. Liquid = the front runs over the ball in waves.
+round: Kicks until one colour wins both spheres.
+force: How far a kick shoves the front.
+bounce: The front swings back after every shove.
+on_beat: Shoves on the running beat instead of the detected kicks.
+width: How many panels are changing over at the same time.
+line: The white-hot line where the two colours meet.
+depth: Each colour is bright near the front and darker far away from it.
+music: The bass pushes for team A, the hi-hats push for team B.
+color: Team A, starts on sphere A.
+color2: Team B, starts on sphere B.
+
+## Vines
+mode: Grow, bloom and wilt again and again, or grow on for ever.
+cycle_beats: Beats for one life of a plant. > Mode = Grow, Bloom, Wilt
+vines: How many plants.
+length: How long the vines get.
+stagger: The vines start one after another.
+grow_speed: How fast the vines grow. > Mode = Endless
+trail: How much of the vine stays visible. > Mode = Endless
+stem: Thickness of the stems.
+wiggle: How much the vines wind.
+leaf_size: How big the leaves are.
+leaf_spacing: Distance between the leaves.
+leaf_density: How many of the leaves grow.
+vein: Bright line along the middle of each leaf. A fine detail.
+flower: How big the flowers are.
+sway: How much the leaves move.
+pollen: Tiny sparks that dance with the hi-hats.
+ground: Dim green light between the plants.
+bass_pulse: The plants pulse with the bass.
+kick_tip: The growing tips flash on every kick.
+color: Colour of the leaves. > Palette = Custom
+color2: Colour of the flowers. > Palette = Custom
+sync: -
+
+## Weave
+mode: The order of the patterns.
+pat_a: The first pattern. > Mode = A <-> B or Hold A
+pat_b: The second pattern. > Mode = A <-> B
+cycle_beats: How many beats each pattern stays on. > Mode other than Hold A
+blend: How long the change takes. Left = a quick cut.
+blur: How blurred the picture gets during the change.
+trans: How one pattern turns into the next.
+density: Left = few big shapes, right = many small ones.
+flow: How fast the lines move inside the pattern.
+audio_blur: The picture goes soft on every kick.
+audio_width: The lines get thicker on every kick.
+
+## Yarn
+pass: Beats until the whole thread has moved from one sphere to the other.
+turns: How often the thread goes round the ball. Many turns look best with a thin thread.
+width: Thickness of the thread.
+wind: Round the Ball = turns lie level. Crosswise = turns stand upright. Change = another way each time.
+pull: Right = a hard pull on every beat, left = the thread runs evenly.
+on_kick: The thread is pulled by the detected kicks instead of the running beat.
+end: The bright end that races round the ball.
+run: Light that runs along the thread.
+spin: The balls turn while the thread comes off.
+bass_width: The bass makes the thread thicker.
+hats: The hi-hats make glints on the thread.
+color: Colour of the thread.
+color2: Colour of the bright end and the glints.
+
+## Zoetrope
+whip: Every kick jerks the wheels round.
+speed: How fast the music turns the wheels.
+idle: How fast they turn without music.
+layers: How many wheels.
+arms: How many arms each wheel has.
+width: How wide the arms are.
+wander: How much the axes of the wheels wander.
+xor: Where arms cross: left = the light adds up, right = the colour flips.
+sparks: Flashes where two strong arms cross.
+split: How different the flipped colour is.
+layer_hue: How different the colours of the wheels are.
+
+## Cornstarch
+squeeze: They never overlap, they push. This is how much they swell with the music, until they are jammed against each other.
+variety: How different the creatures are: size, fingers, poses, and the instrument they dance to (one colour the kick, one the snare, one the hi-hats). 0 = all alike, in step.
+fingers: How many fingers it has. > Population One or Two
+len: How far the fingers reach.
+fat: How thick the fingers are.
+count: How many creatures share the ball. Four, Six and Twelve cover it like tiles and dance as one. New on every Drop changes the number when the music drops.
+puddle: Light of the puddle round it and of the waves that every kick sends through it.
+dance: How far it leans on every kick. 0 = it stands straight.
+crawl: How far it hops with every kick. 0 = it stays where it is.
+kick: How hard a kick makes the fingers jump.
+knobs: Knobs that pop up with the snare.
+shiver: The fingers tremble with the hi-hats.
+burst: When the music drops, the fingers grab the whole ball.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelboss Cheat Sheet</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='44 -174.5 1067 1067'%3E%3Cpath fill='%23031202' d='M44 -174.5h1067v1067h-1067z'/%3E%3Cpath fill='%2375B54B' fill-rule='evenodd' d='M577 704L86 416L313 284L220 190L268 143L372 247L543 149V14H611V149L782 247L886 143L934 190L843 284L1069 416ZM577 267a149 149 0 1 0 .1 0Z'/%3E%3C/svg%3E">
+<style>
+/* always dark on white: it is made for paper, whatever look the control page has */
+@font-face { font-family: 'Jersey 10'; src: url(/fonts/jersey-10-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Hack'; src: url(/fonts/hack-regular.woff2) format('woff2'); }
+@font-face { font-family: 'Hack'; font-weight: 700; src: url(/fonts/hack-bold.woff2) format('woff2'); }
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #fff; color-scheme: light; }
+body { width: 297mm; padding: 8mm 9mm; background: #fff; color: #141414; font: 8.5pt/1.35 Hack, monospace;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+header { display: flex; align-items: center; gap: 5mm; height: 11mm; }
+h1 { font: 27pt/1 'Jersey 10'; }
+#stand { margin-left: auto; }
+button { font: 700 9pt Hack, monospace; padding: 1.5mm 4mm; border: .4mm solid #141414; background: #ffd9a8; color: #141414; cursor: pointer; }
+main { display: flex; gap: 7mm; }
+.grid { width: 195mm; flex: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)) 13mm; gap: 1.3mm; align-content: start; }
+.k { border: .25mm solid #b5b5b5; text-align: center; overflow: hidden; overflow-wrap: anywhere; }
+.pad { height: 14.9mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pad b { font-size: 7.2pt; line-height: 1.1; }
+.sh { border-color: #141414; }
+.sh.own { border-width: .7mm; }
+.th { width: 10mm; height: 10mm; border-radius: 50%; margin-bottom: .4mm; }
+.fn { background: #ffd9a8; border: .4mm solid #141414; }
+.fn b { display: block; font-size: 7.6pt; line-height: 1.1; }
+.k i { display: block; font-style: normal; font-size: 6.6pt; line-height: 1.15; margin-top: .4mm; }
+.sc { height: 10mm; align-self: center; border-radius: 3mm; padding-top: 1mm; }
+.sc b { font-size: 6pt; } .sc i { font-size: 5.4pt; }
+.tr { height: 11mm; padding-top: 1.2mm; border-radius: 2mm; }
+.fd { height: 28mm; padding: 1mm .3mm; border-radius: 1mm; font-size: 7pt; }
+.fd u { display: block; position: relative; width: .8mm; height: 10mm; background: #999; margin: .4mm auto 1mm; }
+.fd u::after { content: ''; position: absolute; left: -2.6mm; top: 3mm; width: 6mm; height: 2.6mm; background: #c9c9c9; }
+.fd.fn u::after { background: #141414; }
+aside { flex: 1; min-width: 0; }
+section { margin-bottom: 4.5mm; break-inside: avoid; }
+h2 { font: 15pt/1 'Jersey 10'; margin-bottom: 1.4mm; padding-bottom: .8mm; border-bottom: .5mm solid #141414; }
+p { margin-bottom: 1.4mm; }
+#other { columns: 2; column-gap: 7mm; }
+#other div { display: flex; justify-content: space-between; gap: 4mm; border-bottom: .2mm solid #b5b5b5; padding: .7mm 0; break-inside: avoid; }
+#otherBox { margin-top: 5mm; }
+@media print { button { display: none; } }
+@media screen { body { margin: 0 auto; } }
+</style>
+</head>
+<body>
+<header><h1 id="title">PIXELBOSS</h1><span id="stand">Loading …</span><button id="print">Print</button></header>
+<main>
+  <div class="grid" id="grid"></div>
+  <aside>
+    <section><h2>How to read it</h2>
+      <p>Drawn like the controller. <b>Picture</b> = shader. <b>Orange</b> = function. Empty = not assigned.</p>
+      <p>The left five columns are laid out like the shader buttons on screen. New shaders are added at the end; the 41st and later go down column 6.</p>
+      <p id="ownNote"><b>Thick frame:</b> learned by hand.</p></section>
+    <section><h2>Good to know</h2><div id="notes"></div></section>
+    <section><h2>Pads do nothing?</h2>
+      <p>Controller must be in normal clip mode, not Drum or Note.</p>
+      <p>Look at <b>Setup → MIDI</b>: is it listed, does “Last message” move?</p></section>
+    <section><h2>Assign something new</h2>
+      <p>1. <b>Learn MIDI / DMX</b> (top right)<br>2. Click the control on screen<br>3. Press the pad or move the fader<br>4. <b>Learn</b> again to leave</p></section>
+  </aside>
+</main>
+<section id="otherBox"><h2>Other controllers and DMX</h2><div id="other"></div></section>
+<script>
+// What every pad and fader does right now: drawn from the player's state, follows every change.
+const $ = id => document.getElementById(id);
+const el = (cls, ...kids) => { const e = document.createElement('div'); e.className = cls; e.append(...kids); return e; };
+const tag = (t, s) => { const e = document.createElement(t); e.textContent = s; return e; };
+const num = x => String(+(+x).toFixed(2));
+const isApc = p => /apc mini/i.test(p) && !/notes|midiin2/i.test(p);        // like is_apc in midi.py
+let INFO = null, THUMBS = {}, sig = '';
+
+function what(m, s, fader) {                       // [name, second line]
+  const t = m.target, press = {
+    boost: ['Boost', 'hold: ' + num(s.boost_max)], blackout: ['Blackout', 'on / off'], two: ['Two-Color', 'on / off'], cycle: ['Auto cycle', 'on / off'],
+    shuffle: ['Shuffle', 'on / off'], sync: ['BPM Sync', 'on / off'], tap: ['Tap', 'tempo'], resync: ['Beat 1', ''], next: ['Next', 'auto cycle'], seq_next: ['Next', 'playlist'] };
+  const range = { master: ['Brightness', '0 to ' + num(s.limit)], fade: ['Crossfade', '0 to 10'], blur: ['Blur', ''], bpm: ['BPM', '60 to 180'], react: ['Sound boost', ''],
+    two_mix: ['Two-Color', 'mix'], two_balance: ['Two-Color', 'balance'], two_a_hue: ['Color A', 'hue'], two_b_hue: ['Color B', 'hue'], cycle_beats: ['Cycle beats', fader ? '4 to 128' : 'next length'] };
+  if (t.kind === 'action' && press[t.name]) return press[t.name];
+  if (t.kind === 'global' && range[t.name]) return range[t.name];
+  if (t.kind === 'preset') return [t.name, 'preset'];
+  if (t.kind === 'input') {
+    const inp = INFO.shaders.filter(x => !t.shader || x.name === t.shader).flatMap(x => x.inputs).find(i => i.name === t.name);
+    return [t.label || (inp && inp.label) || t.name, t.shader ? 'only ' + t.shader : 'shader control'];
+  }
+  return [m.label, ''];
+}
+function picture(name) {
+  const d = document.createElement('div'), t = THUMBS[INFO.body.id], i = t ? t.names.indexOf(name) : -1;
+  if (i < 0) return '';
+  const rows = Math.ceil(t.names.length / t.cols), f = (k, n) => n > 1 ? k / (n - 1) * 100 + '%' : '0';
+  d.className = 'th';
+  d.style.background = `url(/thumbs-${INFO.body.id}.jpg) ${f(i % t.cols, t.cols)} ${f(Math.floor(i / t.cols), rows)} / ${t.cols * 100}% ${rows * 100}%`;
+  return d;
+}
+function draw(s) {
+  const maps = s.midi.maps.map(m => { const p = m.key.split('|'); return Object.assign({ port: p[0], type: p[1], ch: +p[2], num: +p[3] }, m); });
+  const port = s.midi.ports.find(isApc) || (maps.find(m => isApc(m.port)) || {}).port || 'APC mini mk2';
+  const mk2 = /mk2/i.test(port), used = new Set(), grid = $('grid'), names = new Set(INFO.shaders.map(x => x.name));
+  const at = (type, n) => maps.find(m => m.port === port && m.type === type && m.ch === 0 && m.num === n && !(m.target.kind === 'shader' && !names.has(m.target.name)));
+  const key = (cls, type, n, pad) => {
+    const m = at(type, n), sh = m ? (m.target.kind === 'shader' ? m.target.name : null) : pad;
+    if (m) used.add(m.key);
+    if (sh) { shown.add(sh); return el('k ' + cls + ' sh' + (m ? ' own' : ''), cls === 'pad' ? picture(sh) : '', tag('b', sh)); }
+    if (!m) return el('k ' + cls);
+    const [a, b] = what(m, s, type === 'cc'); return el('k ' + cls + ' fn', tag('b', a), tag('i', b));
+  };
+  const shown = new Set(), out = [];
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) { const n = (7 - r) * 8 + c; out.push(key('pad', 'note', n, INFO.apc_grid[n])); }
+    out.push(key('sc', 'note', (mk2 ? 112 : 82) + r));
+  }
+  for (let i = 0; i < 8; i++) out.push(key('tr', 'note', (mk2 ? 100 : 64) + i));
+  out.push(key('tr', 'note', mk2 ? 122 : 98));                                // Shift
+  for (let i = 0; i < 9; i++) { const f = key('fd', 'cc', 48 + i); f.prepend(String(i + 1), document.createElement('u')); out.push(f); }
+  grid.replaceChildren(...out);
+
+  $('ownNote').hidden = !grid.querySelector('.own');
+  $('title').textContent = 'PIXELBOSS · Akai APC mini' + (mk2 ? ' mk2' : '');
+  $('stand').textContent = INFO.body.label + ' · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const notes = [], has = n => maps.some(m => m.target.name === n), note = (b, t) => { const p = document.createElement('p'); p.append(tag('b', b), t); notes.push(p); };
+  if (has('boost')) note('Boost', (s.boost_max > s.limit ? ` goes past the power limit (${num(s.limit)}) up to` : ' sets brightness to') + ` ${num(s.boost_max)}, only while held.`);
+  if (has('blackout')) note('Blackout', ' stays on until pressed again.');
+  if (has('two_a_hue') || has('two_b_hue')) note('Color A / B', ' only show with Two-Color on.');
+  const no = INFO.shaders.map(x => x.name).filter(n => !shown.has(n));
+  if (no.length) note('No pad: ', no.join(', ') + '. Pick on screen.');
+  note('', 'Pads do not light up.');
+  $('notes').replaceChildren(...notes);
+
+  const rest = maps.filter(m => !used.has(m.key));                            // Launchpad, DMX desk, a second controller
+  $('otherBox').hidden = !rest.length;
+  $('other').replaceChildren(...rest.map(m => { const l = m.target.kind === 'shader' ? [m.target.name, 'shader'] : what(m, s, m.type !== 'note'); return el('', tag('b', l.filter(Boolean).join(', ')), tag('span', m.source)); }));
+}
+async function poll() {
+  try {
+    const s = await (await fetch('/api/status')).json();
+    const now = JSON.stringify([s.midi.maps, s.midi.ports, s.limit, s.boost_max, s.errors, s.body]);
+    if (now !== sig) { INFO = await (await fetch('/api/info')).json(); if (INFO.shaders.length) { draw(s); sig = now; } }
+  } catch (e) { if (!sig) $('stand').textContent = 'Player not reachable, retrying …'; }
+  setTimeout(poll, 1500);
+}
+$('print').onclick = () => print();
+fetch('/thumbs.json').then(r => r.ok ? r.json() : {}).then(j => { THUMBS = j; }).catch(() => {}).finally(poll);
+</script>
+</body>
+</html>

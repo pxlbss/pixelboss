@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.zip
+player/.venv/
+player/.venv-win/
+player/config.json
+player/state.json
+player/config_*.json
+player/state_*.json
+player/library.json
+player/songs/
+player/configs/
+player/wheels/

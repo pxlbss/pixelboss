@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<title>Pixelboss</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='44 -174.5 1067 1067'%3E%3Cpath fill='%23031202' d='M44 -174.5h1067v1067h-1067z'/%3E%3Cpath fill='%2375B54B' fill-rule='evenodd' d='M577 704L86 416L313 284L220 190L268 143L372 247L543 149V14H611V149L782 247L886 143L934 190L843 284L1069 416ZM577 267a149 149 0 1 0 .1 0Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
+<style>
+:root {
+  --bg: #0b0d14; --panel: #141826; --panel2: #1b2032; --line: #262c42;
+  --text: #e6e8f1; --dim: #8a91ab; --accent: #93a4ff; --warm: #ffb86b;
+  --ok: #5fd39a; --bad: #ff6b7a; --r: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.35 var(--sans); }
+body { padding: 0 0 80px; }
+button, select, input { font: inherit; color: inherit; }
+button { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px;
+  cursor: pointer; touch-action: manipulation; }
+button:active { transform: translateY(1px); }
+button.on { background: var(--accent); color: var(--on); border-color: var(--accent); }
+button.warn { border-color: var(--bad); color: var(--bad); }
+button.warn.on { background: var(--bad); color: var(--on); }
+#boost { border-color: var(--warm); color: var(--warm); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#boost.on { background: var(--warm); color: var(--on); }
+/* MIDI Learn: everything a fader or pad can drive gets a frame, the one that is waiting pulses */
+body.learn .ctl:has([data-in]:not([type=color])), body.learn .ctl:has(#master, #fade, #blur, #react, #two_mix, #two_balance, #two_a_hue, #two_b_hue), body.learn [data-shader], body.learn [data-preset],
+body.learn #tap, body.learn #twoOn, body.learn #twoTop, body.learn #bpm, body.learn #sync, body.learn #cycleOn, body.learn #cycleShuffle, body.learn #cycleBeats, body.learn #blackout, body.learn #boost, body.learn [data-cmd=resync], body.learn [data-cmd=next], body.learn [data-cmd=seq_next] { outline: 1px dashed var(--warm); outline-offset: 2px; cursor: crosshair; }
+body.learn .learning { outline: 2px solid var(--warm) !important; animation: learnpulse 0.8s infinite alternate; }
+@keyframes learnpulse { from { outline-color: var(--warm); } to { outline-color: transparent; } }
+.ctl.mapped > label::after { content: ' ●'; color: var(--warm); font-size: 9px; vertical-align: 2px; }
+button.mapped::after, #cycleBeatsLabel.mapped::after { content: ' ●'; color: var(--warm); font-size: 9px; vertical-align: 2px; }
+select, input[type=text], input[type=number] { background: var(--panel2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; min-width: 0; }
+input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+input[type=color] { width: 54px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: none; padding: 2px; }
+input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); }
+
+header { position: sticky; top: 0; z-index: 5; background: var(--hdr); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+header .title { font-weight: 700; letter-spacing: .04em; }
+header .title span { color: var(--accent); }
+.pill { font-size: 12px; color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; white-space: nowrap; }
+#fps { font-family: var(--mono); white-space: pre; }
+.pill.ok { color: var(--ok); } .pill.bad { color: var(--bad); }
+.grow { flex: 1; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { #preview { max-width: none; } main { grid-template-columns: 380px minmax(0, 1fr); align-items: start; } #left { position: sticky; top: 64px; } }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; }
+section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 0 0 10px; font-weight: 600; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row + .row { margin-top: 8px; }
+.stack > * + * { margin-top: 10px; }
+
+#preview:fullscreen { width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; border-radius: 0; }
+#preview:-webkit-full-screen { width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; border-radius: 0; }
+#preview { width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 1; display: block; background: var(--stage);
+  border-radius: var(--r); touch-action: none; cursor: grab; }
+.caption { font-size: 13px; color: var(--warm); min-height: 18px; margin-top: 6px; }
+
+.beat { display: flex; gap: 5px; }
+.beat i { width: 14px; height: 14px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--line); }
+.beat i.on { background: var(--warm); border-color: var(--warm); }
+#bpm { width: 84px; text-align: center; }
+#tap { min-width: 80px; font-weight: 700; }
+
+.shaders { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+@media (min-width: 900px) { .shaders { grid-template-columns: repeat(5, minmax(0, 1fr)); } }   /* five per row, like the pads on the APC mini (midi.py) */
+.shaders button { padding: 11px 6px; font-size: 14px; }
+.shaders button .th { display: none; }
+.shaders.pics { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+@media (min-width: 900px) { .shaders.pics { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.shaders.pics button { padding: 4px 4px 7px; font-size: 13px; }
+.shaders.pics button .th { display: block; width: 100%; aspect-ratio: 1; margin: 0 0 5px; background-color: #000; background-repeat: no-repeat; border-radius: 4px; }
+#shView { padding: 5px 10px; font-size: 13px; }
+/* boxes fold by a click on their title */
+#controls .ctl.idle > * { opacity: .32; }
+#controls.hideidle .ctl.idle:not(:focus-within) { display: none; }
+#controls.hideidle details:not(:has(.ctl:not(.idle))) { display: none; }
+h2.fold { cursor: pointer; user-select: none; -webkit-user-select: none; }
+h2.fold::before { content: '–'; display: inline-block; width: 16px; color: var(--dim); }
+section.folded h2.fold::before { content: '+'; }
+section.folded > :not(.foldhead) { display: none !important; }
+section.folded > .foldhead { margin-bottom: 0 !important; }
+section:not(.folded) .foldonly { display: none; }
+.desc { font-size: 13px; color: var(--dim); margin: 8px 0 0; }
+
+details { border-top: 1px solid var(--line); }
+details:first-of-type { border-top: 0; }
+summary { list-style: none; cursor: pointer; padding: 10px 2px; font-weight: 600; display: flex; justify-content: space-between; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; color: var(--dim); }
+details[open] summary::after { content: '–'; }
+.ctl { display: grid; grid-template-columns: 112px 1fr 52px; gap: 8px; align-items: center; padding: 3px 0 5px; }
+.ctl label { cursor: help; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; font-size: 13px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; }
+.ctl .val { font-size: 12px; color: var(--dim); text-align: right; font-variant-numeric: tabular-nums; }
+.ctl select { grid-column: 2 / 4; }
+.ctl #aaMotion { grid-column: 2 / 4; }
+.ctl.bool > input, .ctl.color > input { justify-self: start; }
+
+.meters { display: grid; grid-template-columns: repeat(32, 1fr); gap: 2px; height: 46px; align-items: end; }
+.meters i { background: var(--accent); border-radius: 2px 2px 0 0; min-height: 1px; }
+.bands { display: flex; gap: 10px; font-size: 12px; color: var(--dim); }
+.bands b { display: inline-block; width: 40px; height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; vertical-align: middle; }
+.bands b > i { display: block; height: 100%; background: var(--warm); }
+
+.list { display: grid; gap: 6px; }
+.item { display: flex; gap: 8px; align-items: center; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.item .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item button { padding: 6px 10px; }
+.small { font-size: 12px; color: var(--dim); }
+.msgs { font: 12px/1.4 var(--mono); color: var(--dim); white-space: pre-wrap; max-height: 180px; overflow: auto; }
+.err { color: var(--bad); }
+.tabs { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
+.tabs button { flex: 1 0 auto; white-space: nowrap; padding: 9px 10px; }
+.hide { display: none !important; }
+.grid2 { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; }
+.grid2 label { font-size: 13px; color: var(--dim); }
+.gplayer { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; background: var(--panel2);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.gplayer + .gplayer { margin-top: 6px; }
+.gplayer .n { font-weight: 600; }
+.qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.qr { text-align: center; }
+.qr canvas { width: 100%; max-width: 180px; aspect-ratio: 1; image-rendering: pixelated; background: #fff; border-radius: 8px; padding: 6px; border: 3px solid var(--line); }
+.qr div { font-size: 12px; color: var(--dim); word-break: break-all; margin-top: 4px; }
+#gPhase { font-size: 18px; font-weight: 700; }
+/* library */
+.lbgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 8px 10px; }
+.lbgrid label { display: grid; gap: 3px; font-size: 12px; color: var(--dim); min-width: 0; }
+.lbgrid input, .lbgrid select { width: 100%; font-size: 15px; }
+.lbrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.lbitem { text-align: left; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
+.lbitem b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lbitem span { color: var(--dim); font-size: 12px; white-space: nowrap; }
+.lbitem.on span { color: var(--on); }
+.lbfav { padding: 7px 10px; color: var(--dim); }
+.lbfav.on { background: var(--panel2); color: var(--warm); border-color: var(--line); }
+#lbUsers button { padding: 6px 10px; font-size: 13px; }
+.plrow { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 4.6em auto auto auto; gap: 6px; align-items: center; }
+.plrow > i { font-size: 12px; color: var(--dim); font-style: normal; text-align: right; }
+.plrow button { padding: 6px 9px; }
+.plrow.cur .lbitem b { color: var(--warm); }
+#tlCanvas { width: 100%; height: 190px; display: block; border: 1px solid var(--line); border-radius: 8px; background: var(--deep); touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.tlpos { font: 13px var(--mono); font-variant-numeric: tabular-nums; }
+.lbgroup { font-size: 12px; color: var(--dim); margin: 8px 0 0; text-transform: uppercase; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">PIXEL<span>BOSS</span></div>
+  <span class="pill" id="fps">    – fps ·    – ms</span>
+  <span class="pill" id="net">Output</span>
+  <span class="grow"></span>
+  <span class="pill hide" id="midiMsg"></span>
+  <button id="midiLearn" title="Give a control to a fader, knob or pad of a MIDI controller, or to a DMX channel of a lighting desk">Learn MIDI / DMX</button>
+  <button id="twoTop" title="Two-color mode on / off: every shader in color A and color B (set below Master)">Two-Color</button>
+  <button id="boost" title="Hold (mouse, finger or Space bar): brightness up to the Boost level set in Setup">Boost</button>
+  <button id="blackout" class="warn">Blackout</button>
+</header>
+
+<main>
+  <div id="left" class="stack">
+    <section data-hue="green">
+      <canvas id="preview" width="600" height="600" title="Drag to turn, double-click to start/stop turning"></canvas>
+      <div class="caption" id="caption"></div>
+      <details id="viewBox"><summary>View</summary>
+        <div id="viewCtrls"></div>
+        <div class="row" style="margin:6px 0 4px"><button id="viewSharp">Sharp</button><button id="viewDiff">Diffuse</button><button id="viewReset">Reset</button><button id="viewFull" title="Show the ball on the whole screen (F, Esc to leave)">Full screen</button></div>
+        <div class="row" style="margin:0 0 4px"><button id="viewOpen" title="The ball alone in its own window: put it on another screen and press F there">Open viewer window</button></div>
+      </details>
+    </section>
+
+    <section data-fold="sound" data-hue="teal">
+      <div class="row" style="margin-bottom:6px"><h2 style="margin:0">Sound</h2><span class="grow"></span><div class="bands" id="miniBands"><b><i></i></b> <b><i></i></b> <b><i></i></b></div></div>
+      <div class="ctl"><label>Sound boost</label><input type="range" id="react" min="0" max="1" step="0.01" title="0 = the shader as it is, 1 = everything follows the music. Double-click: 0"><span class="val" id="reactV"></span></div>
+      <p class="small" id="simNote" style="margin:0;cursor:pointer;color:var(--warm)">Hears the simulated beat, not your music. Tap to choose an input.</p>
+    </section>
+
+    <section data-fold="tempo" data-hue="orange">
+      <div class="row" style="margin-bottom:6px"><h2 style="margin:0">Tempo</h2><span class="grow"></span><span class="small foldonly" id="bpmMini"></span><div class="beat" id="beat"><i></i><i></i><i></i><i></i></div></div>
+      <div class="row">
+        <input id="bpm" type="number" min="40" max="240" step="0.1" title="BPM">
+        <button id="tap">TAP</button>
+      </div>
+      <div class="row">
+        <button id="sync">BPM Sync</button>
+        <button id="autobpm" title="Follow the tempo detected from the audio">Auto BPM</button>
+        <button data-cmd="nudge" data-beats="-0.25">◀ nudge</button>
+        <button data-cmd="nudge" data-beats="0.25">nudge ▶</button>
+        <button data-cmd="resync" title="Snap to the nearest beat">Beat 1</button>
+      </div>
+    </section>
+
+    <section data-hue="yellow">
+      <h2>Master</h2>
+      <div class="ctl"><label>Brightness</label><input type="range" id="master" min="0" max="1" step="0.01"><span class="val" id="masterV"></span></div>
+      <p class="small" id="masterMax" style="margin:0 0 6px"></p>
+      <div class="ctl"><label>Antialiasing</label><select id="aa"><option value="1">Off</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select><button id="aaMotion" title="Spread the samples over the frame time: smoother fast motion">Motion Blur</button></div>
+      <div class="ctl"><label>Blur (LEDs)</label><input type="range" id="blur" min="0" max="8" step="0.05"><span class="val" id="blurV"></span></div>
+      <div class="ctl"><label>Crossfade (s)</label><input type="range" id="fade" min="0" max="10" step="0.1"><span class="val" id="fadeV"></span></div>
+    </section>
+
+    <section data-hue="violet">
+      <div class="row" style="margin-bottom:6px"><h2 style="margin:0">Two colors</h2><span class="grow"></span><button id="twoOn">Two-Color</button></div>
+      <div class="ctl"><label>Mix</label><input type="range" id="two_mix" min="0" max="1" step="0.01"><span class="val" id="two_mixV"></span></div>
+      <div class="ctl"><label>Color A</label><input type="range" id="two_a_hue" min="0" max="1" step="0.005"><input type="color" id="two_a"></div>
+      <div class="ctl"><label>Color B</label><input type="range" id="two_b_hue" min="0" max="1" step="0.005"><input type="color" id="two_b"></div>
+      <div class="ctl"><label>Balance A / B</label><input type="range" id="two_balance" min="0" max="1" step="0.01" title="Double-click: back to the middle"><span class="val" id="two_balanceV"></span></div>
+      <div class="ctl"><label>Split by</label><select id="twoSplit"><option value="auto">Auto</option><option value="color">Shader colors</option><option value="brightness">Dark / bright</option><option value="position">Top / bottom</option></select></div>
+      <p class="small" style="margin:6px 0 0">Every shader in your two colors; it stays on when the shader changes. <span id="twoDmx"></span></p>
+    </section>
+  </div>
+
+  <div class="stack">
+    <div class="tabs">
+      <button data-tab="play" data-hue="green" class="on">Shader</button>
+      <button data-tab="show" data-hue="coral">Presets</button>
+      <button data-tab="lib" data-hue="lilac">Library</button>
+      <button data-tab="audio" data-hue="teal">Audio</button>
+      <button data-tab="game" data-hue="yellow">Games</button>
+      <button data-tab="setup" data-hue="sand">Setup</button>
+    </div>
+
+    <div data-page="play" data-hue="green" class="stack">
+      <section>
+        <div class="row" style="margin-bottom:8px"><h2 style="margin:0">Shaders</h2><span class="grow"></span><button id="shView" title="Shader buttons with names only or with pictures"></button></div>
+        <div id="shTags"></div>
+        <div class="shaders" id="shaders"></div>
+        <p class="desc" id="desc"></p>
+      </section>
+      <section data-hue="lilac">
+        <div class="row" style="margin-bottom:6px">
+          <h2 style="margin:0" id="ctlTitle">Controls</h2><span class="grow"></span>
+          <button id="hideIdle" title="Dimmed controls change nothing with the present settings (another mode, or two spheres, may need them)">Hide unused</button>
+          <button id="reset">Reset to defaults</button>
+        </div>
+        <div id="controls"></div>
+      </section>
+    </div>
+
+    <div data-page="show" data-hue="coral" class="stack hide">
+      <section>
+        <h2>Presets</h2>
+        <div class="row"><input type="text" id="presetName" placeholder="Name for current look" style="flex:1">
+          <button id="presetSave">Save</button></div>
+        <div class="list" id="presets" style="margin-top:10px"></div>
+        <p class="small">A preset stores the shader and all its controls. Tap it to fade there. These presets stay on this player
+          (for Auto cycle and MIDI); presets to share with the website are under Library.</p>
+      </section>
+      <section>
+        <h2>Auto cycle</h2>
+        <div class="row">
+          <button id="cycleOn">Cycle off</button>
+          <label class="small">every</label>
+          <input type="number" id="cycleBeats" min="1" max="1024" style="width:80px">
+          <label class="small" id="cycleBeatsLabel">beats</label>
+          <button id="cycleShuffle">Shuffle</button>
+          <button data-cmd="next">Next ▶</button>
+        </div>
+        <div class="small" id="cycleLeft" style="margin-top:6px"></div>
+        <p class="small">Tick what the cycle plays: presets and/or plain shaders.</p>
+        <div class="list" id="cycleItems"></div>
+      </section>
+    </div>
+
+    <div data-page="lib" data-hue="lilac" class="stack hide">
+      <section>
+        <div class="row" style="margin-bottom:6px"><h2 style="margin:0">Library</h2><span class="grow"></span><span class="small" id="lbCount"></span></div>
+        <div class="small" id="libInfo"></div>
+        <div class="row" style="margin-top:8px">
+          <button id="libSync">Sync library</button>
+          <button id="seqImportBtn">Import file…</button><input type="file" id="seqFile" accept=".json,application/json" multiple hidden>
+          <button id="seqBpm" title="Playlists and timelines set the tempo to their BPM">Use its BPM</button>
+        </div>
+        <form class="row" id="lbLogin" style="margin-top:8px">
+          <input type="password" id="lbPw" autocomplete="current-password" placeholder="Library password" style="flex:1">
+          <button type="submit">Unlock</button>
+        </form>
+        <div class="row" style="margin-top:8px">
+          <label class="small" for="lbName">Your name</label>
+          <input type="text" id="lbName" maxlength="20" placeholder="e.g. David" autocomplete="off" style="flex:1">
+          <button id="lbLock" class="hide">Lock</button>
+        </div>
+        <div class="row" id="seqNow" style="margin-top:8px" hidden>
+          <span class="grow" id="seqNowTxt"></span>
+          <button data-cmd="seq_next" id="seqNext">Next ▶</button><button id="seqStop" class="warn">Stop</button>
+        </div>
+        <div class="tabs" id="lbTabs" style="margin:10px 0 0">
+          <button data-s="presets">Presets</button><button data-s="playlists">Playlists</button><button data-s="timeline">Timeline</button><button data-s="all">Quick play</button>
+        </div>
+        <div class="small" id="lbStatus" style="margin-top:8px"></div>
+      </section>
+
+      <section id="lbPresets">
+        <h2>Presets</h2>
+        <div class="row"><input type="text" id="lbNewName" maxlength="60" placeholder="Name for the current look" style="flex:1"><button id="lbSave" class="on">Save current look</button></div>
+        <div class="row" id="lbUsers" style="margin-top:10px"></div>
+        <div class="row"><select id="lbFam" style="flex:1"></select></div>
+        <div class="list" id="lbList" style="margin-top:10px"></div>
+        <div id="lbSel" class="hide" style="margin-top:12px">
+          <h2>Selected preset</h2>
+          <div class="row"><input type="text" id="lbSelName" maxlength="60" style="flex:1"><button id="lbRename">Rename</button></div>
+          <div class="row"><button id="lbUpdate">Update with current look</button><button id="lbDup">Duplicate</button>
+            <button id="lbKeep" title="Copy into this player's own presets (Presets tab: Auto cycle, MIDI)">Keep in player</button><button id="lbDel" class="warn">Delete</button></div>
+        </div>
+        <p class="small">Tap a preset to fade there. Save keeps it on this player at once and shares it with the website when the library is unlocked and online.</p>
+      </section>
+
+      <section id="lbPlaylists" class="hide">
+        <h2>Playlist</h2>
+        <select id="plSel" style="width:100%"></select>
+        <div class="lbgrid" style="margin-top:8px">
+          <label>Name<input type="text" id="plName" maxlength="60"></label>
+          <label>BPM<input type="number" id="plBpm" min="40" max="240" step="0.1"></label>
+          <label>Crossfade (beats)<input type="number" id="plFade" min="0" max="16" step="0.5"></label>
+        </div>
+        <div class="list" id="plItems" style="margin-top:10px"></div>
+        <div class="row" style="margin-top:8px"><select id="plAddSel" style="flex:1"></select><button id="plAdd">Add</button></div>
+        <div class="row" style="margin-top:8px"><button id="plPlay" class="on">Play</button><span class="small" id="plInfo"></span></div>
+        <div class="row" style="margin-top:8px"><button id="plSave">Save playlist</button><button id="plDup">Save as copy</button><button id="plDel" class="warn">Delete</button><button id="plExport">Export file</button></div>
+        <p class="small">Each entry runs for its number of beats, then the next one fades in. The list loops. Play runs it on the sphere, also before it is saved.</p>
+      </section>
+
+      <section id="lbTimeline" class="hide">
+        <h2>Timeline</h2>
+        <select id="tlSel" style="width:100%"></select>
+        <div class="lbgrid" style="margin-top:8px">
+          <label>Name<input type="text" id="tlName" maxlength="60"></label>
+          <label>Song<select id="tlTrack"></select></label>
+          <label id="tlDurL">Length (s)<input type="number" id="tlDur" min="5" max="7200" step="1"></label>
+        </div>
+        <input type="file" id="tlFile" accept="audio/*,.mp3,.m4a,.wav,.aif,.aiff,.flac,.ogg" hidden>
+        <div class="small" id="tlSong" style="margin-top:6px"></div>
+        <div class="lbgrid" style="margin-top:8px">
+          <label>BPM<input type="number" id="tlBpm" min="40" max="240" step="0.01"></label>
+          <label>First beat (s)<input type="number" id="tlOff" min="-10" max="600" step="0.01"></label>
+          <label>Snap<select id="tlSnap"><option value="4">Bar</option><option value="1">Beat</option><option value="0">Off</option></select></label>
+          <label>Crossfade (s)<input type="number" id="tlFade" min="0" max="10" step="0.1"></label>
+        </div>
+        <div class="row" style="margin-top:8px"><button id="tlTap">Tap tempo</button><button id="tlDetect">Detect BPM</button><button id="tlOffSet">First beat = playhead</button></div>
+        <div class="row" style="margin-top:8px"><button id="tlPlay" class="on" style="min-width:76px">Play</button><button id="tlStart" title="Back to the start">⏮</button><button id="tlZoomOut" title="Zoom out">−</button><button id="tlZoomIn" title="Zoom in">+</button><span class="tlpos" id="tlPos"></span></div>
+        <canvas id="tlCanvas" style="margin-top:8px"></canvas>
+        <div class="row" style="margin-top:8px"><select id="tlPreset" style="flex:1"></select><button id="tlInsert">Insert at playhead</button></div>
+        <div class="small" id="tlBlock" style="margin-top:6px"></div>
+        <div class="row" id="tlBlockBtns" style="margin-top:6px"><button id="tlChange">Use chosen preset</button><button id="tlRemove" class="warn">Remove block</button>
+          <label class="small">Length (beats)</label><input type="number" id="tlLen" min="0.25" max="4096" step="0.25" style="width:90px"></div>
+        <div class="ctl" style="margin-top:8px"><label>Song volume</label><input type="range" id="tlVol" min="0" max="1" step="0.01"><span class="val" id="tlVolV"></span></div>
+        <div class="row" style="margin-top:8px"><button id="tlSave">Save timeline</button><button id="tlDup">Save as copy</button><button id="tlDel" class="warn">Delete</button><button id="tlExport">Export file</button></div>
+        <p class="small">The player plays the song itself, on this computer's audio output, and the shaders hear it directly (no microphone needed).
+          Tap the timeline to move the playhead. Drag the edge between two blocks to change how long an effect runs. Drag anywhere else to scroll.</p>
+      </section>
+
+      <section id="lbAll" class="hide">
+        <h2>Playlists &amp; timelines</h2>
+        <div class="list" id="seqs"></div>
+        <p class="small">Everything in the library, plus files exported on the website (Import file…). Playlists run each entry for its own number
+          of beats. A timeline plays with its song when the song is on this player, otherwise on its own clock: then press Play on the song's first beat.</p>
+      </section>
+    </div>
+
+    <div data-page="audio" data-hue="teal" class="stack hide">
+      <section>
+        <h2>Audio input</h2>
+        <div class="grid2">
+          <label>Source</label>
+          <select id="audioSrc"><option value="sim">Simulated beat</option><option value="input">Audio input</option><option value="off">Off</option></select>
+          <label>Device</label>
+          <select id="audioDev"></select>
+          <label>Gain</label>
+          <div class="row" style="flex-wrap:nowrap"><input type="range" id="gain" min="0.1" max="20" step="0.1"><span class="val small" id="gainV" style="width:44px;text-align:right"></span></div>
+        </div>
+        <div class="row" style="margin-top:8px"><button id="listen" title="Play the simulated beat through this computer's speakers or headphones, in time with what the shaders get">Listen</button><span class="small" id="listenHint"></span></div>
+        <div class="small" id="audioStatus" style="margin-top:8px"></div>
+      </section>
+      <section>
+        <h2>Spectrum (what the shaders hear)</h2>
+        <div class="meters" id="meters"></div>
+        <div class="bands" style="margin-top:8px">
+          <span>Bass <b><i id="b0"></i></b></span><span>Mid <b><i id="b1"></i></b></span><span>High <b><i id="b2"></i></b></span>
+        </div>
+        <p class="small">Gain adjusts itself to the loudness. Use the Gain slider only as a trim: raise it if the bars stay low, lower it if they sit at the top.</p>
+      </section>
+    </div>
+
+    <div data-page="game" data-hue="yellow" class="stack hide">
+      <section>
+        <h2>Games · 2 players on the sphere</h2>
+        <div class="row" id="gKinds" style="margin-bottom:8px"><button data-kind="snake">Snake</button><button data-kind="pacman">Pac-Man</button></div>
+        <div class="row">
+          <button id="gOn">Game mode off</button>
+          <button id="gStart">Start</button>
+          <button id="gStop" class="warn">Stop round</button>
+          <span class="grow"></span>
+        </div>
+        <div class="row" style="margin-top:10px"><span id="gPhase">–</span></div>
+        <div style="margin-top:10px" id="gPlayers"></div>
+        <p class="small">Game mode crossfades from the shader to the game (Crossfade time). Turning it off fades back. Snake: first to N rounds wins. Pac-Man: eat all dots to reach the next level (new maze, faster ghosts); most points wins when both are out of lives. Both work with one player too.</p>
+      </section>
+      <section>
+        <h2>Join with a phone</h2>
+        <div class="qrs" id="gQr"></div>
+        <div class="row" style="margin-top:8px"><label class="small">Address</label><select id="gUrl" style="flex:1"></select></div>
+        <p class="small">Scan the code of your player (same Wi-Fi as this computer). LEFT and RIGHT turn relative to your own heading, so they work from wherever you stand. Snake: two quick taps = U-turn. Pac-Man: LEFT / RIGHT wait for the next crossing, BACK turns around at once.</p>
+      </section>
+      <section>
+        <h2>Rules</h2>
+        <div class="grid2">
+          <label>Speed</label>
+          <select id="gDiv"><option value="1">1 step per beat (1/4)</option><option value="2">2 steps per beat (1/8)</option><option value="3">3 steps per beat (1/8 T)</option><option value="4">4 steps per beat (1/16)</option></select>
+        </div>
+        <div class="grid2" id="gRulesSnake" style="margin-top:8px">
+          <label>Rounds to win</label><input type="number" id="gRounds" min="1" max="9" style="width:80px">
+          <label>Food</label><input type="number" id="gFood" min="1" max="30" style="width:80px">
+          <label>Start length</label><input type="number" id="gLen" min="2" max="20" style="width:80px">
+          <label>Growth per food</label><input type="number" id="gGrow" min="1" max="8" style="width:80px">
+        </div>
+        <div class="grid2 hide" id="gRulesPac" style="margin-top:8px">
+          <label>Lives</label><input type="number" id="gLives" min="1" max="9" style="width:80px">
+          <label>Ghosts</label><input type="number" id="gGhosts" min="1" max="4" style="width:80px">
+        </div>
+        <p class="small">Speed follows the BPM: faster tempo, faster game. Keyboard test on this computer while this tab is open: Player 1 = A / D (S = back), Player 2 = ← / → (↓ = back), Space = Start.</p>
+      </section>
+    </div>
+
+    <div data-page="setup" data-hue="sand" class="stack hide">
+      <section>
+        <h2>Look</h2>
+        <div class="themes"><button data-theme-set="40c3">40C3</button><button data-theme-set="classic">Classic</button></div>
+        <p class="small">The look of the control page, the viewer window and the phone pages: the 40C3 congress style or the original one. Kept in this browser; the LEDs are not affected.</p>
+      </section>
+      <section>
+        <h2>Solo panel</h2>
+        <div class="row">
+          <button id="soloPrev">◀</button>
+          <select id="soloSel" style="flex:1"></select>
+          <button id="soloNext">▶</button>
+          <button id="soloOff" class="warn">All panels</button>
+        </div>
+        <p class="small">Only the chosen panel gets output, everything else stays dark: works with shaders and test patterns. Tip: while this Setup page is open, tap a panel in the preview to solo it (tap it again for all). Solo is not saved, a restart always outputs all panels.</p>
+      </section>
+      <section>
+        <h2>MIDI and DMX in</h2>
+        <div class="small" id="midiPorts"></div>
+        <div class="row" style="margin:8px 0 4px">
+          <label class="small"><input type="checkbox" id="dmxArtnet"> DMX in: Art-Net</label>
+          <label class="small"><input type="checkbox" id="dmxSacn"> sACN, universe</label>
+          <input type="number" id="dmxSacnUni" min="1" max="63999" style="width:80px">
+        </div>
+        <div class="small" id="dmxStatus"></div>
+        <div class="row" style="margin:8px 0 4px">
+          <label class="small"><input type="checkbox" id="dmxColor"> Two-color fixture: universe</label>
+          <input type="number" id="dmxColorUni" min="0" max="63999" style="width:80px">
+          <span class="small">start channel</span>
+          <input type="number" id="dmxColorCh" min="1" max="505" style="width:80px">
+        </div>
+        <p class="small" style="margin:0 0 8px">8 channels: 1 mix (0 = the shader's own colors, 255 = only A and B), 2–4 color A red green blue, 5–7 color B red green blue, 8 balance (0 = all A, 127 = middle, 255 = all B). Nothing to learn, just patch it on the desk.</p>
+        <div class="small" id="midiLast"></div>
+        <div class="list" id="midiMaps" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:8px"><button id="cheatOpen" title="What every pad and fader does now, to print">Cheat sheet</button><button id="midiClear" class="warn">Remove all</button></div>
+        <p class="small">Press <b>Learn MIDI / DMX</b> (top right), click a control, a shader, a preset or a button, then move the fader, press the pad or raise the DMX channel it should belong to. A fader or channel mapped to a shader control works in every shader that has a control of that name; "all shaders" / "only …" limits it to one shader. Pads switch on / off and step through menus. A DMX channel triggers shaders, presets and buttons when it goes above 50 %. DMX comes in as Art-Net or sACN over the network; a desk with DMX cables needs an Art-Net or sACN node.</p>
+      </section>
+      <section>
+        <h2>Test patterns</h2>
+        <div class="list" id="tests"></div>
+      </section>
+      <section>
+        <h2>Config backup</h2>
+        <p class="small" id="cfgNow" style="margin-top:0"></p>
+        <div class="row">
+          <input type="text" id="cfgName" placeholder="Name, e.g. sACN 100" maxlength="60" style="flex:1;min-width:130px">
+          <button id="cfgSave">Save config</button>
+        </div>
+        <input type="text" id="cfgNote" placeholder="Note (optional), e.g. which controller file belongs to it" maxlength="300" style="width:100%;margin-top:8px">
+        <p class="small" id="cfgMsg" role="status"></p>
+        <div class="list" id="cfgList"></div>
+        <div class="row" style="margin-top:8px">
+          <button id="cfgExport">Export current</button>
+          <button id="cfgImport">Import file…</button><input type="file" id="cfgFile" accept=".json,application/json" hidden>
+        </div>
+        <details id="cfgAutoBox" style="margin-top:8px"><summary>Automatic backups</summary><div class="list" id="cfgAuto"></div></details>
+        <p class="small">Saves protocol, controller IPs, universes, colour order, the patch, DMX in, the two-color fixture, learned MIDI / DMX controls and LED safety. Not the looks and presets. The player also makes a backup by itself after every change and before Load. The <b>controller</b> has its own config: export it in Advatek Assistant too, and always switch both together.</p>
+      </section>
+      <section>
+        <h2>Output</h2>
+        <div class="ctl"><label>Body</label><select id="bodySel"></select></div>
+        <p class="small" id="bodyNote"></p>
+        <div id="spheres" class="stack"></div>
+        <div class="row" style="margin-top:10px">
+          <button id="artsync" title="Art-Net only: all universes switch on the same frame">ArtSync</button>
+          <button id="addSphere">+ Second sphere (Duo)</button>
+          <button id="removeSphere">– Remove second</button>
+        </div>
+        <p class="small">With two spheres the player sets Duo Role automatically (A / B). Both use the same patch, each to its own controller IP.</p>
+      </section>
+      <section>
+        <h2>LED safety</h2>
+        <div class="ctl"><label>Gamma</label><input type="range" id="gamma" min="1" max="3" step="0.05"><span class="val" id="gammaV"></span></div>
+        <div class="ctl"><label>Power limit</label><input type="range" id="limit" min="0.05" max="1" step="0.01"><span class="val" id="limitV"></span></div>
+        <div class="ctl"><label>Boost to</label><input type="range" id="boost_max" min="0" max="1" step="0.01"><span class="val" id="boost_maxV"></span></div>
+        <div class="small" id="drive"></div>
+        <p class="small"><b>Power limit</b> is the highest value the Brightness slider can reach (1.0 = no limit). Gamma 1.0 matches MadMapper; 2.2 gives deeper darks. <b>Boost</b> (top right; hold it, or hold the Space bar) raises Brightness to "Boost to" while held. Boost can go <b>past the power limit</b>, so set it to what your power supplies can take on full white.</p>
+      </section>
+      <section>
+        <h2>System</h2>
+        <div class="row"><button id="reload">Reload shaders</button><span class="small" id="gpu"></span></div>
+        <div class="msgs" id="msgs" style="margin-top:8px"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/qr.js"></script>
+<script src="/ball.js"></script>
+<script src="/tip.js"></script>
+<script src="/tags.js"></script>
+<script src="/library.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let INFO = null, ST = null, builtFor = null, dragging = null;
+const NP = 30, NK = 64, NL = NP * NK;
+
+function post(cmd) {
+  return fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cmd) })
+    .then(r => r.json()).then(j => { if (!j.ok) console.warn(j.error); return j; }).catch(() => {});
+}
+// throttle per key: sends at most every 60 ms, always sends the last value
+const pend = {};
+function send(key, cmd) {
+  const p = pend[key] || (pend[key] = { t: 0, timer: null, cmd: null });
+  p.cmd = cmd;
+  const now = performance.now();
+  if (now - p.t > 60) { p.t = now; post(cmd); }
+  else if (!p.timer) p.timer = setTimeout(() => { p.timer = null; p.t = performance.now(); post(p.cmd); }, 60);
+}
+function fmt(v) { const a = Math.abs(v); return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : v.toFixed(2); }
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) { if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e[k] = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  for (const c of kids) if (c != null) e.append(c);
+  return e;
+}
+function toHex(c) { return '#' + c.slice(0, 3).map(x => Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16).padStart(2, '0')).join(''); }
+function fromHex(h) { return [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).concat([1]); }
+
+// ---------- tabs ----------
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('[data-page]').forEach(p => p.classList.toggle('hide', p.dataset.page !== b.dataset.tab));
+  try { localStorage.setItem('droidTab', b.dataset.tab); } catch (e) {}
+});
+try { const t = localStorage.getItem('droidTab'); if (t) document.querySelector(`[data-tab="${t}"]`)?.click(); } catch (e) {}
+
+// ---------- boxes fold by a click on their title (kept per browser) ----------
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const folded = store.get('droidFolded', {});
+document.querySelectorAll('main section').forEach(sec => {
+  const head = sec.firstElementChild, h = head && (head.matches('h2') ? head : head.matches('.row') && head.querySelector('h2'));
+  if (!h) return;                                       // the preview has no title and stays open
+  const page = sec.closest('[data-page]'), key = sec.dataset.fold || (page ? page.dataset.page + '/' : '') + (h.id || h.textContent.trim());
+  const show = () => { sec.classList.toggle('folded', !!folded[key]); h.setAttribute('aria-expanded', String(!folded[key])); };
+  h.classList.add('fold'); head.classList.add('foldhead');
+  h.tabIndex = 0; h.setAttribute('role', 'button'); h.title = 'Click: fold / unfold';
+  h.onclick = () => { if (folded[key]) delete folded[key]; else folded[key] = 1; store.set('droidFolded', folded); show(); };
+  h.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); h.click(); } };
+  show();
+});
+
+// ---------- shader buttons: names or pictures (web/thumbs-<body>.jpg, made by tools/thumbs.py) ----------
+let THUMBS = null, shPics = store.get('droidPics', false);
+function drawThumbs() {
+  $('shaders').classList.toggle('pics', shPics);
+  $('shView').textContent = shPics ? 'Names' : 'Pictures';
+  if (!shPics || !INFO) return;
+  if (!THUMBS) { THUMBS = {}; fetch('/thumbs.json').then(x => x.ok ? x.json() : {}).then(j => { THUMBS = j; drawThumbs(); }).catch(() => {}); return; }
+  const body = INFO.body && INFO.body.id, t = THUMBS[body];
+  document.querySelectorAll('#shaders [data-shader]').forEach(b => {
+    const i = t ? t.names.indexOf(b.dataset.shader) : -1, th = b.querySelector('.th');
+    if (i < 0) { th.style.backgroundImage = ''; return; }
+    const rows = Math.ceil(t.names.length / t.cols), f = (k, n) => n > 1 ? k / (n - 1) * 100 + '%' : '0';
+    th.style.backgroundImage = 'url(/thumbs-' + body + '.jpg)';
+    th.style.backgroundSize = t.cols * 100 + '% ' + rows * 100 + '%';
+    th.style.backgroundPosition = f(i % t.cols, t.cols) + ' ' + f(Math.floor(i / t.cols), rows);
+  });
+}
+let hideIdle = store.get('droidHideIdle', false);
+function showIdle() { $('controls').classList.toggle('hideidle', hideIdle); $('hideIdle').textContent = hideIdle ? 'Show all' : 'Hide unused'; }
+$('hideIdle').onclick = () => { hideIdle = !hideIdle; store.set('droidHideIdle', hideIdle); showIdle(); };
+showIdle();
+$('shView').onclick = () => { shPics = !shPics; store.set('droidPics', shPics); drawThumbs(); };
+
+// ---------- MIDI Learn ----------
+let LEARN = false, learnEl = null;
+function midiTarget(t) {
+  let x;
+  if ((x = t.closest('[data-shader]'))) return [x, { kind: 'shader', name: x.dataset.shader }];
+  if ((x = t.closest('[data-preset]'))) return [x, { kind: 'preset', name: x.dataset.preset }];
+  for (const [sel, name] of [['#tap', 'tap'], ['#blackout', 'blackout'], ['#boost', 'boost'], ['#twoTop, #twoOn', 'two'], ['#sync', 'sync'], ['#cycleOn', 'cycle'], ['#cycleShuffle', 'shuffle'], ['[data-cmd=resync]', 'resync'], ['[data-cmd=next]', 'next'], ['[data-cmd=seq_next]', 'seq_next']])
+    if ((x = t.closest(sel))) return [x, { kind: 'action', name }];
+  if ((x = t.closest('#bpm'))) return [x, { kind: 'global', name: 'bpm' }];
+  if ((x = t.closest('#cycleBeats'))) return [x, { kind: 'global', name: 'cycle_beats' }];
+  if ((x = t.closest('.ctl'))) {
+    const i = x.querySelector('[data-in]');
+    if (i && i.type !== 'color') return [x, { kind: 'input', name: i.dataset.in }];
+    const g = x.querySelector('#master, #fade, #blur, #react, #two_mix, #two_balance, #two_a_hue, #two_b_hue');
+    if (g) return [x, { kind: 'global', name: g.id }];
+  }
+  return null;
+}
+function setLearn(on) {
+  LEARN = on; document.body.classList.toggle('learn', on); $('midiLearn').classList.toggle('on', on);
+  if (learnEl) learnEl.classList.remove('learning'); learnEl = null;
+  if (!on) post({ cmd: 'midi_learn_cancel' });
+}
+$('midiLearn').onclick = () => setLearn(!LEARN);
+$('dmxArtnet').onchange = e => post({ cmd: 'dmx_in', artnet: e.target.checked });
+$('dmxSacn').onchange = e => post({ cmd: 'dmx_in', sacn: e.target.checked });
+$('dmxSacnUni').onchange = e => post({ cmd: 'dmx_in', sacn_universe: parseInt(e.target.value) || 1 });
+$('dmxColor').onchange = e => post({ cmd: 'dmx_color', enabled: e.target.checked });
+$('dmxColorUni').onchange = e => post({ cmd: 'dmx_color', universe: parseInt(e.target.value) || 0 });
+$('dmxColorCh').onchange = e => post({ cmd: 'dmx_color', channel: parseInt(e.target.value) || 1 });
+$('cheatOpen').onclick = () => window.open('/cheatsheet', 'pixelboss_cheatsheet');
+$('midiClear').onclick = () => { if (confirm('Remove all MIDI assignments?')) post({ cmd: 'midi_clear' }); };
+for (const type of ['pointerdown', 'mousedown', 'click', 'change', 'input']) document.addEventListener(type, e => {
+  if (!LEARN || !(e.target instanceof Element)) return;
+  if (e.target.closest('#midiLearn, [data-tab], summary, h2.fold, #shView, #shTags, #preview, #midiMaps, #midiClear, #cheatOpen, #dmxArtnet, #dmxSacn, #dmxSacnUni, #dmxColor, #dmxColorUni, #dmxColorCh')) return;   // still usable while learning
+  const hit = midiTarget(e.target);
+  e.preventDefault(); e.stopPropagation();
+  if (type !== 'click' || !hit) return;
+  if (learnEl) learnEl.classList.remove('learning');
+  learnEl = hit[0]; learnEl.classList.add('learning');
+  post({ cmd: 'midi_learn', target: hit[1] }).then(j => { if (j && !j.ok && learnEl) { learnEl.classList.remove('learning'); learnEl = null; } });
+}, true);
+function renderMidi(s) {
+  const m = s.midi; if (!m) return;
+  const msg = $('midiMsg');
+  msg.classList.toggle('hide', !LEARN);
+  if (LEARN) msg.textContent = m.learn ? 'Now move a fader, press a pad or raise a DMX channel' : 'Click what you want to control';
+  if (LEARN && !m.learn && learnEl) { learnEl.classList.remove('learning'); learnEl = null; }
+  $('midiPorts').textContent = m.error || (m.ports.length ? 'MIDI connected: ' + m.ports.join(', ') + (m.apc ? '. APC mini: the five left pad columns pick the shaders, laid out like the shader buttons (from the 41st on: column 6 downwards). A pad you learn for something else keeps that.' : '') : 'No MIDI controller connected. Plug one in; it is found within a few seconds.');
+  const dx = s.dmx;
+  if (dx) {
+    $('dmxArtnet').checked = !!dx.config.artnet; $('dmxSacn').checked = !!dx.config.sacn;
+    if (document.activeElement !== $('dmxSacnUni')) $('dmxSacnUni').value = dx.config.sacn_universe || 1;
+    const dc = s.config.dmx_color;
+    $('dmxColor').checked = !!dc.enabled;
+    if (document.activeElement !== $('dmxColorUni')) $('dmxColorUni').value = dc.universe;
+    if (document.activeElement !== $('dmxColorCh')) $('dmxColorCh').value = dc.channel;
+    const parts = [];
+    if (dx.status.artnet) parts.push('Art-Net: ' + dx.status.artnet);
+    if (dx.status.sacn) parts.push('sACN: ' + dx.status.sacn);
+    parts.push(dx.universes.length ? 'Receiving: ' + dx.universes.join(', ') : (dx.config.artnet || dx.config.sacn ? 'No DMX received yet.' : 'DMX in is off.'));
+    $('dmxStatus').textContent = parts.join(' · ');
+  }
+  $('midiLast').textContent = m.last ? 'Last message: ' + m.last : '';
+  const sig = JSON.stringify(m.maps) + '|' + s.current;
+  if ($('midiMaps').dataset.sig !== sig) {
+    $('midiMaps').dataset.sig = sig; $('midiMaps').innerHTML = '';
+    if (!m.maps.length) $('midiMaps').append(el('div', { class: 'small' }, 'Nothing assigned yet.'));
+    for (const x of m.maps) {
+      const t = x.target, row = el('div', { class: 'item' }, el('span', { class: 'n' }, x.label), el('span', { class: 'small' }, x.source));
+      if (t.kind === 'input') row.append(el('button', { title: 'Every shader that has this control, or only one shader', onclick: () => post({ cmd: 'midi_scope', key: x.key, shader: t.shader ? null : s.current }) }, t.shader ? 'only ' + t.shader : 'all shaders'));
+      row.append(el('button', { class: 'warn', onclick: () => post({ cmd: 'midi_unmap', key: x.key }) }, '✕'));
+      $('midiMaps').append(row);
+    }
+    // a dot on everything that has a fader or pad
+    const has = (kind, name) => m.maps.some(q => q.target.kind === kind && q.target.name === name && (!q.target.shader || q.target.shader === s.current));
+    document.querySelectorAll('.ctl').forEach(c => { const i = c.querySelector('[data-in]'), g = c.querySelector('#master, #fade, #blur, #react, #two_mix, #two_balance, #two_a_hue, #two_b_hue'); c.classList.toggle('mapped', !!((i && has('input', i.dataset.in)) || (g && has('global', g.id)))); });
+    document.querySelectorAll('[data-shader]').forEach(b => b.classList.toggle('mapped', has('shader', b.dataset.shader)));
+    document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('mapped', has('preset', b.dataset.preset)));
+    $('boost').classList.toggle('mapped', has('action', 'boost'));
+    $('cycleOn').classList.toggle('mapped', has('action', 'cycle'));
+    $('cycleShuffle').classList.toggle('mapped', has('action', 'shuffle'));
+    $('cycleBeatsLabel').classList.toggle('mapped', has('global', 'cycle_beats'));
+    for (const id of ['twoOn', 'twoTop']) $(id).classList.toggle('mapped', has('action', 'two'));
+  }
+}
+
+// ---------- simple command buttons ----------
+document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => post({ cmd: b.dataset.cmd, beats: parseFloat(b.dataset.beats || '0') }));
+$('tap').onpointerdown = e => { e.preventDefault(); post({ cmd: 'tap' }); };
+$('bpm').onchange = e => post({ cmd: 'bpm', value: parseFloat(e.target.value) });
+$('sync').onclick = () => post({ cmd: 'sync', value: !ST.sync });
+$('aa').onchange = e => post({ cmd: 'aa', value: parseInt(e.target.value) });
+$('aaMotion').onclick = () => post({ cmd: 'aa', motion: !ST.aa_motion });
+$('autobpm').onclick = () => post({ cmd: 'audio', autobpm: !ST.audio.autobpm });
+$('listen').onclick = () => post({ cmd: 'audio', listen: !ST.audio.listen });
+$('blackout').onclick = () => post({ cmd: 'output', value: !ST.output });
+$('reset').onclick = () => { post({ cmd: 'reset' }); builtFor = null; };
+$('reload').onclick = () => { post({ cmd: 'reload' }); setTimeout(loadInfo, 1500); };
+$('artsync').onclick = () => post({ cmd: 'net', sphere: 0, artnet_sync: !ST.config.artnet_sync });
+$('addSphere').onclick = () => post({ cmd: 'add_sphere' });
+$('removeSphere').onclick = () => post({ cmd: 'remove_sphere' });
+
+function bindRange(id, cmd, digits) {
+  const r = $(id);
+  r.oninput = () => { $(id + 'V').textContent = (+r.value).toFixed(digits); send(id, { cmd, value: +r.value }); };
+  r.onpointerdown = () => dragging = r; r.onpointerup = r.onblur = () => dragging = null;
+  r.ondblclick = () => { if (id === 'blur') { r.value = 0; r.oninput(); } };
+}
+bindRange('master', 'master', 2); bindRange('blur', 'blur', 1); bindRange('fade', 'fade', 1); bindRange('gamma', 'gamma', 2); bindRange('limit', 'limit', 2); bindRange('boost_max', 'boost_max', 2);
+bindRange('react', 'react', 2); $('react').ondblclick = () => { $('react').value = 0; $('react').oninput(); };
+$('simNote').onclick = () => document.querySelector('[data-tab=audio]').click();
+bindRange('two_mix', 'two_mix', 2); bindRange('two_balance', 'two_balance', 2);
+$('two_balance').ondblclick = () => { $('two_balance').value = 0.5; $('two_balance').oninput(); };
+for (const k of ['a', 'b']) {
+  const h = $('two_' + k + '_hue'), p = $('two_' + k);
+  h.oninput = () => send('two_' + k + '_hue', { cmd: 'two_' + k + '_hue', value: +h.value });
+  h.onpointerdown = () => dragging = h; h.onpointerup = h.onblur = () => dragging = null;
+  p.oninput = () => send('two_' + k, { cmd: 'two', [k]: fromHex(p.value).slice(0, 3) });
+}
+$('twoOn').onclick = $('twoTop').onclick = () => post({ cmd: 'two', on: ST.two.mix < 0.5 });
+$('twoSplit').onchange = e => post({ cmd: 'two', split: e.target.value });
+
+// ---------- boost: brightness up to "Boost to" while the button or the Space bar is held ----------
+// While held the page repeats the command; the player lets go by itself 1 s after the last one (lost page, closed tab).
+const boostBy = new Set();
+let boostTimer = null;
+function boost(src, on) {
+  const was = boostBy.size > 0;
+  if (on) boostBy.add(src); else boostBy.delete(src);
+  const now = boostBy.size > 0;
+  $('boost').classList.toggle('on', now || !!(ST && ST.boost));
+  if (now && !was) { post({ cmd: 'boost', value: true }); boostTimer = setInterval(() => post({ cmd: 'boost', value: true }), 300); }
+  else if (!now && was) { clearInterval(boostTimer); boostTimer = null; post({ cmd: 'boost', value: false }); }
+}
+$('boost').onpointerdown = e => { e.preventDefault(); $('boost').setPointerCapture(e.pointerId); boost('pointer', true); };
+$('boost').onpointerup = $('boost').onpointercancel = $('boost').onlostpointercapture = () => boost('pointer', false);
+$('boost').oncontextmenu = e => e.preventDefault();
+const typing = () => /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+addEventListener('keydown', e => {
+  if (e.key !== ' ' || LEARN || typing() || gameOpen()) return;       // in the Games tab Space starts the game
+  e.preventDefault();
+  if (!e.repeat) boost('space', true);
+});
+addEventListener('keyup', e => { if (e.key === ' ' && boostBy.has('space')) { e.preventDefault(); boost('space', false); } });
+addEventListener('blur', () => { boost('space', false); boost('pointer', false); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { boost('space', false); boost('pointer', false); } });
+
+// ---------- solo ----------
+function setSolo(n) { post({ cmd: 'solo', panel: n || null }); if (ST) ST.solo = n || null; }
+$('soloSel').onchange = () => setSolo($('soloSel').value);
+$('soloOff').onclick = () => setSolo(null);
+function stepSolo(d) {
+  const P = INFO.panels, i = ST && ST.solo ? P.indexOf(ST.solo) : (d > 0 ? -1 : 0);
+  setSolo(P[(i + d + P.length) % P.length]);
+}
+$('soloPrev').onclick = () => stepSolo(-1);
+$('soloNext').onclick = () => stepSolo(1);
+
+// ---------- presets & cycle ----------
+$('presetSave').onclick = () => {
+  const n = $('presetName').value.trim() || (ST.current + ' ' + (Object.keys(ST.presets).length + 1));
+  post({ cmd: 'preset_save', name: n }); $('presetName').value = '';
+};
+$('cycleOn').onclick = () => post({ cmd: 'cycle', enabled: !ST.cycle.enabled });
+$('cycleShuffle').onclick = () => post({ cmd: 'cycle', shuffle: !ST.cycle.shuffle });
+$('cycleBeats').onchange = e => post({ cmd: 'cycle', beats: parseInt(e.target.value) || 64 });
+
+// ---------- audio ----------
+$('audioSrc').onchange = () => post({ cmd: 'audio', source: $('audioSrc').value, device: devVal() });
+$('audioDev').onchange = () => post({ cmd: 'audio', source: 'input', device: devVal() });
+function devVal() { const v = $('audioDev').value; return v === '' ? null : parseInt(v); }
+$('gain').oninput = () => { $('gainV').textContent = (+$('gain').value).toFixed(1); send('gain', { cmd: 'audio', gain: +$('gain').value }); };
+$('gain').onpointerdown = () => dragging = $('gain'); $('gain').onpointerup = () => dragging = null;
+for (let i = 0; i < 32; i++) $('meters').append(el('i'));
+
+// ---------- shader controls ----------
+const GROUP_LAST = ['Motion', 'Color', 'Audio', 'Duo', 'Master', 'Mapping'];
+// colour of a group of controls (40C3 look, theme.css); the shader's own groups (Layer, Pattern, ...) are lilac
+const GROUP_HUE = { Audio: 'teal', Beat: 'orange', Motion: 'orange', Movement: 'orange', Color: 'violet', Look: 'violet',
+  Master: 'yellow', Duo: 'coral', Mapping: 'sand', Matrix: 'sand' };
+function buildControls() {
+  const m = INFO.shaders.find(s => s.name === ST.current);
+  builtFor = ST.current;
+  $('controls').innerHTML = '';
+  $('desc').textContent = m ? m.description.replace(/Use "Test LED[^.]*\.[^.]*\.[^.]*\./, '').trim() : '';
+  $('ctlTitle').textContent = m ? m.name : 'Controls';
+  if (!m) return;
+  const groups = {};
+  for (const d of m.inputs) if (!d.hidden && !ControlHelp.dead(m.name, d.name)) (groups[d.group] = groups[d.group] || []).push(d);
+  const names = Object.keys(groups).sort((a, b) => {
+    const ia = GROUP_LAST.indexOf(a), ib = GROUP_LAST.indexOf(b);
+    return (ia < 0 ? -1 : ia) - (ib < 0 ? -1 : ib);
+  });
+  let openState = {};
+  try { openState = JSON.parse(localStorage.getItem('droidOpen') || '{}'); } catch (e) {}
+  names.forEach((g, gi) => {
+    const det = el('details', {}, el('summary', {}, g));
+    det.dataset.hue = GROUP_HUE[g] || 'lilac';
+    const key = m.name + '/' + g;
+    if (openState[key] ?? gi < 2) det.open = true;
+    det.ontoggle = () => { openState[key] = det.open; try { localStorage.setItem('droidOpen', JSON.stringify(openState)); } catch (e) {} };
+    for (const d of groups[g]) det.append(control(m, d));
+    $('controls').append(det);
+  });
+  $('midiMaps').dataset.sig = '';                    // the MIDI dots are drawn again on the new controls
+  syncControls();
+}
+function control(m, d) {
+  const v = ST.values[d.name];
+  const set = (val, key) => send('v:' + d.name, { cmd: 'set', shader: m.name, name: d.name, value: val });
+  if (d.type === 'float') {
+    const step = (d.max - d.min) / 400;
+    const r = el('input', { type: 'range', min: d.min, max: d.max, step: step, 'data-in': d.name });
+    const val = el('span', { class: 'val' }, fmt(v));
+    r.oninput = () => { val.textContent = fmt(+r.value); set(+r.value); };
+    r.onpointerdown = () => dragging = r; r.onpointerup = () => dragging = null;
+    r.ondblclick = () => { r.value = d.default; r.oninput(); };
+    r.value = v;
+    return el('div', { class: 'ctl' }, el('label', {}, d.short), r, val);
+  }
+  if (d.type === 'bool') {
+    const c = el('input', { type: 'checkbox', 'data-in': d.name });
+    c.checked = !!v; c.onchange = () => set(c.checked);
+    return el('div', { class: 'ctl bool' }, el('label', {}, d.short), c);
+  }
+  if (d.type === 'long' || d.type === 'int') {
+    const s = el('select', { 'data-in': d.name });
+    d.values.forEach((x, i) => s.append(el('option', { value: x }, d.labels[i] ?? String(x))));
+    s.value = v; s.onchange = () => set(parseInt(s.value));
+    return el('div', { class: 'ctl' }, el('label', {}, d.short), s);
+  }
+  if (d.type === 'color') {
+    const c = el('input', { type: 'color', 'data-in': d.name });
+    c.value = toHex(v || d.default); c.oninput = () => set(fromHex(c.value));
+    return el('div', { class: 'ctl color' }, el('label', {}, d.short), c);
+  }
+  return el('div', { class: 'small' }, d.label + ' (' + d.type + ')');
+}
+// the card that explains a control (tip.js)
+ControlTip({
+  root: $('controls'), row: '.ctl', off: () => LEARN || !!dragging,
+  control(row) {
+    const i = row.querySelector('[data-in]'), m = INFO && INFO.shaders.find(s => s.name === builtFor), d = i && m && m.inputs.find(x => x.name === i.dataset.in);
+    return d ? { shader: m.name, name: d.name, type: d.type, min: d.min, max: d.max, values: d.values, labels: d.labels, value: ST.values[d.name] } : null;
+  },
+  idle: n => (ST.idle || []).includes(n),
+  shots: n => fetch('/api/peek?name=' + n).then(r => r.arrayBuffer()).then(b => {
+    const N = INFO.flat.length, out = []; for (let o = 0; o + N <= b.byteLength; o += N) out.push(new Uint8Array(b, o, N));
+    return out.length ? out : null;
+  }),
+  leds: () => INFO.flat, view: () => [ball.yaw, ball.pitch],
+});
+ControlHelp.loaded.then(() => { if (INFO && ST) buildControls(); });
+function syncControls() {
+  document.querySelectorAll('#controls [data-in]').forEach(e => {
+    if (e === dragging || e === document.activeElement && e.tagName === 'SELECT') return;
+    const v = ST.values[e.dataset.in];
+    if (v === undefined) return;
+    if (e.type === 'checkbox') e.checked = !!v;
+    else if (e.type === 'color') { const h = toHex(v); if (e.value !== h) e.value = h; }
+    else if (e.type === 'range') { if (+e.value !== v) { e.value = v; e.nextSibling.textContent = fmt(v); } }
+    else if (String(e.value) !== String(v)) e.value = v;
+  });
+}
+
+// ---------- info & status ----------
+function loadInfo() {
+  return fetch('/api/info').then(r => r.json()).then(j => {
+    INFO = j; builtFor = null; if (window.LIB_UI) LIB_UI.info(j);
+    const box = $('shaders'); box.innerHTML = '';
+    for (const n of j.pads) box.append(n ? el('button', { 'data-shader': n, onclick: () => post({ cmd: 'shader', name: n }) }, el('span', { class: 'th' }), n) : el('span'));   // same order as the pads
+    drawThumbs();
+    if (window.ShaderTags) ShaderTags.refresh();
+    const t = $('tests'); t.innerHTML = '';
+    for (const [k, label] of j.tests) t.append(el('button', { 'data-test': k, style: 'text-align:left', onclick: () => post({ cmd: 'test', mode: k }) }, label));
+    $('gpu').textContent = j.gpu;
+    const ss = $('soloSel'); ss.innerHTML = '';
+    ss.append(el('option', { value: '' }, '– all panels –'));
+    for (const n of j.panels) ss.append(el('option', { value: n }, n));
+    ball.setInfo(INFO);
+    if (INFO.body) {                                   // which body this player drives (switching needs a restart)
+      const bs = $('bodySel'); bs.innerHTML = '';
+      for (const b of INFO.body.bodies) { const o = document.createElement('option'); o.value = b.id; o.textContent = b.label; bs.appendChild(o); }
+      bs.value = INFO.body.id;
+      bs.onchange = () => post({ cmd: 'body', body: bs.value });
+    }
+  });
+}
+
+function renderStatus() {
+  const s = ST;
+  ball.status = s;
+  $('fps').textContent = (+s.fps).toFixed(1).padStart(5) + ' fps · ' + (+s.render_ms).toFixed(1).padStart(4) + ' ms';   // always the same width
+  const sent = s.spheres.reduce((a, x) => a + x.packets, 0), errs = s.spheres.reduce((a, x) => a + x.errors, 0);
+  const net = $('net');
+  net.textContent = !s.output ? 'Output OFF' : errs && s.spheres.some(x => x.last_error) ? 'Output error' : s.spheres.length ? 'Sending → ' + s.spheres.map(x => x.name).join(' + ') : 'No output';
+  const dark = s.output && s.master <= 0 && !s.boost;
+  if (dark) net.textContent = 'Brightness is 0';
+  net.className = 'pill ' + (!s.output || errs || dark ? 'bad' : 'ok');
+  $('blackout').classList.toggle('on', !s.output);
+  $('blackout').title = s.output ? 'Blackout: all LEDs off' : 'Output is OFF: tap to resume';      // the text stays, so the button never moves
+  if (document.activeElement !== $('bpm')) $('bpm').value = s.bpm;
+  $('bpmMini').textContent = s.bpm + ' BPM';
+  $('sync').classList.toggle('on', s.sync);
+  $('autobpm').classList.toggle('on', !!s.audio.autobpm);
+  const b = Math.floor(s.beat) % 4;
+  $('beat').querySelectorAll('i').forEach((x, i) => x.classList.toggle('on', i === b));
+  $('master').max = s.limit;                          // Brightness ends at the power limit
+  $('masterMax').textContent = 'Max ' + s.limit.toFixed(2) + ' (power limit) · Boost to ' + s.boost_max.toFixed(2) + ' · both under Setup → LED safety';
+  if (dragging !== $('master')) { $('master').value = s.master; $('masterV').textContent = s.master.toFixed(2); }
+  if (document.activeElement !== $('aa')) $('aa').value = String(s.aa || 1);
+  $('aaMotion').classList.toggle('on', !!s.aa_motion);
+  if (dragging !== $('blur')) { $('blur').value = s.blur; $('blurV').textContent = s.blur.toFixed(1); }
+  if (dragging !== $('fade')) { $('fade').value = s.fade; $('fadeV').textContent = s.fade.toFixed(1); }
+  if (dragging !== $('gamma')) { $('gamma').value = s.gamma; $('gammaV').textContent = s.gamma.toFixed(2); }
+  if (dragging !== $('limit')) { $('limit').value = s.limit; $('limitV').textContent = s.limit.toFixed(2); }
+  if (dragging !== $('boost_max')) { $('boost_max').value = s.boost_max; $('boost_maxV').textContent = s.boost_max.toFixed(2); }
+  if (dragging !== $('react')) { $('react').value = s.react; $('reactV').textContent = s.react.toFixed(2); }
+  const heard = s.show && s.show.playing && s.show.song;                    // a timeline's song counts as music
+  $('simNote').classList.toggle('hide', s.audio.source === 'input' || !!heard);
+  $('simNote').textContent = s.audio.source === 'off' ? 'Audio is off. Tap to choose an input.' : 'Hears the simulated beat, not your music. Tap to choose an input.';
+  $('miniBands').querySelectorAll('i').forEach((x, i) => x.style.width = Math.round((s.audio.bands[i] || 0) * 100) + '%');
+  const idle = new Set(s.idle || []);
+  document.querySelectorAll('#controls .ctl').forEach(c => { const i = c.querySelector('[data-in]'), z = !!i && idle.has(i.dataset.in); c.classList.toggle('idle', z); });
+  const tw = s.two;
+  for (const id of ['twoOn', 'twoTop']) $(id).classList.toggle('on', tw.mix >= 0.5);
+  if (dragging !== $('two_mix')) { $('two_mix').value = tw.mix; $('two_mixV').textContent = tw.mix.toFixed(2); }
+  if (dragging !== $('two_balance')) { $('two_balance').value = tw.balance; $('two_balanceV').textContent = tw.balance.toFixed(2); }
+  for (const k of ['a', 'b']) {
+    if (dragging !== $('two_' + k + '_hue')) $('two_' + k + '_hue').value = tw[k + '_hue'];
+    if (document.activeElement !== $('two_' + k)) $('two_' + k).value = toHex(tw[k]);
+  }
+  if (document.activeElement !== $('twoSplit')) $('twoSplit').value = tw.split;
+  $('twoDmx').textContent = tw.dmx ? 'The lighting desk is connected (fixture on universe ' + s.config.dmx_color.universe + ', channel ' + s.config.dmx_color.channel + ').' : '';
+  $('boost').classList.toggle('on', boostBy.size > 0 || !!s.boost);
+  $('drive').textContent = 'Current average drive: ' + Math.round(s.drive * 100) + ' %';
+  $('caption').textContent = (!s.output ? 'DARK: Blackout is on · ' : dark ? 'DARK: Brightness is at 0 · ' : '') + (s.solo ? 'SOLO ' + s.solo + ' · ' : '') + (s.test !== 'off' ? 'TEST: ' + s.test_caption
+    : s.game && s.game.on ? (s.game.kind === 'pacman' ? 'PAC-MAN · ' : 'SNAKE · ') + ({ lobby: 'waiting', countdown: 'get ready', play: (s.game.kind === 'pacman' ? 'level ' : 'round ') + s.game.round, round_over: s.game.kind === 'pacman' ? 'level cleared' : 'round over', match_over: s.game.kind === 'pacman' ? 'game over' : 'match over' }[s.game.phase] || '')
+    : (s.fading ? 'fading → ' : '') + s.current);
+  if (document.activeElement !== $('soloSel')) $('soloSel').value = s.solo || '';
+  $('soloOff').classList.toggle('on', !!s.solo);
+
+  document.querySelectorAll('[data-shader]').forEach(x => x.classList.toggle('on', x.dataset.shader === s.current));
+  if (window.ShaderTags) ShaderTags.mark();
+  document.querySelectorAll('[data-test]').forEach(x => x.classList.toggle('on', x.dataset.test === s.test));
+  if (INFO && builtFor !== s.current) buildControls(); else syncControls();
+
+  // presets
+  const pk = Object.keys(s.presets).sort();
+  const sig = JSON.stringify(pk);
+  if ($('presets').dataset.sig !== sig) {
+    $('presets').dataset.sig = sig; $('presets').innerHTML = ''; $('midiMaps').dataset.sig = '';
+    if (!pk.length) $('presets').append(el('div', { class: 'small' }, 'No presets yet.'));
+    for (const n of pk) $('presets').append(el('div', { class: 'item' },
+      el('span', { class: 'n' }, n), el('span', { class: 'small' }, s.presets[n].shader),
+      el('button', { 'data-preset': n, onclick: () => post({ cmd: 'preset_load', name: n }) }, 'Go'),
+      el('button', { class: 'warn', onclick: () => { if (confirmDelete(n)) post({ cmd: 'preset_delete', name: n }); } }, '✕')));
+  }
+  if (window.LIB_UI) LIB_UI.status(s);
+  // cycle
+  $('cycleOn').classList.toggle('on', s.cycle.enabled); $('cycleOn').textContent = s.cycle.enabled ? 'Cycle on' : 'Cycle off';
+  $('cycleShuffle').classList.toggle('on', s.cycle.shuffle);
+  if (document.activeElement !== $('cycleBeats')) $('cycleBeats').value = s.cycle.beats;
+  $('cycleLeft').textContent = s.cycle_left != null ? 'Next change in ' + Math.max(0, Math.ceil(s.cycle_left)) + ' beats' : '';
+  const all = pk.map(n => ['preset', n]).concat((INFO ? INFO.shaders : []).map(x => ['shader', x.name]));
+  const csig = JSON.stringify([all, s.cycle.items]);
+  if ($('cycleItems').dataset.sig !== csig) {
+    $('cycleItems').dataset.sig = csig; $('cycleItems').innerHTML = '';
+    for (const [kind, n] of all) {
+      const c = el('input', { type: 'checkbox' }); c.checked = s.cycle.items.includes(n);
+      c.onchange = () => {
+        const items = ST.cycle.items.filter(x => x !== n); if (c.checked) items.push(n);
+        post({ cmd: 'cycle', items });
+      };
+      $('cycleItems').append(el('label', { class: 'item' }, c, el('span', { class: 'n' }, n), el('span', { class: 'small' }, kind)));
+    }
+  }
+  // audio
+  const a = s.audio;
+  if (document.activeElement !== $('audioSrc')) $('audioSrc').value = a.source;
+  $('listen').classList.toggle('on', !!a.listen);
+  $('listen').disabled = a.source !== 'sim';
+  $('listenHint').textContent = a.source !== 'sim' ? 'Listen plays the simulated beat (Source: Simulated beat)' : a.listen ? 'Playing: kick on the beat, hats on the off-beat, 124 BPM' : '';
+  const dsig = JSON.stringify(a.devices);
+  if ($('audioDev').dataset.sig !== dsig) {
+    $('audioDev').dataset.sig = dsig; $('audioDev').innerHTML = '';
+    $('audioDev').append(el('option', { value: '' }, 'System default'));
+    for (const d of a.devices) $('audioDev').append(el('option', { value: d.index }, d.name));
+  }
+  if (document.activeElement !== $('audioDev')) $('audioDev').value = a.device == null ? '' : a.device;
+  if (dragging !== $('gain')) { $('gain').value = a.gain; $('gainV').textContent = a.gain.toFixed(1); }
+  $('audioStatus').innerHTML = '';
+  $('audioStatus').append(a.status);
+  $('audioStatus').append(el('div', {}, a.bpm_est ? 'Detected tempo: ' + a.bpm_est + ' BPM (confidence ' + Math.round(a.bpm_conf * 100) + ' %)' : 'Detected tempo: –'));
+  if (a.error) $('audioStatus').append(el('div', { class: 'err' }, a.error));
+  if (a.device_error) $('audioStatus').append(el('div', { class: 'err' }, 'Audio devices: ' + a.device_error));
+  $('meters').querySelectorAll('i').forEach((x, i) => x.style.height = Math.min(100, a.fft[i] * 100) + '%');
+  a.bands.forEach((v, i) => $('b' + i).style.width = Math.min(100, v * 100) + '%');
+
+  renderSpheres();
+  renderConfigs();
+  renderMidi(s);
+  if (s.body) {
+    if (document.activeElement !== $('bodySel')) $('bodySel').value = s.body_next || s.body;
+    $('bodyNote').textContent = s.body_next && s.body_next !== s.body
+      ? 'Restart the player to switch. Every body keeps its own settings, presets, patch and shaders.'
+      : 'Sphere or dodecahedron. Switching needs a restart; every body keeps its own settings, presets, patch and shaders.';
+  }
+  renderGame();
+  const lines = s.errors.map(e => '⚠ ' + e).concat(s.messages);
+  $('msgs').textContent = lines.join('\n');
+}
+// ---------- games: snake, pac-man ----------
+const G_NAMES = ['Player 1', 'Player 2'];
+function gpost(action, extra) { return post(Object.assign({ cmd: 'game', action }, extra || {})); }
+$('gOn').onclick = () => gpost('on', { value: !ST.game.on });
+$('gStart').onclick = () => gpost('start');
+$('gStop').onclick = () => gpost('stop');
+document.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => gpost('kind', { value: b.dataset.kind }));
+const G_FIELDS = [['gDiv', 'div'], ['gRounds', 'rounds'], ['gFood', 'food'], ['gLen', 'start_len'], ['gGrow', 'grow'], ['gLives', 'lives'], ['gGhosts', 'ghosts']];
+G_FIELDS.forEach(([id, k]) =>
+  $(id).onchange = () => gpost('set', { name: k, value: parseInt($(id).value) }));
+function gameOpen() { return !document.querySelector('[data-page="game"]').classList.contains('hide'); }
+addEventListener('keydown', e => {
+  if (!gameOpen() || e.repeat || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const k = { a: [0, 'L'], A: [0, 'L'], d: [0, 'R'], D: [0, 'R'], s: [0, 'B'], S: [0, 'B'], ArrowLeft: [1, 'L'], ArrowRight: [1, 'R'], ArrowDown: [1, 'B'] }[e.key];
+  if (k) { e.preventDefault(); gpost('turn', { slot: k[0], dir: k[1] }); }
+  else if (e.key === ' ') { e.preventDefault(); gpost('start'); }
+});
+function gameUrls() {
+  const g = ST.game, list = [];
+  if (!/^(localhost|127\.)/.test(location.hostname)) list.push(location.origin);
+  for (const u of g.urls || []) if (!list.includes(u)) list.push(u);
+  if (!list.length) list.push(location.origin);
+  return list;
+}
+function renderGame() {
+  const g = ST.game; if (!g) return;
+  const on = g.on, cols = g.settings.colors;
+  $('gOn').classList.toggle('on', on); $('gOn').textContent = on ? 'Game mode on' : 'Game mode off';
+  const two = g.players[0].joined && g.players[1].joined, W = g.winner, pac = g.kind === 'pacman';
+  document.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', b.dataset.kind === g.kind));
+  $('gRulesSnake').classList.toggle('hide', pac); $('gRulesPac').classList.toggle('hide', !pac);
+  const ph = pac && on && g.phase !== 'lobby' ? (
+      g.phase === 'countdown' ? 'Level ' + g.level + ' starts in ' + g.countdown
+    : g.phase === 'play' ? 'Level ' + g.level + ' · ' + g.dots_left + ' dots left' + (g.fright > 0 ? ' · ghosts blue' : '')
+    : g.phase === 'round_over' ? 'Level ' + g.level + ' cleared!'
+    : g.phase === 'match_over' ? 'Game over' + (!two ? '' : W === 'draw' ? ' – draw' : ' – 🏆 ' + G_NAMES[W] + ' wins') : g.phase)
+    : !on ? (g.mix > 0 ? 'Fading back to the shader …' : 'Shaders are playing. Players can join already.')
+    : g.phase === 'lobby' ? (g.players.some(p => p.joined) ? 'Ready: press Start' : 'Waiting for players …')
+    : g.phase === 'countdown' ? 'Round ' + g.round + ' starts in ' + g.countdown
+    : g.phase === 'play' ? 'Round ' + g.round + ' running'
+    : g.phase === 'round_over' ? (!two ? 'Crashed' : W === 'draw' ? 'Draw – head-on' : G_NAMES[W] + ' wins the round')
+    : g.phase === 'match_over' ? '🏆 ' + G_NAMES[W] + ' wins the match' : g.phase;
+  $('gPhase').textContent = ph;
+  $('gStop').classList.toggle('hide', !on || g.phase === 'lobby');
+  $('gStart').classList.toggle('hide', on && ['countdown', 'play', 'round_over'].includes(g.phase));
+  $('gStart').textContent = g.phase === 'match_over' ? 'Play again' : 'Start';
+  const box = $('gPlayers');
+  const sig = JSON.stringify([cols, g.players.map(p => [p.joined, p.local, p.online])]);
+  if (box.dataset.sig !== sig) {
+    if (box.contains(document.activeElement)) return;
+    box.dataset.sig = sig; box.innerHTML = '';
+    g.players.forEach((p, i) => {
+      const c = el('input', { type: 'color', value: cols[i] });
+      c.onchange = () => gpost('set', { name: 'color', value: [i, c.value] });
+      const kick = el('button', { class: 'warn', onclick: () => gpost('kick', { slot: i }) }, 'Free');
+      if (!p.joined) kick.classList.add('hide');
+      box.append(el('div', { class: 'gplayer' }, c,
+        el('div', {}, el('div', { class: 'n' }, G_NAMES[i]), el('div', { class: 'small', 'data-gp': i }, '')), kick));
+    });
+  }
+  box.querySelectorAll('[data-gp]').forEach(x => {
+    const p = g.players[+x.dataset.gp];
+    x.textContent = !p.joined ? 'free – scan the code below' : (p.local ? 'keyboard' : p.online ? 'phone connected' : 'phone not responding') +
+      (pac ? ` · ${p.score} points · lives ${p.lives}` : ` · rounds ${p.score} · length ${p.length}`) + (p.joined && g.phase === 'play' && !p.alive ? ' · out' : '');
+  });
+  for (const [id, k] of G_FIELDS)
+    if (document.activeElement !== $(id) && g.settings[k] != null) $(id).value = g.settings[k];
+  // QR codes (only rebuilt when the address or the colours change)
+  const urls = gameUrls(), us = $('gUrl');
+  if (us.dataset.sig !== JSON.stringify(urls)) {
+    us.dataset.sig = JSON.stringify(urls); const keep = us.value; us.innerHTML = '';
+    for (const u of urls) us.append(el('option', { value: u }, u.replace(/^https?:\/\//, '')));
+    if (urls.includes(keep)) us.value = keep;
+  }
+  const base = us.value || urls[0], qsig = JSON.stringify([base, cols]);
+  if ($('gQr').dataset.sig !== qsig && gameOpen()) {
+    $('gQr').dataset.sig = qsig; $('gQr').innerHTML = '';
+    [0, 1].forEach(i => {
+      const url = base + '/snake?p=' + (i + 1), cv2 = el('canvas', { width: 1, height: 1 });
+      cv2.style.borderColor = cols[i];
+      const m = window.droidQR ? window.droidQR(url) : null;
+      if (m) {
+        const n = m.length; cv2.width = cv2.height = n;
+        const c2 = cv2.getContext('2d'), img = c2.createImageData(n, n);
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const o = (y * n + x) * 4, v = m[y][x] ? 0 : 255; img.data[o] = img.data[o + 1] = img.data[o + 2] = v; img.data[o + 3] = 255; }
+        c2.putImageData(img, 0, 0);
+      }
+      $('gQr').append(el('div', { class: 'qr' }, el('b', { style: 'color:' + cols[i] }, G_NAMES[i]), el('br'), cv2, el('div', {}, url)));
+    });
+  }
+}
+$('gUrl').onchange = () => { $('gQr').dataset.sig = ''; };
+
+function confirmDelete(n) { return window.confirm('Delete preset "' + n + '"?'); }
+
+function renderSpheres() {
+  const s = ST, box = $('spheres');
+  const sig = JSON.stringify(s.config.spheres);
+  $('artsync').classList.toggle('on', !!s.config.artnet_sync);
+  $('addSphere').classList.toggle('hide', s.config.spheres.length > 1);
+  $('removeSphere').classList.toggle('hide', s.config.spheres.length < 2);
+  if (box.dataset.sig !== sig || !box.children.length) {
+    if (box.contains(document.activeElement)) return;
+    box.dataset.sig = sig; box.innerHTML = '';
+    s.config.spheres.forEach((c, i) => {
+      const host = el('input', { type: 'text', value: c.host, inputmode: 'decimal' });
+      const off = el('input', { type: 'number', value: c.universe_offset || 0, style: 'width:80px' });
+      const ord = el('select', {}, ...['GRB', 'RGB', 'BRG', 'RBG', 'GBR', 'BGR'].map(o => el('option', { value: o }, o)));
+      ord.value = c.color_order || 'GRB';
+      const en = el('input', { type: 'checkbox' }); en.checked = c.enabled !== false;
+      const proto = el('select', {}, el('option', { value: 'artnet' }, 'Art-Net'), el('option', { value: 'sacn' }, 'sACN (E1.31)'));
+      proto.value = c.protocol || 'artnet';
+      proto.onchange = () => post({ cmd: 'net', sphere: i, protocol: proto.value });
+      host.onchange = () => post({ cmd: 'net', sphere: i, host: host.value.trim() });
+      off.onchange = () => post({ cmd: 'net', sphere: i, universe_offset: parseInt(off.value) || 0 });
+      ord.onchange = () => post({ cmd: 'net', sphere: i, color_order: ord.value });
+      en.onchange = () => post({ cmd: 'net', sphere: i, enabled: en.checked });
+      box.append(el('div', { class: 'grid2' },
+        el('label', {}, 'Sphere'), el('b', {}, c.name + (s.config.spheres.length > 1 ? (i ? '  (Duo role B)' : '  (Duo role A)') : '')),
+        el('label', {}, 'Protocol'), proto,
+        el('label', {}, 'Controller IP'), host,
+        el('label', {}, 'Universe offset'), el('div', { class: 'row' }, off, el('span', { class: 'small' }, 'added to every universe in patch.csv')),
+        el('label', {}, 'Colour order'), ord,
+        el('label', {}, 'Enabled'), en,
+        el('label', {}, 'Status'), el('span', { class: 'small', 'data-sph': i }, '')));
+    });
+  }
+  box.querySelectorAll('[data-sph]').forEach(x => {
+    const r = s.spheres[+x.dataset.sph];
+    x.textContent = r ? `universes ${r.universes.join(', ')} · ${r.packets} packets sent` + (r.errors ? ` · ${r.errors} errors: ${r.last_error}` : '') : 'disabled';
+    x.className = 'small' + (r && r.errors ? ' err' : '');
+  });
+}
+
+// ---------- config backup: the whole setup under a name, as a file, and the automatic backups ----------
+let cfgRev = null, cfgBusy = false;
+function cfgSay(t, bad) { $('cfgMsg').textContent = t || ''; $('cfgMsg').className = 'small' + (bad ? ' err' : ''); }
+function cfgPost(cmd) {
+  return fetch('/api/configs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cmd) }).then(r => r.json())
+    .catch(() => ({ ok: false, error: 'Player not reachable' })).then(j => { if (!j.ok) cfgSay(j.error, true); cfgRev = null; return j; });
+}
+function cfgDownload(id, name) { const a = el('a', { href: '/api/config_file?id=' + encodeURIComponent(id), download: name + '.json' }); document.body.append(a); a.click(); a.remove(); }
+function cfgRow(e, auto) {
+  const b = (label, title, fn, cls) => el('button', { title, onclick: fn, class: cls || '' }, label);
+  const load = b('Load', 'Switch to this config', async () => {
+    if (!confirm(`Load "${e.name}"?\n\n${e.info}\n\nThe output switches at once. The current config is backed up first.`)) return;
+    const j = await cfgPost({ do: 'load', id: e.id });
+    if (j.ok) cfgSay(`Loaded "${e.name}": ${j.info}. The controller needs the matching config.` + (j.note ? ' Note: ' + j.note : ''));
+  });
+  load.disabled = !!e.bad || e.now;
+  return el('div', { class: 'item', style: 'flex-wrap:wrap' },
+    el('div', { style: 'flex:1 1 180px;min-width:0;overflow-wrap:anywhere' }, el('div', {}, e.name + (e.now ? '  ✓ in use' : '')),
+      el('div', { class: 'small' + (e.bad ? ' err' : '') }, e.info + (auto || !e.saved ? '' : ' · ' + e.saved.slice(0, 16))), e.note ? el('div', { class: 'small' }, e.note) : null),
+    el('div', { class: 'row' }, load, b('Export', 'Save as a file on this device', () => cfgDownload(e.id, e.name)),
+    auto ? null : b('✕', 'Delete', async () => { if (confirm(`Delete the config "${e.name}"?`) && (await cfgPost({ do: 'delete', id: e.id })).ok) cfgSay('Deleted.'); }, 'warn')));
+}
+function renderConfigs() {                              // asks only while Setup is open and something changed
+  if (cfgBusy || !setupOpen() || cfgRev === ST.configs_rev) return;
+  cfgBusy = true; const rev = ST.configs_rev;
+  fetch('/api/configs').then(r => r.json()).then(j => {
+    if (!j.named) throw new Error(j.error);
+    cfgRev = rev;
+    const hit = j.named.find(e => e.now);
+    $('cfgNow').textContent = 'Now: ' + j.info + (hit ? ` · saved as "${hit.name}"` : ' · not saved under a name yet') + (j.error ? ' · automatic backup failed: ' + j.error : '');
+    $('cfgNow').className = 'small' + (j.error ? ' err' : '');
+    $('cfgList').replaceChildren(...j.named.map(e => cfgRow(e)));
+    $('cfgAuto').replaceChildren(...j.auto.map(e => cfgRow(e, true)));
+    $('cfgAutoBox').firstElementChild.textContent = `Automatic backups (${j.auto.length})`;
+  }).catch(e => { cfgRev = rev; cfgSay('The configs cannot be listed: ' + e.message, true); }).finally(() => { cfgBusy = false; });
+}
+$('cfgSave').onclick = async () => {
+  const cmd = { do: 'save', name: $('cfgName').value, note: $('cfgNote').value.trim() };
+  let j = await cfgPost(cmd);
+  if (j.exists) {
+    if (!confirm(`"${j.name}" already exists. Replace it with the current config?`)) return;
+    j = await cfgPost(Object.assign(cmd, { overwrite: true }));
+  }
+  if (j.ok) { cfgSay(`Saved as "${j.name}".`); $('cfgName').value = $('cfgNote').value = ''; }
+};
+$('cfgName').onkeydown = e => { if (e.key === 'Enter') $('cfgSave').click(); };
+$('cfgExport').onclick = () => cfgDownload('', 'Pixelboss config ' + new Date().toLocaleString('sv').slice(0, 16).replace(':', '.'));
+$('cfgImport').onclick = () => $('cfgFile').click();
+$('cfgFile').onchange = async () => {
+  const f = $('cfgFile').files[0]; $('cfgFile').value = '';
+  if (!f) return;
+  let d; try { d = JSON.parse(await f.text()); } catch (e) { cfgSay('This is not a config file.', true); return; }
+  const j = await cfgPost({ do: 'import', file: d, name: f.name.replace(/\.json$/i, '') });
+  if (j.ok) cfgSay(`Imported as "${j.name}". Press Load to switch to it.`);
+};
+
+function poll() {
+  fetch('/api/status').then(r => r.json()).then(j => { ST = j; renderStatus(); })
+    .catch(() => { $('fps').textContent = 'player not reachable'; $('fps').className = 'pill bad'; })
+    .finally(() => setTimeout(poll, 250));
+}
+
+// ---------- body preview (drawn by ball.js, shared with the viewer page /view) ----------
+const cv = $('preview');
+const ball = DroidBall(cv, { storageKey: 'droid_view' });
+const VIEW = ball.VIEW;
+function setupOpen() { return !document.querySelector('[data-page="setup"]').classList.contains('hide'); }
+ball.labels = () => setupOpen() || !!(ST && (ST.solo || ST.test === 'names'));
+ball.onTap = n => { if (setupOpen() && INFO) setSolo(ST && ST.solo === n ? null : n); };
+const VIEW_UI = [['led', 'LED Size', 0.3, 2.0], ['glow', 'Glow Amount', 0, 1], ['glowSize', 'Glow Radius', 0.5, 4.0], ['unlit', 'Unlit LEDs', 0, 1]];
+function buildView() {
+  const box = $('viewCtrls'); box.innerHTML = '';
+  for (const [k, lab, mn, mx] of VIEW_UI) {
+    const r = el('input', { type: 'range', min: mn, max: mx, step: 0.01 }), out = el('span', { class: 'val' }, (+VIEW[k]).toFixed(2));
+    r.value = VIEW[k];
+    r.oninput = () => { VIEW[k] = +r.value; out.textContent = (+r.value).toFixed(2); ball.saveView(); };
+    box.append(el('div', { class: 'ctl' }, el('label', {}, lab), r, out));
+  }
+  const c = el('input', { type: 'checkbox' }); c.checked = VIEW.edges;
+  c.onchange = () => { VIEW.edges = c.checked; ball.saveView(); };
+  box.append(el('div', { class: 'ctl bool' }, el('label', {}, 'Panel Edges'), c));
+}
+$('viewReset').onclick = () => { ball.look('reset'); buildView(); };
+$('viewSharp').onclick = () => { ball.look('sharp'); buildView(); };
+$('viewDiff').onclick = () => { ball.look('diffuse'); buildView(); };
+buildView();
+// full screen: the ball fills the screen (Esc leaves); F toggles it when not typing
+$('viewFull').onclick = () => ball.toggleFull();
+addEventListener('keydown', e => {
+  if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) ball.toggleFull();
+});
+// the viewer: the ball alone in its own window (one window, brought to the front when it is open already)
+$('viewOpen').onclick = () => { const w = window.open('/view', 'droid_viewer', 'width=900,height=900'); if (w) w.focus(); };
+
+// tags, search, favourites and sorting above the shader buttons (tags.js); this only changes the page, never the pads
+if (window.ShaderTags) ShaderTags.mount({ bar: $('shTags'), list: $('shaders'), sel: '[data-shader]', name: b => b.dataset.shader, current: () => ST ? ST.current : '',
+  sorts: [['list', 'Pad order'], ['new', 'Newest'], ['az', 'A–Z']], favKey: 'droid_shader_fav', sortKey: 'droid_shader_sort' });
+loadInfo().then(() => { poll(); ball.start(); });
+
+// look: 40C3 / Classic (theme.js keeps the choice)
+function themeUI() {
+  const t = DroidTheme.get();
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.classList.toggle('on', b.dataset.themeSet === t));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b => b.onclick = () => DroidTheme.set(b.dataset.themeSet));
+addEventListener('droidtheme', () => { themeUI(); if (typeof tlDraw === 'function') try { tlDraw(); } catch (e) {} });
+themeUI();
+</script>
+</body>
+</html>
