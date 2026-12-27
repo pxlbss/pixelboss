@@ -889,6 +889,28 @@ color: The first colour. > Palette = Color A, A/B Wave or P A L Colours
 color2: The second colour. > Palette = A/B Wave or P A L Colours, or Style = Band
 sync: -
 
+## Ticker
+font: The typeface. 40C3 = the font of the congress.
+layout: Ring = once round the ball. Front & Back = a ticker that reads the same from both sides. Spiral = for long texts. Word by Word = one word after another on the beat, best with words of up to 7 letters.
+size: Height of the capital letters in LEDs.
+bold: Thinner or thicker letters.
+tracking: Space between the letters.
+gap: Space between the end of the text and its next start. > Layout other than Word by Word
+style: Plain letters, only their outline, or cut out of a bright band.
+soft: Sharp or soft edges.
+front: Turns the front side, where the text stands in the middle.
+scroll: How fast the text runs. 0 = it stands still, negative = backwards. > Layout other than Word by Word
+steps: The text jumps on with every beat instead of gliding. > Layout other than Word by Word
+word_beats: How many beats each word stays. > Layout = Word by Word
+tilt: The ring of text rocks from side to side.
+wave: The line of text snakes up and down.
+bounce: The letters hop one after another.
+grow: Every kick stretches the letters upwards.
+bass_scroll: The bass pushes the text along. > Scroll other than 0
+palette: One colour, a new colour with every word, or a rainbow along the text.
+color: The first colour. > Palette = Color A or one of the A/B palettes
+color2: The second colour. > Palette = A/B Words or A/B Fade
+
 ## Truchet
 style: Round blobs, classic arcs or outlines.
 grid: How many small tiles per panel.

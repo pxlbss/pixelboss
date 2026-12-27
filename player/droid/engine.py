@@ -303,7 +303,8 @@ class Engine:
             elif cmd == 'set':
                 name = c.get('shader', st['current'])
                 m = self.materials[name]
-                st['values'].setdefault(name, {})[c['name']] = m.clean(c['name'], c['value'])
+                new = c['values'] if 'values' in c else {c['name']: c['value']}      # values: several at once (the text of the Ticker)
+                st['values'].setdefault(name, {}).update({k: m.clean(k, v) for k, v in new.items()})
             elif cmd == 'reset':
                 st['values'].pop(st['current'], None)
             elif cmd == 'tap':

@@ -4,6 +4,7 @@ Pixelboss is licensed under the AGPL-3.0 (see [LICENSE](LICENSE)). These parts c
 
 - **40C3 look and eye** (`theme.css`, the Eye shader): from the 40C3 style guide of the Chaos Computer Club, CC0.
 - **Fonts Hack and Jersey 10** (`web/fonts/`, `player/web/fonts/`): their licences are next to the files.
+- **Font Archivo Black** (letters of the Ticker shader, `tools/fonts/`): SIL Open Font License 1.1, its licence is next to the file. The Ticker's letter sheet `ticker_letters.png` is drawn from Jersey 10, Hack and Archivo Black.
 - **QR code encoder** (`player/web/qr.js`): "QRCode for JavaScript", (c) 2009 Kazuhiko Arase, MIT licence.
 - **Strip** (`shaders/strip/`): based on [audio-reactive-led-strip](https://github.com/scottlawsonbc/audio-reactive-led-strip) by Scott Lawson, MIT licence:
 

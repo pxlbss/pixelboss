@@ -121,6 +121,40 @@
   };
 })();
 
+// ---------- a text field for shaders that show text ----------
+// The text lives in ordinary float inputs mat_txt0, mat_txt1, ... (three characters each), so presets and the library store it
+// like any other value. tools/make_ticker.py has the same list of characters: keep them the same.
+(function () {
+  const EXTRA = 'ÄÖÜäöüß€♥★→←●◆éèêàçñåøÅØÉ°¿¡';
+  const SAME = { '❤': '♥', '♡': '♥', '⭐': '★', '☆': '★', '➡': '→', '⬅': '←', '•': '●', '“': '"', '”': '"', '„': '"', '‘': "'", '’': "'", '‚': "'", '´': "'", '–': '-', '—': '-', '…': '...', '\u00a0': ' ', '\n': ' ', ẞ: 'SS' };
+  const num = ch => { const c = ch.charCodeAt(0); if (c >= 32 && c <= 126) return c - 31; const k = EXTRA.indexOf(ch); return k < 0 ? 0 : 96 + k; };
+  const plain = t => { let o = ''; for (let ch of t.normalize('NFC').replace(/<3/g, '♥').replace(/->/g, '→').replace(/<-/g, '←')) { ch = SAME[ch] || ch; if (ch.length === 1 && !num(ch)) ch = ch.normalize('NFD')[0]; for (const q of ch) if (num(q)) o += q; } return o; };
+  const pack = (t, words) => { const c = [...plain(t)].slice(0, words * 3).map(num), o = []; for (let i = 0; i < words; i++) o.push((c[3*i] || 0) + 128 * (c[3*i+1] || 0) + 16384 * (c[3*i+2] || 0)); return o; };
+  const unpack = v => { let o = ''; for (const p of v) for (const d of [1, 128, 16384]) { const c = Math.floor(Math.round(p) / d) % 128; if (!c) return o; o += c < 96 ? String.fromCharCode(c + 31) : EXTRA[c - 96] || ''; } return o; };
+  const css = document.createElement('style');
+  css.textContent = `.txtrow { grid-template-columns: 1fr !important; gap: 4px !important; }
+.txtrow input { width: 100%; min-width: 0; box-sizing: border-box; height: 34px; padding: 0 8px; font: inherit; font-size: 16px; color: var(--text, var(--fg, #dfeed5)); background: var(--bg, #0b0d14); border: 1px solid var(--accent, #75b54b); border-radius: 0; }`;   // below 16px iOS zooms the page
+  document.head.append(css);
+  const is = n => /^mat_txt\d+$/.test(n);
+  // names: the inputs in order; get(name) -> value; set({name: value, ...}); cls: class of a row on this page
+  function field({ names, get, set, cls }) {
+    const row = document.createElement('div'), lab = document.createElement('label'), box = document.createElement('input');
+    row.className = cls + ' txtrow'; lab.htmlFor = box.id = 'tickerText'; lab.textContent = 'Your text (up to ' + names.length * 3 + ' characters)';
+    box.type = 'text'; box.autocomplete = 'off'; box.spellcheck = false; box.maxLength = names.length * 3; box.placeholder = 'Type here';
+    lab.title = 'Also: <3 = ♥, -> = →, and ★ ● ◆ ä ö ü ß é €';
+    row.append(lab, box);
+    const now = () => names.map(n => +get(n) || 0);
+    let edited = -1e9;
+    const show = () => { const t = unpack(now()); if (plain(box.value) !== t) box.value = t; };
+    box.addEventListener('input', () => { edited = performance.now(); const old = now(); const neu = {}; pack(box.value, names.length).forEach((v, i) => { neu[names[i]] = v; }); if (names.some((n, i) => neu[n] !== old[i])) set(neu); });
+    box.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) box.blur(); });      // Space is Boost, letters steer the games
+    show();
+    const timer = setInterval(() => { if (!row.isConnected) return clearInterval(timer); if (document.activeElement !== box && performance.now() - edited > 1500) show(); }, 300);
+    return row;
+  }
+  window.ControlText = { is, field, pack, unpack };
+})();
+
 // ---------- type a value: click the number next to a slider ----------
 // Enter or a click elsewhere takes it, Esc leaves it as it was. Comma or point, limited to the slider's range.
 // Works for every slider that has its number right behind it (.val in Pixelboss, output on the website).

@@ -70,6 +70,7 @@ Strip: Punchy
 Strobe: Punchy, Strobe
 Swap: Punchy, Geometry, Duo
 Text: Picture
+Ticker: Picture, Simple, Duo
 Truchet: Geometry
 Tug: Punchy, Geometry, Duo
 Vines: Calm, Picture, Duo

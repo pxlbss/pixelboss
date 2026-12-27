@@ -98,7 +98,7 @@ class Material:
                 d['default'] = list(inp.get('DEFAULT', [1, 1, 1, 1]))
             elif t == 'point2D':
                 d['default'] = list(inp.get('DEFAULT', [0, 0]))
-            d['hidden'] = d['name'] in HIDDEN or t in ('audioFFT', 'audio', 'image')
+            d['hidden'] = d['name'] in HIDDEN or d['name'].startswith('mat_txt') or t in ('audioFFT', 'audio', 'image')
             self.inputs.append(d)
         self.by_name = {d['name']: d for d in self.inputs}
         # ISF multipass: one persistent target (name, width, height) drawn in pass 0, read by pass 1

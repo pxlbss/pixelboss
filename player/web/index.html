@@ -798,6 +798,9 @@ function buildControls() {
     const key = m.name + '/' + g;
     if (openState[key] ?? gi < 2) det.open = true;
     det.ontoggle = () => { openState[key] = det.open; try { localStorage.setItem('droidOpen', JSON.stringify(openState)); } catch (e) {} };
+    const txt = m.inputs.filter(d => ControlText.is(d.name) && d.group === g).map(d => d.name);     // a shader with text: one field instead of its numbers
+    if (txt.length) { let sent = {}, at = -1e9; det.append(ControlText.field({ names: txt, cls: 'ctl', get: n => performance.now() - at < 1500 ? sent[n] : ST.values[n],
+      set: v => { sent = v; at = performance.now(); send('v:text', { cmd: 'set', shader: m.name, values: v }); } })); }
     for (const d of groups[g]) det.append(control(m, d));
     $('controls').append(det);
   });

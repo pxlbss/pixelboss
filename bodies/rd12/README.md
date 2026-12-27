@@ -28,6 +28,7 @@ To check a setup, switch on **Matrix › Test LED 1-10-100**: on every panel LED
 
 | Shader | What it does | Mappings |
 |---|---|---|
+| Ticker | Your own text runs round the ball: type it in, in the 40C3 font, Hack or Block · ring, front & back, spiral, three rings, or word by word on the beat | Equirect, Matrix |
 | Cornstarch | The creature from cornstarch on a loud speaker: kicks make it solid, it throws up fat fingers, strikes poses and hops along · a colony of up to 12, every one with a body, a dance and an instrument of its own · left alone it slumps into a puddle, on the drop it grabs the whole ball | Equirect, Matrix |
 | Beam Hit | What happens when a real beam hits the ball? · shockwaves that meet again on the far side, the ball burns, shatters, splits the light like a prism, is shot through, or soaks the beam up and explodes · on the kick, or in sync with the real beams from the desk | Equirect, Matrix |
 | Yarn | Made for two spheres: one glowing thread, wound round a ball · it unwinds from one sphere and winds up on the other, a pull on every beat, the bright end races round both · then back, wound another way | Equirect, Matrix |

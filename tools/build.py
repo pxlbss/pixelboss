@@ -337,6 +337,14 @@ def sync_web(slugs):
     lines[k[0]] = 'const SHADERS = ' + json.dumps(entries, ensure_ascii=False) + ';'
     open(page, 'w', encoding='utf-8').write('\n'.join(lines))
     print('web/index.html:', len(entries), 'shader entries')
+    images = os.path.join(ROOT, 'web', 'images')                # images the shaders bring along (Figure, Ticker)
+    shutil.rmtree(images, ignore_errors=True)
+    for _, slug, _ in metas:
+        d = os.path.join(SHADERS, slug, 'isf')
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.png'):
+                os.makedirs(images, exist_ok=True)
+                shutil.copyfile(os.path.join(d, f), os.path.join(images, f))
 
 
 def sync_draw():
@@ -390,7 +398,7 @@ def build_help(slugs):
         names.add(name)
         d = os.path.join(SHADERS, slug, 'isf')
         f = next(p for p in (os.path.join(d, f"Droid_{name.replace(' ', '')}_{m}.fs") for m in ('Matrix', 'Equirect', 'Atlas')) if os.path.exists(p))
-        ins = [i['NAME'] for i in parse(open(f, encoding='utf-8').read())[0]['INPUTS'] if i['TYPE'] not in ('audioFFT', 'image') and '(player)' not in i['LABEL'] and not i['LABEL'].startswith('Beat ')]
+        ins = [i['NAME'] for i in parse(open(f, encoding='utf-8').read())[0]['INPUTS'] if i['TYPE'] not in ('audioFFT', 'image') and not i['NAME'].startswith('mat_txt') and '(player)' not in i['LABEL'] and not i['LABEL'].startswith('Beat ')]
         own = secs.get(name, {})
         out[name] = {n: own[n] if n in own else secs['*'][n] for n in ins if n in own or n in secs['*']}
         for n in ins:
