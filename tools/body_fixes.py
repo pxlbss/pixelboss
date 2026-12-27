@@ -106,6 +106,15 @@ _RD12 = {
         ('x = mod(floor((1.0 - gN.z) * 2.0 + 0.5), 2.0);', 'x = mod(floor((1.0 - gN.z) * 1.2 + 0.4), 2.0);'),
         ('atan(gN.y, gN.x) / TAU * 10.0 + 20.25', 'atan(gN.y, gN.x) / TAU * 8.0 + 16.5'),
     ],
+    'kaleidoscope': [
+        ('return vec3(dot(vec3(-0.4032460, -0.7488852, 0.5258931), d), dot(vec3(-0.8802715, 0.4744698, 0.0006798), d), dot(vec3(-0.2500295, -0.4626546, -0.8505504), d));',
+         'return vec3(0.70710678 * (d.x + d.z), d.y, 0.70710678 * (d.z - d.x));'),
+        ('float kBodySym() { return 5.0; }', 'float kBodySym() { return 4.0; }'),
+        ("48 (octahedron)", "48 (the body's panels)"), ("120 (the ball's panels)", '120 (icosahedron)'),
+    ],
+    'beat-ripples': [
+        ('spike(int(h1(h.y) * 11.99))', 'spike(int(h1(h.y) * 5.99))'),
+    ],
     'reaction': [
         ('vec3 seed = spike(int(mod(ep * 5.0, 12.0)));', 'vec3 seed = spike(int(mod(ep * 5.0, 6.0)));'),
     ],

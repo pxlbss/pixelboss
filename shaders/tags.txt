@@ -16,6 +16,7 @@
 Arc: Punchy, Strobe, Duo
 Beam Hit: Punchy, Strobe
 Beat: Punchy, Simple
+Beat Ripples: Punchy, Liquid
 Blaze: Punchy, Liquid, Picture
 Blobs: Calm, Liquid
 Breath: Calm, Simple
@@ -27,9 +28,11 @@ Eclipse: Calm, Picture, Simple
 Equalizer: Punchy, Geometry
 Eye: Picture
 Ferrofluid: Punchy, Liquid
+Figure: Picture
 Fireball: Picture
 Firefly: Calm, Simple
 Flip Strobe: Punchy, Strobe, Geometry, Duo
+Flow: Calm, Liquid
 Gear Train: Geometry, Picture
 Geometry: Geometry
 Girih: Calm, Geometry
@@ -37,6 +40,8 @@ Goo: Calm, Liquid
 Harmonograph: Geometry
 Hunt: Liquid, Picture
 Illusion: Geometry, Duo
+Ink: Punchy, Liquid
+Kaleidoscope: Geometry
 Lava: Calm, Liquid, Picture
 Life: Geometry
 Lighthouse: Calm, Simple
@@ -45,9 +50,12 @@ Moon: Calm, Picture, Simple
 Moving Head: Picture
 Necklaces: Geometry
 Noise: Calm, Liquid
+Note Wheel: Geometry
 Oil: Liquid
 Orb: Calm, Simple
 Orbit: Duo
+Orrery: Geometry
+Oscillators: Punchy, Liquid
 Phase: Geometry, Simple
 Planes: Geometry, Simple, Duo
 Pulse: Punchy, Geometry

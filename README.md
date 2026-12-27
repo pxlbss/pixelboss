@@ -41,4 +41,4 @@ Send us your shader as a pull request. By doing so you agree to publish it under
 
 [AGPL-3.0](LICENSE), (c) 2026 Jonathan Bachrach & David Bizer aka Polydisco. You may use, change and share everything here, also commercially. If you pass on a changed version, or let others use it over a network, you have to give them your source code under the same licence. Parts by others: [THIRD_PARTY.md](THIRD_PARTY.md).
 
-A few shaders and the design of the hardware (panels, electronics, mechanics) are not part of this repository.
+The design of the hardware (panels, electronics, mechanics) is not part of this repository.

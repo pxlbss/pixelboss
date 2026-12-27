@@ -276,6 +276,31 @@ palette: The colours. Journey wanders through all palettes, one step on every dr
 hue: Moves all colours along the palette.
 build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
 
+## Figure
+model: Which model you see. Change on Drop goes through all but the elephant, one step whenever the music drops.
+size: How big the figure is.
+views: How many sides of the ball show the figure, each from its own angle. Three Sides = wherever you stand you see one. Front & Rear = larger gaps, but a true view from behind. The skull and the alien have a face on every side.
+flat: Right = proportions as in a picture, left = wrapped round the ball.
+orbit: How far from the centre the figure walks. > True Shape to the left
+walk: Beats for one lap round the ball. Small = fast.
+turn: Beats for one twirl. Small = fast.
+twirl: How far the figure turns while twirling.
+tumble: How much it tips over. The astronaut tumbles the most.
+bounce: How high it bounces on the beat.
+glow: Light in the eyes, the visor and the tips of the spikes.
+depth: Parts further away get darker.
+spec: Shiny highlights on the figure.
+rim: Glowing outline.
+aura: Coloured glow round the figure.
+spread: Different colours from its feet to its head.
+move: The move on every kick: the jaw drops, the spikes shoot out, the arms fly up.
+whip: Every kick spins the figure round, once this way and once that way.
+wave: Neon outlines that run away from the figure on every kick.
+pulse: The figure swells with the bass.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+
 ## Fireball
 effect: Which fire effect is shown.
 cycle_beats: Beats per pass or per step. Small = fast.
@@ -961,6 +986,115 @@ xor: Where arms cross: left = the light adds up, right = the colour flips.
 sparks: Flashes where two strong arms cross.
 split: How different the flipped colour is.
 layer_hue: How different the colours of the wheels are.
+
+## Flow
+speed: How fast the silk folds. The music speeds it up by itself.
+scale: Left = a few huge sweeps, right = many small ones.
+fold: How deep the ribbons fold into each other. Loud music folds them deeper.
+ribbons: How many ribbons lie side by side.
+silk: Left = soft clouds of colour, right = thin bright ribbons with black between them.
+sheen: White highlight on the crest of the ribbons, brighter with the hi-hats.
+shock: How far a kick bends the ribbons as its shockwave runs round the ball.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+chunk: Fewer, bigger, softer LEDs, all the way right = the 3 rings of the lubdub badge. 0 = off.
+dot: Size of the bigger LEDs. > Chunk above 0
+
+## Beat Ripples
+drops: Where the drops fall. Top down = every ring starts at the hanging point, as on the lubdub badge. Pointed corners = on the 12 corners where five panels meet.
+travel: Seconds a ring takes to the opposite side of the ball.
+ring: Thickness of the rings.
+waves: How many small waves follow behind each ring.
+life: How long the rings live. Right = they pass the far side and come back.
+lens: How far the waves bend the glow under the water.
+glow: Brightness of the slow glow under the water.
+rain: Soft drops by themselves when the music is quiet.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+chunk: Fewer, bigger, softer LEDs, all the way right = the 3 rings of the lubdub badge. 0 = off.
+dot: Size of the bigger LEDs. > Chunk above 0
+
+## Orrery
+motion: Braid = neighbouring rings turn against each other, two helices that pass through one another. Pendulum Wave = all turn the same way, each a little faster than the one below. Gears = against each other, without ever lining up in a pattern.
+orings: Number of rings. Each one follows its own part of the sound, the bass at the bottom.
+comets: Comets on every ring.
+cycle: Beats until all comets line up again.
+speed: Rounds of the slowest ring in one cycle.
+tail: Length of the tails. They grow with the loudness of the ring's band.
+head: Size of the comets.
+sway: How far the rings tilt and sway like a spinning top. More with loud music.
+track: Faint light on the tracks between the comets.
+push: How far a kick throws the comets ahead.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+chunk: Fewer, bigger, softer LEDs, all the way right = the 3 rings of the lubdub badge. 0 = off.
+dot: Size of the bigger LEDs. > Chunk above 0
+
+## Note Wheel
+nmode: Crystal = every note has its own corner of the ball. Spiral = all octaves on one line that winds up the ball.
+figure: How strong the waves of the notes are that fill the ball.
+fine: Left = wide waves, right = fine ones.
+bloom: How bright a corner blooms when its note comes in.
+beams: Beams between the notes that sound together. > Picture = Crystal
+flowout: How fast the rings run out from the notes. 0 = a standing figure.
+keyglow: Faint glow of the notes the song keeps coming back to.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+chunk: Fewer, bigger, softer LEDs, all the way right = the 3 rings of the lubdub badge. 0 = off.
+dot: Size of the bigger LEDs. > Chunk above 0
+
+## Kaleidoscope
+look: The picture between the mirrors. Change with the music = another one on every drop, or after 16 seconds.
+mirrors: How many mirrors. Fewer mirrors = bigger pictures.
+speed: How fast the picture moves.
+zoom: How fast the mandala pours out of the centres. Negative = it falls into them. > Picture = Mandala or Change with the music
+bands: How many bands of light lie between centre and edge. > Picture = Mandala or Change with the music
+morph: How much the shapes turn into one another.
+music: How much the light in the bands is the music of the last seconds. 0 = steady bands. > Picture = Mandala or Change with the music
+seams: Light on the mirrors, flashing on the kicks.
+glints: Whole facets flash as two lights circle the ball.
+spark: Hi-hat sparkles, in every copy at once.
+cage: How far the mirrors turn, by themselves and on the kicks.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+chunk: Fewer, bigger, softer LEDs, all the way right = the 3 rings of the lubdub badge. 0 = off.
+dot: Size of the bigger LEDs. > Chunk above 0
+
+## Ink
+jet: How hard the hits shoot into the liquid.
+size: Size of the squirts.
+swirl: How much the liquid curls. 0 = thick and lazy.
+current: Strength of the currents round the ball, neighbouring ones in opposite directions.
+fade: Seconds until the ink is gone.
+pens: Four slow pens that draw threads of ink, also without music.
+glow: Fresh ink lights up before it settles.
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+chunk: Fewer, bigger, softer LEDs, all the way right = the 3 rings of the lubdub badge. 0 = off.
+dot: Size of the bigger LEDs. > Chunk above 0
+
+## Oscillators
+bpp: How often the waves pass a place on the ball.
+wave: Distance from one wave to the next.
+wild: How strongly the spirals wind up. 0 = everything soon falls into step.
+tear: How often kicks tear new spirals into the pattern.
+scatter: How far a drop in the music throws the clocks out of step.
+lock: How strongly the beat pulls the clocks together when the music is calm.
+arms: Left = soft waves of colour, right = narrow bright arms with black between them.
+range: How many colours lie between one wave and the next.
+follow: The light fades with the music. 0 = always full.
+quiet: Brightness that stays when the music is quiet. > Follow Music above 0
+palette: The colours. Journey wanders through all palettes, one step on every drop in the music.
+hue: Moves all colours along the palette.
+build: The light starts to pulse when the kick stays away in a build-up, and bursts when it comes back.
+chunk: Fewer, bigger, softer LEDs, all the way right = the 3 rings of the lubdub badge. 0 = off.
+dot: Size of the bigger LEDs. > Chunk above 0
 
 ## Cornstarch
 squeeze: They never overlap, they push. This is how much they swell with the music, until they are jammed against each other.
