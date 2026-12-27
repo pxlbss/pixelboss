@@ -35,6 +35,8 @@ Colour order GRB, 510 channels per universe. `hardware/Fallback Art-Net 40C3.jso
 
 `shaders/<name>/isf/` is the source. `madmapper/`, the READMEs of the shaders, `bodies/`, `player/shaders*/` and the shader lists in `web/` are generated: don't edit them.
 
+Some shaders are written by a script in `tools/make_*.py` (Oil, Cornstarch, Ferrofluid, Figure, the Lubdub shaders and more). Change them there, run the script, then `tools/build.py`. For your own 3D model in Figure see `tools/make_figure_models.py`.
+
 Send us your shader as a pull request. By doing so you agree to publish it under the licence below.
 
 ## Licence
