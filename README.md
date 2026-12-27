@@ -14,6 +14,8 @@ python3 -m http.server 8000 --directory web
 
 Open http://localhost:8000, pick a shader and play music. The live version is at https://droid.polydisco.com.
 
+**Want to try it on the real Pixelbob?** Ask David (Polydisco) for the network cable, then see [Drive the real spheres](#drive-the-real-spheres).
+
 ## Drive the real spheres
 
 **Pixelboss**, the player, renders the shaders per LED and sends Art-Net or sACN: see [player/README.md](player/README.md). The addressing of the two spheres is in here, so a fork can drive them as it is:
